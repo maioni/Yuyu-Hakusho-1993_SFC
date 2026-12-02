@@ -38,6 +38,7 @@
 37	Yusuke {L}SPIRIT GUN!!!{R}
 38	Yusuke {L}SHOTGUN!!!{R}
 39	Yusuke {L}Seen worse!!{R}
+40	Yusuke {L}I won't lose!!{R}
 41	Kuwabara {L}Leadoff Sword!{R}
 42	Kuwabara {L}Nuooooh!!!{R}
 43	Kuwabara {L}Spirit Sword!{R}
@@ -55,6 +56,7 @@
 57	<<Summoned a Mimosa!!>>
 58	Kurama {L}Rose has thorns{R}
 59	<<Shimaneki sprouts!>>
+60	Kurama {L}For Mom's sake..{R}
 61	Kurama {L}Heh..{R}
 62	Kurama {L}Haaa!!{R}
 63	Kurama {L}Hah!!{R}
@@ -63,6 +65,7 @@
 69	Hiei {L}Take this!!{R}
 70	Hiei {L}Jaou Flame Sword!{R}
 71	Hiei {L}Die..{R}
+72	Hiei {L}Black Dragon Wave!!{R}
 73	Hiei {L}Rengoku Flame!!{R}
 74	Hiei {L}Afterimage..{R}
 75	Hiei {L}Fear my Jagan!!{R}
@@ -72,6 +75,7 @@
 80	Hiei {L}Haaaah!{R}
 81	Hiei {L}Heh..{R}
 83	<<16-hit slash!!!>>
+84	Hiei {L}Enzatsu..{R}
 85	Genkai {L}Spirit Wave!!{R}
 86	Genkai {L}Haaaah!{R}
 87	Genkai {L}Mirror Reflect!{R}
@@ -81,10 +85,19 @@
 92	Genkai {L}Kou! Jou!!{R}
 93	Genkai {L}Kou! Jou! Sai!!{R}
 94	Genkai {L}Hmph!{R}
+96	Suzaku {L}Dark Lightning!!{R}
+97	Murugu {L}I'll help, Suzaku!{R}
+98	Suzaku {L}Dark Lightning Dash!{R}
 99	Suzaku {L}Behold!{R}
+100	Suzaku {L}Dark Lightning Fist!{R}
 101	Suzaku {L}Take this!{R}
+102	Suzaku {L}Dark Lightning Wave!{R}
+104	Suzaku {L}Dark Lightning x7!!{R}
 105	Suzaku {L}Take a look!{R}
+106	Murugu {L}An opening~!!{R}
 107	Suzaku {L}Heh.{R}
+108	<<Murugu pecks at you!!>>
+109	<<Murugu clings on!!>>
 110	Rinku {L}Can you see me?{R}
 111	Rinku {L}Haaa!{R}
 112	Rinku {L}Take that!{R}
@@ -99,13 +112,17 @@
 121	Rinku {L}Taa!!{R}
 122	Rinku {L}Heh heh!{R}
 123	Zeru {L}Haaaah!{R}
+124	{S}Demon Flame Array
 125	Zeru {L}Haa!{R}
 126	Zeru {L}Take that!{R}
+128	{S}Demon Flame Shot
+130	{S}Demon Flame Slash
 131	Zeru {L}Ashes for you!!{R}
 132	Zeru {L}Hmph!!{R}
 133	Zeru {L}Hup!{R}
 134	<<Fire aura spreads!!>>
 135	Chu {L}Nuoooh!{R}
+136	Chu {L}Onikoroshi hits hard!{R}
 137	Chu {L}Hic..!{R}
 138	Chu {L}Bleeeegh!!!{R}
 139	Chu {L}Feeling better..{R}
@@ -114,12 +131,21 @@
 142	Chu {L}Take this!!{R}
 143	Chu {L}Uooryaaah!!!{R}
 144	Chu {L}Take this!!!{R}
+145	Chu {L}Booze kicks in..{R}
 147	Chu {L}Urp!!!!!{R}
 148	Chu {L}Eat this!!{R}
 149	Chu {L}Haa!!{R}
+150	{S}Booze Fist
+152	{S}Booze Bullet
+153	{S}Booze Palm Wall
 155	Touya {L}Haaaa!{R}
 156	Touya {L}Die!!{R}
+157	Touya {L}Ice Body Freeze!!{R}
 158	Touya {L}Take this!!{R}
+159	Touya {L}Freeze Formation!!{R}
+160	Touya {L}Ice Wave!!{R}
+161	Touya {L}Ice Crystal Wall!!{R}
+162	Touya {L}Magic Flute Shot!!{R}
 163	Touya {L}Ice Sword!!{R}
 165	Touya {L}Hmph!{R}
 166	<<Icy aura spreads!!>>
@@ -130,6 +156,8 @@
 171	Jin {L}Shura Whirlwind!!{R}
 172	Jin {L}Shura Whirlwind!!{R}
 173	Jin {L}Double Whirlwind!!!{R}
+174	Jin {L}Shura Gust Strike!!{R}
+175	Jin {L}Shura Gale Slash!!{R}
 176	Jin {L}Haaaa!{R}
 177	Jin {L}I'm getting pumped!{R}
 178	Jin {L}Nice breeze, huh!{R}
@@ -144,10 +172,18 @@
 188	Risho {L}Rock Vulcan!!{R}
 189	Risho {L}Behold!!{R}
 190	Risho {L}Which is real?{R}
+191	Risho {L}Wanna die so bad?!{R}
 192	Risho {L}Where ya aiming?{R}
 193	Risho {L}Hmph!{R}
+194	Risho {L}Here!{R}
+195	Risho {L}Now then!{R}
 197	Shishi {L}Try this!!{R}
 198	Shishi {L}Take it!{R}
+199	Shishi {L}Grudge Barrier!!{R}
+201	Shishi {L}Demon Wail Chorus!!{R}
+202	Shishi {L}Wailing Sword!{R}
+203	Shishi {L}Skull Burst Burial!{R}
+204	Shishi {L}Grudge Burst Curse!{R}
 205	Shishi {L}Taaah!{R}
 206	Shishi {L}I'll kill you!{R}
 207	Shishi {L}Here I come!!{R}
@@ -156,22 +192,39 @@
 211	<<Death aura surrounds!!>>
 214	Suzuki {L}Crowns Illusion!{R}
 216	Suzuki {L}Rainbow Cyclone!{R}
+217	Suzuki {L}Cyclone Wave!{R}
 218	Suzuki {L}Haaaa!{R}
 219	Suzuki {L}Take this!{R}
+220	Suzuki {L}Death to ugliness!{R}
 223	Suzuki {L}This is it!!!{R}
 225	<<Card curse: Power Down>>
+226	Suzuki {L}Exploding Rocket!!{R}
+228	{S}Ruler Mine
+230	{S}Hand Grenade
+231	{S}Flash Bomb
+232	{S}Underground Bomb
+233	{S}Tracking Bomb
+234	Mine {L}Caught you..{R}
 235	Karasu {L}Heh..{R}
 236	Karasu {L}Koooooh!!{R}
+237	Mine {L}Kikikiki..{R}
+238	Bomb {L}Gigigigi!!{R}
 239	Karasu {L}Heh.. foolish..{R}
 240	Karasu {L}Hup!{R}
 241	Karasu {L}Haa!{R}
 242	Karasu {L}Hehe....!!{R}
+243	{S}Dance of Death
 244	<<Ruler Mine bursts!!>>
 245	<<Ruler Mine latched on!>>
+246	Bomb {L}Giiiiiss!!{R}
 247	Bui {L}Nuoooooooh!!!!{R}
 248	Bui {L}Nuooh!!!{R}
 249	Bui {L}Hmph!!{R}
 250	Bui {L}Mun!!{R}
+251	Bui {L}Demon Battle Axe!!!{R}
+252	Bui {L}Demon Fist Slash!!!{R}
+253	Bui {L}Flying Axe Slash!!!{R}
+254	Bui {L}Haaaaah!!{R}
 255	Bui {L}Show true power!!!{R}
 256	Bui {L}Taah!!!{R}
 257	Bui {L}Haah!!{R}
@@ -180,14 +233,22 @@
 263	Toguro {L}Hyahyahyah!!{R}
 264	Toguro {L}Kekeke..{R}
 265	Toguro {L}Ke-ke-ke..{R}
+266	Toguro {L}Which one is real?{R}
 267	Toguro {L}Kukuku.. Die!{R}
+268	Toguro {L}Where's my heart?{R}
 270	Toguro {L}Muhyo!!{R}
 271	Toguro {L}I'll regenerate!{R}
 274	<<Absorbed demon aura!!>>
 275	<<Released demon aura!!>>
+278	{S}Empty Fist
+279	{S}Finger Bullet
+280	Toguro {L}100%..!!!{R}
+281	Toguro {L}100% of 100%!!!{R}
 282	Toguro {L}Nuooh!!{R}
+283	Toguro {L}..Heh..!!{R}
 284	Toguro {L}Fufun.{R}
 285	Toguro {L}Ruaaaah!!!{R}
 286	Toguro {L}Not bad, kid{R}
 287	Toguro {L}Hmph!!{R}
 288	Toguro {L}Fu..{R}
+289	Toguro {L}80%!!!{R}

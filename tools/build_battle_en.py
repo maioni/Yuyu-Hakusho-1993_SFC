@@ -38,7 +38,7 @@ for i,ws in enumerate(orig):
 cand=[c for c in range(0x21,ntab) if c not in still and True]
 need="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?.,'\"-:;&%/()~"
 txt=set()
-for t in tr.values(): txt|=set(t.replace('{L}','').replace('{R}','').replace('<<','').replace('>>',''))
+for t in tr.values(): txt|=set(t.replace('{S}','').replace('{L}','').replace('{R}','').replace('<<','').replace('>>',''))
 chars=[c for c in need if c in txt]
 chars_all=[c for c in need]
 assert len(cand)>=len(chars),(len(cand),len(chars))
@@ -78,7 +78,12 @@ def encode(t):
     return ws
 pos=STR_START;newoffs=[];cache={}
 for i,ws in enumerate(orig):
-    w=encode(tr[i]) if i in tr else ws
+    if i in tr and tr[i].startswith('{S}'):   # etiqueta de tecnica: mantem o recuo de [kB0] do original
+        body=encode(tr[i][3:])
+        k=max(0,(28-len(body))//4)          # centraliza: cada [kB0] ocupa 2 colunas
+        w=[0x10B0]*k+body
+    else:
+        w=encode(tr[i]) if i in tr else ws
     key=tuple(w)
     if key in cache: newoffs.append(cache[key]);continue
     cache[key]=0x8000|(pos-BASE)&0x7fff
