@@ -67,6 +67,41 @@ def pad_to(e,n):
 enc=pad_to(enc,FONT_MAX)
 assert len(enc)==FONT_MAX
 rom[FONT_OFF:FONT_OFF+len(enc)]=enc
+# --- furigana (ruby) em romaji: bloco LZ em 0x19E761 (16x8 px por glifo, 208 codigos)
+RUBY_OFF=0x19E761;RUBY_MAX=2700
+rtsv=os.path.join(HERE,'..','en','ruby_en.tsv')
+rubyt={}
+if os.path.exists(rtsv):
+    for ln in open(rtsv,encoding='utf-8'):
+        ln=ln.rstrip('\n')
+        if '\t' in ln:
+            a,b=ln.split('\t',1);rubyt[int(a)]=b.upper()
+RF=json.load(open(os.path.join(HERE,'..','en','ruby_font3x5.json')))
+def ruby_glyph(chunk):
+    chunk=chunk.ljust(4)
+    rows=[0]*8
+    for k,ch in enumerate(chunk):
+        g=RF[ch]
+        for r in range(5):
+            for c in range(3):
+                if g[r][c]=='1':
+                    x=k*4+c;rows[r+1]|=1<<(15-x)
+    return bytes([x>>8 for x in rows])+bytes([x&255 for x in rows])
+rfont=bytearray(lzp.dec(bytes(rom[RUBY_OFF:])))
+rcodes={};rchunks=[]
+def ruby_words(i,nlet):
+    cells=(nlet+1)//2
+    t=rubyt[i];room=4*cells
+    assert len(t)<=room,(i,t,room)
+    t=(' '*((room-len(t))//2)+t).ljust(room)
+    ws=[]
+    for c in range(cells):
+        ch=t[c*4:c*4+4]
+        if ch not in rcodes:
+            rcodes[ch]=len(rcodes);assert len(rcodes)<=208
+            rfont[rcodes[ch]*16:rcodes[ch]*16+16]=ruby_glyph(ch)
+        ws.append(0x2000|rcodes[ch])
+    return ws
 # --- strings
 def encode(t):
     ws=[];i=0
@@ -81,6 +116,12 @@ for i,ws in enumerate(orig):
     if i in tr and tr[i].startswith('{S}'):   # etiqueta de tecnica: mantem o recuo de [kB0] do original
         body=encode(tr[i][3:])
         k=max(0,(28-len(body))//4)          # centraliza: cada [kB0] ocupa 2 colunas
+        if i in rubyt:
+            rw=ruby_words(i,len(body));bb=[]
+            for c,x in enumerate(body):
+                if c%2==0: bb.append(rw[c//2])
+                bb.append(x)
+            body=bb
         w=[0x10B0]*k+body
     else:
         w=encode(tr[i]) if i in tr else ws
@@ -93,4 +134,7 @@ for i,ws in enumerate(orig):
     rom[pos:pos+len(b)]=b;pos+=len(b)
 for i,o in enumerate(newoffs): rom[PTR+2*i:PTR+2*i+2]=o.to_bytes(2,'little')
 print('strings: %d traduzidas, usados %d B (disp. %d)'%(len(tr),pos-STR_START,STR_END-STR_START))
+renc=pad_to(lzp.enc(bytes(rfont)),RUBY_MAX)
+rom[RUBY_OFF:RUBY_OFF+RUBY_MAX]=renc
+print('ruby: %d glifos romaji, bloco %d B'%(len(rcodes),len(renc)))
 open(sys.argv[2],'wb').write(rom)

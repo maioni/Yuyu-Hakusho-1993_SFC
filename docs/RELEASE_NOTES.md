@@ -1,5 +1,8 @@
 # Release notes
 
+## enUS v0.5 (02/12/2026)
+`en/patch/YuYuHakusho1993_enUS_v0.5.ips`. **Furigana em romaji** sobre as etiquetas de golpe: a tradução fica na linha principal e a leitura original (ex.: SHUYOU TAISHIN sobre "Booze Body Wrap") aparece em letras miúdas 3x5 acima, como no outro jogo. Bloco de furigana da ROM (LZ em 0x19E761, 16x8 px por glifo) regravado com `en/ruby_en.tsv` + `en/ruby_font3x5.json`. "Shide no Hagoromo" virou "Feather Robe of Death" (romaji no furigana). Algumas leituras foram transcritas do furigana original na tela (ex.: Tame no Ken, Bakuniku Koutai podem precisar de revisão).
+
 ## enUS v0.4 (02/12/2026)
 `en/patch/YuYuHakusho1993_enUS_v0.4.ips`. **291/291 mensagens de batalha em inglês.** Últimos kanji decifrados pela tabela de kanji da WRAM (`$7E:B000`, 32 B/glifo, esquerda 16 B + direita 16 B, igual em todas as lutas): 雪菜 (Yukina), 勝負, 愛, 私, 美, 喝, 擬態, 護, 夢花粉, 鬼. Tabela em `data/k93_manual.json`.
 Faltam: menus, história, abertura, créditos; furigana em romaji nas etiquetas de golpe.
