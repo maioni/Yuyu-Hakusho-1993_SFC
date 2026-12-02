@@ -59,3 +59,9 @@ Tela de senha: segurar L+R e mover o direcional move o mascote.
 Menu de som: BGM 00–28, Voz 00–68.
 
 Observação: ver também PASSWORDS_E_CHEATS.md (Game Genie/PAR).
+
+## Roster confirmado na tela de seleção (Free Battle, ROM JP) — ordem linha a linha, 6 colunas x 3 linhas
+1 幽助 Yusuke · 2 桑原 Kuwabara · 3 蔵馬 Kurama · 4 飛影 Hiei · 5 幻海 Genkai · 6 朱雀 Suzaku
+7 鈴駒 Rinku · 8 是流 Zeru · 9 酎 Chu · 10 凍矢 Touya · 11 陣 Jin · 12 吏将 Risho
+13 死々若丸 Shishiwakamaru · 14 鈴木 Suzuki · 15 鴉 Karasu · 16 武威 Bui · 17 戸愚呂兄 Toguro (Ani) · 18 戸愚呂弟 Toguro (Otouto)
+Os dois códigos (todos / super com R+L no controle 2) mostram os mesmos 18 nomes; os nomes dos 6 "novos" acima confirmam as suposições da tabela anterior.
