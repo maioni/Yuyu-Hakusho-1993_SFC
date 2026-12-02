@@ -7,8 +7,12 @@ uso: build_battle_en.py <rom_jp> <saida.sfc> [ips]
 import sys,os,re,json
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
+NB=0x200000
 rom=bytearray(open(sys.argv[1],'rb').read())
 rom+=bytes([0xFF])*0x8000   # banco novo
+# modo historia: continua com a fonte de kana ORIGINAL (copia do stream em $C0:E000); so a batalha usa a fonte modificada
+rom[NB+0x6000:NB+0x6000+2154]=rom[0x1A2CCC:0x1A2CCC+2154]
+rom[0x60051]=0xC0;rom[0x60053:0x60055]=(0xE000).to_bytes(2,'little')
 rom[0xE17B]=0xC0
 rom[0xE183:0xE185]=(0x8000-2).to_bytes(2,'little')
 FONT_OFF=0x1A2CCC;FONT_MAX=2154;TAB=0

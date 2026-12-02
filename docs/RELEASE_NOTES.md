@@ -1,5 +1,9 @@
 # Release notes
 
+## enUS v0.7 / ptBR v0.2 (02/12/2026)
+Correção: o modo História usa a **mesma fonte de kana** da batalha (`$7E:4000`, carregada de `B4:ACCC`), então as v0.5/v0.6/ptBR v0.1 deixavam o texto japonês da história com letras trocadas. Agora a história carrega uma cópia da fonte original (novo banco, `$C0:E000`; chamada em `$8C:0050` redirecionada) e só a batalha usa a fonte modificada. Sem outras mudanças de texto.
+Análise da história (em andamento): roteiro em `$8C:9000–$CCDF+`, 58 cenas (tabela de ponteiros em `$8C:902C`), bytes de kana = código da fonte de batalha + 0x10 (07 = modo kana; 08/09/0a = páginas de kanji; 0c…0d = mensagem; 17/18 = 「 」).
+
 ## ptBR v0.1 (02/12/2026)
 `pt/patch/YuYuHakusho1993_ptBR_v0.1.ips` (aplicar na ROM JP, MD5 7c1b4a78dca0a2cd3acd23b419213601). **Primeira versão em português do Brasil: 291/291 mensagens de batalha**, com acentos (ã ç é ê í ó ô õ ú etc.), mesmos nomes dos personagens e furigana em romaji. Texto em `pt/battle_pt.tsv`. Alguns nomes de golpe foram encurtados para caber na caixa e no espaço de strings.
 
