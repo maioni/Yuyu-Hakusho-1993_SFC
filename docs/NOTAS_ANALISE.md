@@ -1,0 +1,60 @@
+# Yū Yū Hakusho (SFC, Namco, 12/12/1993) — análise inicial
+
+ROM: YuYuHakusho_1993_JP.sfc (2 MB, sem header, LoROM FastROM, título interno "YUUYUU HAKUSHO")
+MD5 7c1b4a78dca0a2cd3acd23b419213601 | SHA1 629090e5f085848548dd085de79952249e1fcaec
+
+## Achados
+- Mesmo formato do Tokubetsu-hen (1994): 2 MB, LoROM ($30), reset em $80:8000.
+- Descompressor LZ idêntico: Tokubetsu-hen $80:9ECA  ==  1993 $80:A5DC (arquivo 0x25DC). lzp.py serve para extrair/recomprimir.
+- ~2 mil blocos de 24 bytes do código do Tokubetsu-hen (bancos $80-$8F) aparecem idênticos em 1993 (mínimo; endereços absolutos relocados não entram na contagem).
+
+## A descobrir
+- tabela/ponteiros de texto, codificação, fonte (modo História, menus, batalha)
+- dados de personagens e golpes; sistema de senhas; cenas do modo História
+
+## Resultado da 2ª etapa — acesso aos gráficos (confirmado)
+- Convenção de chamada do descompressor idêntica à do Tokubetsu-hen:
+  PEA bb,bb / PLB / PLB / LDX #origem / LDY #destino_vram / JSL $80:A5DC
+- 78 chamadas encontradas (assets.py) → 57 recursos únicos, todos descomprimem limpos (extraido/*.bin, nome = offset no arquivo).
+- Identificados pela folha de contato (_folha_de_contato.png): fonte de kana/romaji 8x8 (07B28B), fonte kanji (06CE87, 07BA39),
+  placas "1P / 2P / COM / チーム戦" (078000), botões ABXYLSTR + START (07384A), retratos/arte dos personagens (0C28EF…1B57A4),
+  cenários (188000, 1899AA, 19105B…).
+- Pendente: tabela de texto/ponteiros e codificação; tilemaps; dados de personagens; modo História.
+
+## Etapa 3 — texto localizado
+- Tabela de ponteiros de 16 bits em $87:CDDB (arq 0x3CDDB): 291 strings (arq 0x3D021–0x3F31D), palavras de 16 bits terminadas em FFFF.
+  Mesma estrutura do texto de batalha do Tokubetsu-hen (lá: $83:D544). Dump em texto_batalha_hex.txt.
+- 000A inicia a fala, 000B/FFFF terminam; códigos 1xxx/2xxx em pares parecem furigana/kanji.
+- A fonte é um dicionário de glifos 8x8 (2bpp, 06CE87 etc.); é preciso montar a tabela código→caractere (ficheiro .tbl).
+  Caminho: OCR/comparação dos glifos 8x8 com uma fonte japonesa (Noto CJK está disponível) e conferir com o texto do Tokubetsu-hen.
+- Ferramentas: dis.py (desmontador 65816), ptrscan.py (acha tabelas de ponteiros de texto).
+
+## Etapa 4 - tentativa de tabela da fonte (06CE87)
+- 06CE87 = 491 tiles 8x8 de 1 bit (so plano 0 usado). Template matching contra Noto CJK (kana + JIS nivel 1) NAO funciona:
+  os tiles sao FRAGMENTOS de glifos 16x16 (metades/quartos de kanji reutilizados), nao caracteres inteiros.
+- Os pares 1xxx/2xxx nas strings de $87:CDDB provavelmente indicam como montar um glifo a partir dos fragmentos.
+- Proximo passo: capturar telas de texto no emulador (snes9x), ler o japones visualmente e associar codigo->caractere;
+  ou descompilar a rotina de desenho de texto (VRAM upload) para ver como os pares sao compostos.
+
+## Etapa 5 - screenshots enviadas pelo usuario (160 imagens, 1993_hakusho_japones.zip)
+Conteudo identificado (leitura visual):
+- Abertura: Namco / Yu Yu Hakusho Project, narracao do Yusuke e do Koenma (espada Koma-ken e espelho Ankoku-kyo), apresentacao Hiei e Kurama.
+- Menus: Story / Free battle (フリー対戦) / Option; Option = Key config + Sound settings (modo stereo/mono, qualidade, BGM No.00, voz No.00-65 com nomes).
+- Batalha: caixa de texto com falas e golpes + furigana (ex: 桑原「霊剣!!」, 鈴駒「魔妖妖ォ-!!」).
+- Free battle: formatos Tai-man (1v1 / 1P vs COM / 1P vs 2P) e Team battle; grade 3x6 = 18 lutadores:
+  幽助, 桑原, 蔵馬, 飛影, 幻海, 朱雀, 鈴駒, 酎, 凍矢, 陣, 史将, 死々若丸, 鈴木, 鴉, 武威, 戸愚呂兄, 戸愚呂弟, 是流.
+- Story: dialogos (左京, 雪菜, 蛍子, 桑原, 蔵馬, 幽助), tela de senha (大会の記録を入力してください!).
+- Creditos completos (dubladores e staff) e tela final おわり.
+Uso: referencia visual para montar a tabela codigo->caractere (comparar strings de $87:CDDB com cada tela).
+
+## Etapa 6 - motor de texto e decodificação por alinhamento com o Tokubetsu-hen (dez/2026)
+- Rotina de desenho do texto de batalha: 1993 $81:E187 (TH $82:D97B); mesma estrutura, endereços de fonte diferentes.
+  Palavras do texto: <$1000 = coluna de glifo 8x16 (16 B, 1bpp) em WRAM $7E:A000+cod*16 (TH: $9000);
+  $1000-$1FFF = kanji 16x16 (32 B) em $7E:B000+idx*32 (TH: $A000); >=$2000 = furigana (16 B) em $7F:E000+idx*16 (TH: $E800).
+  Saída vai por DMA $2118 (só plano 0 = 1bpp). As tabelas em WRAM são montadas na carga da cena (vazias na tela de senha, preenchidas ao entrar no modo História).
+- Ordem na string: <20xx = código do furigana> seguido de <10yy = kanji>. 20xx igual nos dois jogos; 10yy diferente.
+- Método (tools: th_map.py, align.py, sheet93.py): extrair as 279 strings de batalha do TH (ROM + comentário japonês do battle_text.txt do stoneboat), montar kana código->caractere (125 códigos, idênticos nos dois jogos) e kanji 10yy->caractere do TH;
+  alinhar cada string de 1993 com a do TH de mesma estrutura (esqueleto kana/20xx): 138 de 291 casam exatamente -> mapeia 136 códigos 10yy do 1993 (13 ambíguos).
+- Resultado: s93_decoded.txt (texto japonês legível das 291 strings, com [kXX] onde o kanji ainda não foi identificado) e s93_translation.csv (rascunho EN/PT reaproveitando as traduções do TH por casamento: 164 de 291 strings).
+- Atenção: as traduções do TH contêm códigos de furigana <$xx><$20> ligados à tabela de furigana do TH; não valem para o 1993, precisam ser regeradas.
+- Pendente para inserir: portar o motor VWF (main-vwf.asm do TH) para $81:E187, expandir a ROM (hoje 2 MB), gerar furigana/fonte latina, tratar os kanji restantes (ex.: 力 = k BF) pelas imagens dos glifos (B000) ou pelo texto dos modos História/menus (outras tabelas).

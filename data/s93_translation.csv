@@ -1,0 +1,292 @@
+idx93,jp,match,score,th_idx,en,pt
+0,『かわしたァ!!』,fuzzy,0.84,1,『<name>dodged the attack!!』,『<name>esquivou do ataque!!』
+1,『すかさず ジャンプ!!』,fuzzy,0.75,2,,
+2,『はねかえした!!』,fuzzy,0.87,42,Narrator 『<name><$0C><$20>ref<$40><$20>lected it!!』,Narrador 『<name><$0C><$20>reb<$40><$20>ateu o ataque!!』
+3,『おおっと! よりめいた!!』,exact,1.0,4,Narrator 『Whoa! <name>staggered!!』,Narrador 『Opa! <name>cambaleou!!』
+4,『ふっとんだ!!!』,fuzzy,0.69,5,,
+5,『ジャ~ンプ!!』,fuzzy,0.61,18,,
+6,『パンチを しかけた!!』,fuzzy,0.67,9,,
+7,『<r2F>体<r98>[kBF]が<r09>[kBD]<r99>[kBE]した!!』,exact,1.0,10,『<name><$86><$20>reco<$8D><$20>vere<$7B><$20>d v<$A1><$20>ital<$A2><$20>ity!!』,『<name><$86><$20>recu<$8D><$20>pero<$7B><$20>u a<$A1><$20> vita<$A2><$20>lidade!!』
+8,『しかし、あいては<r29>上<r0F>空だ～～っ!!』,fuzzy,0.82,11,『But the opponent is <$0E><$20>in the<$51><$20> air~~!!』,『Mas o oponente está <$0E><$20>no ar<$51><$20>~~!!』
+9,『<r37>闘<r20>志を<rC6>燃やした!!』,exact,1.0,12,『<name>fired up <$11><$20>fig<$78><$20>htin<$79><$20>g spirit!!』,『<name>acendeu o <$11><$20>esp<$78><$20>írit<$79><$20>o de luta!!』
+10,『<r53>霊<r98>[kBF]を<rC3>[kF6]めた!!』,exact,1.0,13,『<name>raised <$00><$20>spiri<$8D><$20>t pow<$7B><$20>er!<$A3><$20>』,『<name><$00><$20>ganh<$8D><$20>ou po<$7B><$20>der<$A3><$20> espiritual!』
+11,『<r4C>[kD6]<r9A>[k13]<r9B>[kD7]が アップ!』,fuzzy,0.7,14,,
+12,『<r37>闘<r20>志と<r53>霊<r98>[kBF]が アップ!!』,fuzzy,0.64,19,,
+13,『<r15>攻<r12>撃をかわしやすくなった!』,exact,1.0,16,Narrator 『<$0C><$20>Dodging g<$40><$20>ot easier!』,Narrador 『<$0C><$20>Fic<$40><$20>ou mais fácil esquivar!』
+14,『<r94>[kB9]<r95>[kBA]<r98>[kBF]が アップ!』,fuzzy,0.7,14,,
+15,『ジャンプ<r98>[kBF]が アップ!』,fuzzy,0.89,18,『<name>raised jump power!』,『<name>aumentou o poder de salto!』
+16,『パンチ<r98>[kBF]が アップ!!』,fuzzy,0.89,19,『<name>raised <$7A><$20>punch<$7B><$20> power!』,『<name>aumentou o <$7A><$20>poder<$7B><$20> do soco!』
+17,『<r9D>[kCA]きが にぶくなった!』,fuzzy,0.55,34,,
+18,『<r4C>[kD6]<r9A>[k13]<r9B>[kD7]が ダウン!!』,fuzzy,0.72,21,,
+19,『<r37>闘<r0C>気が うすれていく!!』,fuzzy,0.96,20,『<name>loses <$11><$20>fig<$94><$20>hting energy!』,『<name><$11><$20>per<$94><$20>de a energia de luta!』
+20,『<rB0>[kDC]が<r41>[kD9]じられているっ!!』,fuzzy,0.65,23,,
+21,『<rB0>[kDC]を<r41>[kD9]じられた!』,fuzzy,0.67,24,,
+22,『<rC5>[kF3]<r26>身に <r37>闘<r0C>気があふれた!!』,fuzzy,0.65,15,,
+23,『<r53>霊<r98>[kBF]が おちていく!!』,fuzzy,0.85,38,『<name>is full of <$00><$20>spiri<$94><$20>t e<$7D><$20>nergy!』,『<name><$00><$20>tem <$94><$20>ene<$7D><$20>rgia espiritual!』
+24,『うけとめた!!』,fuzzy,0.95,3,Narrator 『<name>blocked the attack!!』,Narrador 『<name>bloqueou o ataque!!』
+25,『<r2F>体<r98>[kBF]が[k5F]きく<r09>[kBD]<r99>[kBE]した～～!!』,fuzzy,0.61,28,,
+26,『<r53>霊<r0C>気が みなぎった!』,fuzzy,0.86,34,『<name>radiates <$00><$20>spiri<$94><$20>t energy!』,『<name><$00><$20>eman<$94><$20>a energia espiritual!』
+27,『<rB0>[kDC]の<rB7>[kBF]が みなぎった!』,fuzzy,0.69,34,,
+28,『ジャンプが[kDD][kDE]された!』,fuzzy,0.59,18,,
+29,[kB0]｢なにっ!?」,exact,1.0,32,<name> 「What!?」,<name> 「O quê!?」
+30,『ダウ～ン!!!』,fuzzy,0.73,21,,
+31,『<rC5>[kF3]<r26>身に <r53>霊<r0C>気がみなぎった!!!』,fuzzy,0.79,15,,
+32,『<rC5>[kF3]<r26>身に <rB0>[kDC]の<rB7>[kBF]がみなぎった!!!』,fuzzy,0.71,15,,
+33,『あいての<r53>霊<r0C>気を<r0D>吸<r23>収した!!』,fuzzy,0.94,36,『<name>absorbed the <$00><$20>oppon<$94><$20>ent<$95><$20> ener<$96><$20>gy!』,『<name><$00><$20>abso<$94><$20>rve<$95><$20>u a e<$96><$20>nergia dele!』
+34,幽助 ｢くらいやがれ!」,exact,1.0,43,Yūsuke 「Take this!」,Yūsuke 「Aguenta essa!」
+35,幽助 ｢<r53>霊<r15>光<r32>弾!!」,exact,1.0,44,Yūsuke 「<$00><$20>Spiri<$0C><$20>t Ligh<$0D><$20>t Bullet!!」,Yūsuke 「<$00><$20>Bala de<$0C><$20> Lu<$0D><$20>z Espiritual!!」
+36,幽助 ｢うらあぁっ!」,exact,1.0,45,Yūsuke 「Uraaa!」,Yūsuke 「Uraaa!」
+37,幽助 ｢<r01>霊<r00>丸－－－!!!」,exact,1.0,46,Yūsuke 「<$00><$20>Rei <$01><$20>Gan---!!」,Yūsuke 「<$00><$20>Rei Ga<$01><$20>n---!!」
+38,幽助 ｢ショットガ－－－ン!!!」,exact,1.0,47,Yūsuke 「Shotgun~~!!!」,Yūsuke 「Shotgun~~!!!」
+39,幽助 ｢だてに あの<rB8>世は<rA8>見てねえぜ!!」,exact,1.0,48,Yūsuke 「<$7C><$20>The af<$7D><$20>terlife taught me a lot!!」,Yūsuke 「Não <$7C><$20>visitei o <$7D><$20>além à toa!!」
+40,幽助 ｢<rB1>[kDF]<r14>[kE1]~! おれは<r4A>[kE0]けね~!!」,fuzzy,0.51,48,,
+41,桑原 ｢<r22>首<r03>位<r31>打<r21>者<r11>剣 !!」,exact,1.0,50,Kuwabara 「<$88><$20>Batti<$89><$20>ng C<$8A><$20>hamp <$08><$20>Sword!!」,Kuwabara 「<$88><$20>Espad<$89><$20>a <$8A><$20>Camp<$08><$20>eã de Rebatidas!!」
+42,桑原 ｢ぬおおぉ－－－っ!!!」,exact,1.0,51,Kuwabara 「Nuooo--!!」,Kuwabara 「Nuooo--!!」
+43,桑原 ｢<r53>霊<r11>剣!!」,exact,1.0,52,Kuwabara 「<$00><$20>Spirit<$08><$20> Sword!!」,Kuwabara 「<$00><$20>Esp<$08><$20>ada Espiritual!!」
+44,桑原 ｢おりゃぁ!」,fuzzy,0.91,53,Kuwabara 「Take that!」,Kuwabara 「Toma essa!」
+45,桑原 ｢とべ~っ!!!」,exact,1.0,54,Kuwabara 「Fly~!!!」,Kuwabara 「Voa~!!!」
+46,桑原 ｢のびり－－－!!」,exact,1.0,55,Kuwabara 「Stretch---!!」,Kuwabara 「Estica---!!」
+47,桑原 ｢まがれ～～～っ!!」,fuzzy,0.76,56,,
+48,桑原 ｢<rA0>二<r37>刀<r51>流!!!」,exact,1.0,57,Kuwabara 「<$10><$20>Two-<$11><$20>Sword<$07><$20> Style!!!」,Kuwabara 「<$10><$20>Est<$11><$20>ilo D<$07><$20>uas Espadas!!!」
+49,桑原 ｢どおりゃぁ－－－!!」,fuzzy,0.93,58,Kuwabara 「Take this---!!」,Kuwabara 「Toma isso---!!」
+50,桑原 ｢オレは しぶてぇぜ!!」,exact,1.0,59,Kuwabara 「I am a tough one!!」,Kuwabara 「Sou osso duro de roer!!」
+51,桑原 ｢<r11>剣よ!!」,exact,1.0,60,"Kuwabara 「<$08><$20>Sword, come!!」","Kuwabara 「<$08><$20>Espada, vem!!」"
+52,桑原 ｢うおお～っ! <rB2>[kE2]<rB3>[kE3]すわぁ～ん!!」,fuzzy,0.61,54,,
+53,『<rBE>[kEE]の<rB7>[kBF]で <r2F>体<r98>[kBF]<r09>[kBD]<r99>[kBE]～!!』,fuzzy,0.44,21,,
+54,『<r25>食<r4D>妖<r25>植<r44>物を<r24>召<rA1>喚した!』,exact,1.0,63,『<$7E><$20>Kuram<$7F><$20>a summ<$80><$20>oned<$81><$20> a man<$82><$20>-ea<$83><$20>ting<$84><$20> plant』,『<$7E><$20>Kura<$7F><$20>ma inv<$80><$20>ocou<$81><$20> uma <$82><$20>plant<$83><$20>a de<$84><$20>voradora』
+55,蔵馬 ｢<r8F>薇<r90>薔<r91>棘<r92>鞭<r93>刃!!」,exact,1.0,64,Kurama 「<$19><$20>Rose W<$1A><$20>hip!!」,Kurama 「<$19><$20>Chicote<$1A><$20> de Rosas!!」
+56,蔵馬 ｢<r41>風<r08>華<r04>円<r43>舞<r2A>陣 !!」,exact,1.0,65,Kurama 「<$14><$20>Flowe<$15><$20>r Da<$16><$20>nce <$17><$20>in the<$18><$20> Wind!!」,Kurama 「<$14><$20>Dan<$15><$20>ça d<$16><$20>as <$17><$20>Flor<$18><$20>es ao Vento!!」
+57,『<r4A>魔<r09>界のオジギソウを<r24>召<rA1>喚した!!』,exact,1.0,66,『<name><$2A><$20>sum<$A1><$20>mone<$83><$20>d a M<$84><$20>akai mimosa!!』,『<name><$2A><$20>inv<$A1><$20>ocou<$83><$20> a mi<$84><$20>mosa do Makai!!』
+58,蔵馬 ｢きれいな<r3E>薇<r4E>薔には <rA2>棘があるのさ．．」,exact,1.0,67,Kurama 「<$3E><$20>Beautif<$4E><$20>ul roses ha<$A2><$20>ve thorns...」,Kurama 「<$3E><$20>Toda ro<$4E><$20>sa bela tem<$A2><$20> espinhos...」
+59,『<rA3>体から シマネキ<r2E>草が!』,exact,1.0,68,『<$C7><$20>Shima<$C8><$20>nek<$C9><$20>i grass clung to <name>』,『<$C7><$20>Erva <$C8><$20>Shi<$C9><$20>maneki grudou em <name>』
+60,蔵馬 ｢<r08>[kE4]つ．．かあさんのためにも．．!!」,fuzzy,0.55,69,,
+61,蔵馬 ｢フッ．．」,exact,1.0,69,Kurama 「Hmph...」,Kurama 「Hmph...」
+62,蔵馬 ｢たあ－－っ!!」,exact,1.0,70,Kurama 「Taaa---!!」,Kurama 「Taaa---!!」
+63,蔵馬 ｢はあっ!!」,exact,1.0,71,Kurama 「Haaa!!」,Kurama 「Haaa!!」
+64,[kB0][kB0][kB0][kB0]<r4B>[k7D]<r13>幻<r08>[k0B]の<r08>[k0B]<r42>[k77],exact,1.0,72,<$15><$20>Dream Flo<$BC><$20>wer Pollen,<$15><$20>Pól<$BC><$20>en da Flor Onírica
+65,[kB0][kB0][kB0][kB0] <r3E>薇<r4E>薔の<r15>[k22]<r0C>気,fuzzy,0.27,64,,
+66,[kB0][kB0][kB0][kB0] シマネキ<r2E>草の<80>ネ,exact,1.0,74,<$3B><$20>Shimaneki Grass Seed,Semente da <$3B><$20>Erva Shimaneki
+67,オジギソウ｢キルキル ．．．．!!」,fuzzy,0.65,75,,
+68,飛影 ｢はぁっ!」,exact,1.0,76,Hiei 「Haaa!」,Hiei 「Haaa!」
+69,飛影 ｢くらえ!!」,exact,1.0,77,Hiei 「Take this!」,Hiei 「Receba isto!」
+70,飛影 ｢<r27>邪<r05>王<r04>炎<r1D>殺<r11>剣!!」,exact,1.0,78,Hiei 「<$02><$20>Evil F<$04><$20>lame Sla<$05><$20>ying <$08><$20>Sword!!」,Hiei 「<$02><$20>Espad<$04><$20>a das<$05><$20> Cha<$08><$20>mas Mortais!!」
+71,飛影 ｢死ね．．」,fuzzy,0.9,79,Hiei 「<$78><$20>Die...」,Hiei 「<$78><$20>Morra...」
+72,飛影 ｢<r04>炎<r1D>殺<r16>[k24]<r51>[k85]<r3B>波!!」,fuzzy,0.77,80,,
+73,飛影 ｢<r04>炎<r1D>殺<r55>[k8A]<r19>獄<r24>[k3D]!!」,fuzzy,0.77,81,,
+74,飛影 ｢<r1F>残<rA4>像だ．．」,exact,1.0,82,Hiei 「Just an <$CB><$20>afte<$CC><$20>rimage...」,Hiei 「Só uma <$CB><$20>ima<$CC><$20>gem residual...」
+75,飛影 ｢<r27>邪<r0B>[k0F]の<rB7>[kBF]をなめるなよ!!」,exact,1.0,83,Hiei 「<$27><$20>Do not mock<$0B><$20> the Evil Eye!」,Hiei 「<$27><$20>Não subestime<$0B><$20> o Olho Maligno!」
+76,飛影 ｢．．<rB2>[kE2]<rB3>[kE3]．．」,fuzzy,0.82,79,Hiei 「<$78><$20>Die...」,Hiei 「<$78><$20>Morra...」
+77,飛影 ｢たあっ!」,exact,1.0,84,Hiei 「Taaa!」,Hiei 「Taaa!」
+78,飛影 ｢おれのスピ~ドについてこれるか?!」,fuzzy,0.98,85,Hiei 「Can you keep up with my speed?」,Hiei 「Acompanha a minha velocidade?」
+79,飛影 ｢ふんっ!」,exact,1.0,86,Hiei 「Hmph!」,Hiei 「Hunf!」
+80,飛影 ｢はああ～っっ!」,exact,1.0,87,Hiei 「Haaa~!」,Hiei 「Haaa~!」
+81,飛影 ｢フッ．．」,exact,1.0,69,Kurama 「Hmph...」,Kurama 「Hmph...」
+82,[kB0][kB0][kB0][kB0][kB0] <r4D>妖[kB0]<r11>剣,exact,1.0,89,<$4D><$20>Demon<$11><$20> Sword,<$4D><$20>Espada D<$11><$20>emoníaca
+83,『1<C7><r09>[kBD]<rA7>斬り!!!』,fuzzy,0.55,90,,
+84,飛影 ｢<r04>炎<r1D>殺．．,fuzzy,0.8,91,Hiei 「<$02><$20>Flam<$04><$20>e Slay<$05><$20>ing...」,Hiei 「<$02><$20>Chama<$04><$20>s Mor<$05><$20>tais...」
+85,幻海 ｢<r53>霊<r15>光<r32>弾!!」,exact,1.0,44,Yūsuke 「<$00><$20>Spiri<$0C><$20>t Ligh<$0D><$20>t Bullet!!」,Yūsuke 「<$00><$20>Bala de<$0C><$20> Lu<$0D><$20>z Espiritual!!」
+86,幻海 ｢はあぁ－－－っ!」,exact,1.0,95,Genkai 「Haaa---!」,Genkai 「Haaa---!」
+87,幻海 ｢<r53>霊<r15>光<r0E>鏡<r3D>反<r24>衝!!」,exact,1.0,96,Genkai 「<$00><$20>Spiri<$0C><$20>t Mi<$2C><$20>rror <$2D><$20>Refle<$0B><$20>ction!!」,Genkai 「<$00><$20>Espelh<$0C><$20>o de <$2C><$20>Luz <$2D><$20>Espi<$0B><$20>ritual!!」
+88,幻海 ｢<r53>霊<r0B>丸!!」,exact,1.0,99,Genkai 「<$00><$20>Rei <$01><$20>Gan!!」,Genkai 「<$00><$20>Rei Ga<$01><$20>n!!」
+89,幻海 ｢<r15>光!,exact,1.0,98,Genkai 「<$0C><$20>Light!」,Genkai 「<$0C><$20>Luz!」
+90,幻海 ｢<rA5>[kCD]!!!」,fuzzy,0.78,99,,
+91,幻海 ｢<r0C>気にいらないね．．!!」,exact,1.0,100,Genkai 「<$94><$20>I do not like it...!!」,Genkai 「<$94><$20>Isso me desagrada...!!」
+92,幻海 ｢<r15>光! <r29>浄!!,exact,1.0,101,Genkai 「<$0C><$20>Light!<$0E><$20> Purify!!」,Genkai 「<$0C><$20>Luz!<$0E><$20> Pureza!!」
+93,幻海 ｢<r15>光! <r29>浄!! <r1C>裁!!!」,exact,1.0,102,Genkai 「<$0C><$20>Light! <$0E><$20>Purify!! J<$0F><$20>udgment!!!」,Genkai 「<$0C><$20>Luz!<$0E><$20> Pur<$0F><$20>eza!! Juízo!!!」
+94,幻海 ｢ふんっ!」,exact,1.0,86,Hiei 「Hmph!」,Hiei 「Hunf!」
+95,[k9E][kA1] ｢<rA6>[kCE]<r05>[kCF]<rA7>[kD0]!!」,fuzzy,0.56,175,,
+96,[k9E][kA1] ｢<r02>[k00]<r16>[k24]<r4D>妖<r56>[k8B]<r2A>陣!!」,fuzzy,0.5,111,,
+97,<91>ル<AA> ｢[k9E][kA1][kD1]! おてつだいしますわ!!」,fuzzy,0.34,273,,
+98,[k9E][kA1] ｢<r02>[k00]<r16>[k24]<r2E>走<r4F>雷<r12>撃!!」,fuzzy,0.5,124,,
+99,[k9E][kA1] ｢とくと<rA8>見り!」,fuzzy,0.53,169,,
+100,[k9E][kA1] ｢<r02>[k00]<r16>[k24]<r4F>雷<r2A>[kC0]<r11>拳!!」,fuzzy,0.5,175,,
+101,[k9E][kA1] ｢くらえッ!」,fuzzy,0.7,77,,
+102,[k9E][kA1] ｢<r02>[k00]<r16>[k24]<r4F>雷<r15>光<r3B>波ァ－－－!」,fuzzy,0.54,140,,
+103,[kB0][kB0][kB0][kB0] <r02>[k00]<r16>[k24]<r4D>妖<r50>[k83]<r33>笛,fuzzy,0.31,89,,
+104,[k9E][kA1] ｢<rC4>[kF5]<r19>獄<r02>[k00]<r16>[k24]<r4F>雷<r15>光<r3B>波ァァ－－!」,fuzzy,0.43,119,,
+105,[k9E][kA1] ｢<rA8>見るがいい!」,fuzzy,0.64,224,,
+106,<91>ル<AA> ｢すきあり～っ!!」,fuzzy,0.47,71,,
+107,[k9E][kA1] ｢フッ．」,fuzzy,0.63,69,,
+108,『<91>ル<AA>の つっつき<r15>攻<r12>撃!!』,fuzzy,0.41,157,,
+109,『<91>ル<AA>が まとわりついた!!』,fuzzy,0.58,173,,
+110,鈴駒 ｢オイラのウゴキが <rA8>見えるかな?」,exact,1.0,106,Rinku 「<$7D><$20>Can you see my moves?」,Rinku 「<$7D><$20>Consegue ver meus movimentos?」
+111,鈴駒 ｢はあぁっ!」,exact,1.0,107,Rinku 「Haaa!」,Rinku 「Haaa!」
+112,鈴駒 ｢くらえっ!」,exact,1.0,108,Rinku 「Take that!」,Rinku 「Toma essa!」
+113,鈴駒 ｢<rA9>[k1C]の<r1E>[k28]<rAA>[k7A]だよ～～ん!」,fuzzy,0.71,109,,
+114,鈴駒 ｢あらよっとっ!」,exact,1.0,110,Rinku 「Here goes!」,"Rinku 「Opa, lá vai!」"
+115,鈴駒 ｢<r6D>盾<r6E>妖<r6F>妖ォ~!!」,exact,1.0,111,Rinku 「<$55><$20>Shiel<$56><$20>d Yo-Y<$57><$20>o~!!」,Rinku 「<$55><$20>Ioiô E<$56><$20>scudo<$57><$20>~!!」
+116,鈴駒 ｢<r74>[k5F]<r75>[k32]<r76>[k86]~!!!」,fuzzy,0.72,115,,
+117,鈴駒 ｢<r77>魔<r78>妖<r79>妖ォ~!!」,exact,1.0,113,Rinku 「<$52><$20>Demon<$53><$20> Yo-Y<$54><$20>o~!!」,Rinku 「<$52><$20>Ioiô D<$53><$20>emoní<$54><$20>aco~!!」
+118,鈴駒 ｢くらえっ!!!」,exact,1.0,114,Rinku 「Take that!!」,Rinku 「Toma essa!!」
+119,鈴駒 ｢<r65>双<r66>妖<r67>妖ォ~!!!」,exact,1.0,115,Rinku 「<$58><$20>Twin <$59><$20>Yo-Yo<$5A><$20>~!!!」,Rinku 「<$58><$20>Ioiô D<$59><$20>uplo~!!<$5A><$20>!」
+120,鈴駒 ｢へへっ どこねらってんの?」,exact,1.0,116,"Rinku 「Hehe, where are you aiming?」","Rinku 「Hehe, onde tá mirando?」"
+121,鈴駒 ｢たあっ!!」,fuzzy,0.9,117,Rinku 「Yaaa!!」,Rinku 「Yaaa!!」
+122,鈴駒 ｢へへっ!」,exact,1.0,118,Rinku 「Hehe!」,Rinku 「Hehe!」
+123,幻流 ｢はあぁ－－－っ!」,exact,1.0,95,Genkai 「Haaa---!」,Genkai 「Haaa---!」
+124,[kB0][kB0][kB0][kB0] <r4A>魔<r04>炎<r4D>妖<r43>武<r2A>陣,fuzzy,0.31,89,,
+125,幻流 ｢はあっ!」,fuzzy,0.74,71,,
+126,幻流 ｢くらえっ!」,exact,1.0,108,Rinku 「Take that!」,Rinku 「Toma essa!」
+127,[kB0][kB0][kB0][kB0] <r4A>魔<r04>炎<r23>[k3A]<r52>[k88]<rC2>波,fuzzy,0.25,80,,
+128,[kB0][kB0][kB0][kB0] <r4A>魔<r04>炎<r4D>妖<r15>光<r32>弾,fuzzy,0.43,94,,
+129,[kB0][kB0][kB0][kB0] <r4A>魔<r04>炎<r51>流<r2C>[k4C]<r2A>[k49],fuzzy,0.25,176,,
+130,[kB0][kB0][kB0][kB0] <r4A>魔<r04>炎<r04>円<r1F>斬<r12>撃,fuzzy,0.38,275,,
+131,幻流 ｢スミクズにしてやる．．!!」,fuzzy,0.5,100,,
+132,幻流 ｢ふんっ!!」,exact,1.0,179,Bui 「Hunf!!」,Bui 「Hunf!!」
+133,幻流 ｢とうっ!」,fuzzy,0.71,169,,
+134,『炎の<r4D>妖<r0C>気が たちこめた!!』,fuzzy,0.64,40,,
+135,[kA4] ｢ぬ<50>おおぉ－－－－!!」,fuzzy,0.71,51,,
+136,[kA4] ｢『<r06>[k12]<r1A>殺し』、こいつは<r0C>[kD3]くぜェ!!」,fuzzy,0.44,134,,
+137,[kA4] ｢ウイ～ック．．!」,fuzzy,0.52,69,,
+138,[kA4] ｢おえええぇ－－－!!!」,fuzzy,0.65,51,,
+139,[kA4] ｢すっきりしたぜ<9F>．．」,fuzzy,0.39,191,,
+140,[kA4] ｢いくぜ<9F>!!」,fuzzy,0.56,134,,
+141,[kA4] ｢ふんっ!」,fuzzy,0.82,86,Hiei 「Hmph!」,Hiei 「Hunf!」
+142,[kA4] ｢くらえ<9F>!!」,fuzzy,0.7,77,,
+143,[kA4] ｢うおぉりゃあぁ!!!」,fuzzy,0.62,58,,
+144,[kA4] ｢くらえ<9F>ンンン!」,fuzzy,0.56,77,,
+145,[kA4] ｢<rB4>[k35]が まわってきやがったぜ．．」,fuzzy,0.5,233,,
+146,[kA4] ｢<AA><B8><AA><B8>ッ．」,fuzzy,0.3,69,,
+147,[kA4] ｢ウプッ!!!!!」,fuzzy,0.6,175,,
+148,[kA4] ｢くらいやがれ<9F>!!」,fuzzy,0.71,43,,
+149,[kA4] ｢はあッ!!」,fuzzy,0.82,170,Karasu 「Haa!」,Karasu 「Haa!」
+150,[kB0][kB0][kB0][kB0][kB0] <r22>[k35]<r4D>妖<r11>拳,fuzzy,0.33,89,,
+151,[kB0][kB0][kB0][kB0][kB0]<r2B>[k4B]<r13>幻<r4D>妖<r3F>縛,fuzzy,0.17,89,,
+152,[kB0][kB0][kB0][kB0][kB0] <r22>[k35]<r4D>妖<r32>弾,fuzzy,0.33,89,,
+153,[kB0][kB0][kB0][kB0][kB0]<r22>[k35]<r4D>妖<r24>掌<r48>壁,fuzzy,0.17,89,,
+154,[kB0][kB0][kB0][kB0][kB0]<r22>[k35]<r4D>妖<r2F>[k5D]<r26>身,fuzzy,0.17,89,,
+155,凍矢 ｢はぁ－－っ!」,exact,1.0,119,Tōya 「Haaa---!」,Tōya 「Haaa---!」
+156,凍矢 ｢死ねっ!!」,fuzzy,1.0,120,Tōya 「<$78><$20>Die!!」,Tōya 「<$78><$20>Morra!!」
+157,凍矢 ｢<r28>呪<r40>氷<r37>凍<r26>身!!」,exact,1.0,121,Tōya 「<$21><$20>Curse<$1C><$20>d Ice: F<$1D><$20>rozen<$1E><$20> Body!!」,Tōya 「<$21><$20>Ge<$1C><$20>lo Ma<$1D><$20>ldi<$1E><$20>to: Corpo Congelado!!」
+158,凍矢 ｢くらえっ!!」,exact,1.0,122,Tōya 「Take this!!」,Tōya 「Tome isto!!」
+159,凍矢 ｢<r28>呪<r40>氷<r37>凍<r10>結<r2A>陣!!」,exact,1.0,123,Tōya 「<$21><$20>Curse<$1C><$20>d Ice:<$1D><$20> Freeze<$1F><$20> Form<$18><$20>ation!!」,Tōya 「<$21><$20>Ge<$1C><$20>lo Ma<$1D><$20>ldi<$1F><$20>to: For<$18><$20>mação Gélida!!」
+160,凍矢 ｢<r28>呪<r40>氷<r2E>走<r4D>妖<r3B>波!!」,exact,1.0,124,Tōya 「<$21><$20>Curs<$1C><$20>ed Ic<$3B><$20>e: Sw<$3E><$20>ift<$03><$20> Wave!!」,Tōya 「<$21><$20>Ge<$1C><$20>lo Ma<$3B><$20>ldit<$3E><$20>o: <$03><$20>Onda Veloz!!」
+161,凍矢 ｢<r28>呪<r40>氷<r15>光<r24>晶<r48>壁!!」,exact,1.0,125,Tōya 「<$21><$20>Curs<$1C><$20>ed Ic<$0C><$20>e: Cr<$0B><$20>ysta<$22><$20>l Wall!!」,Tōya 「<$21><$20>Ge<$1C><$20>lo Mal<$0C><$20>dit<$0B><$20>o: Mu<$22><$20>ro de Cristal!!」
+162,凍矢 ｢<r4A>魔<r33>笛<r1E>霞<r32>弾<r21>射!!」,exact,1.0,126,Tōya 「<$2A><$20>Demon<$45><$20> Flute<$46><$20>: Mi<$0D><$20>st Ba<$47><$20>rrage!!」,Tōya 「<$2A><$20>Fl<$45><$20>auta D<$46><$20>emon<$0D><$20>íaca<$47><$20>: Tiro de Névoa!!」
+163,凍矢 ｢<r28>呪<r40>氷<r11>剣!!」,exact,1.0,127,Tōya 「<$21><$20>Curse<$1C><$20>d Ice <$08><$20>Sword!!」,Tōya 「<$21><$20>Es<$1C><$20>pada<$08><$20> de Gelo Maldito!!」
+164,凍矢 ｢あつくなるな．．さましてやりう」,exact,1.0,128,Tōya 「Calm down... I will chill you.」,Tōya 「Calma... vou te esfriar.」
+165,凍矢 ｢ふんっ!」,exact,1.0,86,Hiei 「Hmph!」,Hiei 「Hunf!」
+166,『氷の<r4D>妖<r0C>気が あたりにひりがる!!』,fuzzy,1.0,130,『Icy <$9C><$20>demo<$93><$20>n en<$94><$20>ergy spreads all around!』,『<$9C><$20>A ene<$93><$20>rgia<$94><$20> demoníaca gélida se espalha!』
+167,『<r0A>風をあやつり <rAB>浮き<rAC>上がった!』,exact,1.0,131,『<$CF><$20>Jin co<$D0><$20>ntrol<$D1><$20>s the <$D2><$20>wind<$D3><$20> and f<$D4><$20>loats up!』,『<$CF><$20>Jin co<$D0><$20>ntrol<$D1><$20>a o ven<$D2><$20>to e<$D3><$20> flutu<$D4><$20>a!』
+168,陣 ｢むんっ!!」,exact,1.0,132,Jin 「Hmph!!」,Jin 「Hunf!!」
+169,陣 ｢<r3F>爆<r41>風<r24>障<r48>壁!!」,exact,1.0,133,Jin 「<$14><$20>Explosi<$0B><$20>ve Wind <$22><$20>Barrier!」,Jin 「<$14><$20>Mu<$0B><$20>ralha<$22><$20> de Vento Explosivo!」
+170,陣 ｢いっくぞォ~!!」,exact,1.0,134,Jin 「Here I come~!」,Jin 「Lá vou eu~!」
+171,陣 ｢<r22>[k39]<r4E>[k81]<r2D>旋<r47>風<r11>拳!!」,fuzzy,0.75,137,,
+172,陣 ｢<r22>[k39]<r4E>[k81]<r2D>旋<r47>風<r11>拳!!」,fuzzy,0.75,137,,
+173,陣 ｢ダブル<r2D>旋<r47>風<r11>拳!!!」,exact,1.0,137,Jin 「<$49><$20>Double<$4A><$20> W<$25><$20>hirlw<$26><$20>ind <$08><$20>Fist!」,Jin 「<$49><$20>Punho<$4A><$20> do <$25><$20>Fura<$26><$20>cão<$08><$20> Duplo!」
+174,陣 ｢<r22>[k39]<r4E>[k81]<r36>[k68]<r47>風<r12>撃!!」,fuzzy,0.67,133,,
+175,陣 ｢<r22>[k39]<r4E>[k81]<r52>[k88]<r47>風<r1F>斬!!」,fuzzy,0.73,139,,
+176,陣 ｢はぁ－－－っ!」,fuzzy,0.91,140,Jin 「Taaa---!」,Jin 「Taaa--!」
+177,陣 ｢オラぁ ワクワクしてきただ!」,exact,1.0,141,Jin 「I am getting all fired up!」,Jin 「Tô empolgado!」
+178,陣 ｢いい<r0A>風だなァ!」,exact,1.0,142,Jin 「<$0A><$20>What a nice breeze!」,Jin 「<$0A><$20>Que vento bom!」
+179,陣 ｢いっくぞォ－－!」,fuzzy,0.96,143,Jin 「Here I come--!」,Jin 「Lá vou eu--!」
+180,[kAB][kA0] ｢いでよ! マッド<0C>ド－－ルッ!!」,fuzzy,0.39,47,,
+181,[kAB][kA0] ｢<7B>ンド<0C>スト－<91>!!」,fuzzy,0.35,217,,
+182,[kAB][kA0] ｢くらえッ!」,fuzzy,0.7,77,,
+183,[kAB][kA0] ｢ゆくぞッ!」,fuzzy,0.7,153,,
+184,[kAB][kA0] ｢<r22>[k39]<r4E>[k81]<rAD>[kB3]<r38>[kB4]<r37>闘<r03>[k03]!」,fuzzy,0.42,181,,
+185,[kAB][kA0] ｢スト－ン<0C><85>ックル!!」,fuzzy,0.41,47,,
+186,[kAB][kA0] ｢<BB>ンバ－<0C><80>ックル!!」,fuzzy,0.4,217,,
+187,[kAB][kA0] ｢ア－スシェイカ－－ッ!!」,fuzzy,0.52,152,,
+188,[kAB][kA0] ｢<9B>ック<0C>バルカン!!」,fuzzy,0.41,175,,
+189,[kAB][kA0] ｢見よッ!!」,fuzzy,0.67,175,,
+190,[kAB][kA0] ｢どちらが本物か わかるかな?」,fuzzy,0.46,106,,
+191,[kAB][kA0] ｢<2F>んなに <r20>死にたいか?!」,fuzzy,0.37,32,,
+192,[kAB][kA0] ｢どこをねらっている?!」,fuzzy,0.59,116,,
+193,[kAB][kA0] ｢フンッ!」,fuzzy,0.59,105,,
+194,[kAB][kA0] ｢<2F>れッ!」,fuzzy,0.5,105,,
+195,[kAB][kA0] ｢<2F>してェ!」,fuzzy,0.41,59,,
+196,[kAB][kA0] ｢<2F>してェ! <rAE>[kB2]<r1D>殺のォオ－－!!」,fuzzy,0.44,55,,
+197,死々若丸 ｢うけてみよッ!!」,exact,1.0,145,Shishiwakamaru 「Withstand this!!」,Shishiwakamaru 「Receba isto!!」
+198,死々若丸 ｢くらうがいいッ!」,fuzzy,0.71,153,,
+199,死々若丸 ｢<r07>怨<r14>呼<r24>障<r3F>縛<r48>壁!!」,exact,1.0,146,Shishiwakamaru 「<$27><$20>Gru<$28><$20>dg<$0B><$20>e Bi<$29><$20>nding <$22><$20>Wall!」,Shishiwakamaru 「<$27><$20>Mu<$28><$20>ral<$0B><$20>ha do <$29><$20>Rancor<$22><$20>!」
+200,[kB0][kB0][kB0][kB0] <r20>死<r34>出の<r3B>[k04]<r1B>[k03],exact,1.0,147,<$AD><$20>Feather<$AE><$20> Robe o<$AF><$20>f Death,<$AD><$20>Manto<$AE><$20> da Mo<$AF><$20>rte
+201,死々若丸 ｢<r4A>魔<r16>哭<r4C>冥<r19>獄<r2E>奏!!」,exact,1.0,148,Shishiwakamaru 「<$2A><$20>Hel<$4B><$20>l Requi<$2B><$20>em!<$4C><$20>」       <$3B><$20>,Shishiwakamaru 「<$2A><$20>Ca<$4B><$20>nção d<$2B><$20>o In<$4C><$20>ferno!<$3B><$20>」
+202,死々若丸 ｢<r4A>魔<r16>哭<r4C>鳴<r1F>斬<r11>剣!」,exact,1.0,149,Shishiwakamaru 「<$2A><$20>Wai<$4B><$20>ling S<$2B><$20>wor<$3F><$20>d!」  <$08><$20>,Shishiwakamaru 「<$2A><$20>Es<$4B><$20>pada d<$2B><$20>o La<$3F><$20>ment<$08><$20>o!」
+203,死々若丸 ｢<r3F>爆<r35>吐<r39>髑<r25>触<r2E>葬!!!」,exact,1.0,150,Shishiwakamaru 「<$4D><$20>Sku<$4E><$20>ll Buri<$4F><$20>al!」  <$50><$20>,Shishiwakamaru 「<$4D><$20>Fu<$4E><$20>neral da<$4F><$20> Cave<$50><$20>ira!」
+204,死々若丸 ｢<r3F>爆<r35>吐<r07>怨<r3F>縛<r28>呪!!」,exact,1.0,151,Shishiwakamaru 「<$4D><$20>Curs<$27><$20>e of<$29><$20> Grudg<$3C><$20>e!」,Shishiwakamaru 「<$4D><$20>Mald<$27><$20>ição<$29><$20> do Ranc<$3C><$20>or!」
+205,死々若丸 ｢たぁ－－－ッ!」,exact,1.0,152,Shishiwakamaru 「Taaa---!」,Shishiwakamaru 「Taaa---!」
+206,死々若丸 ｢おまえは<rB5>殺す!」,fuzzy,0.74,273,,
+207,死々若丸 ｢ゆくぞッ!!」,exact,1.0,153,Shishiwakamaru 「Here I come!」,Shishiwakamaru 「Lá vou eu!」
+208,死々若丸 ｢はあぁ－－－ッ!」,exact,1.0,154,Shishiwakamaru 「Haaa---!」,Shishiwakamaru 「Haaa--!」
+209,死々若丸 ｢<r24>[k00]<r20>[k02]<r2D>[k4F]<rC8>[k01]!!」,fuzzy,0.69,153,,
+210,死々若丸 ｢ふんッ!」,exact,1.0,156,Shishiwakamaru 「Hmph!」,Shishiwakamaru 「Hunf!」
+211,『<r20>死の<r4D>妖<r0C>気で あたりをつつんだ!!』,exact,1.0,157,『<$20><$20>Death en<$4D><$20>ergy fills<$0C><$20> the area!!』,『<$20><$20>A energia d<$4D><$20>a morte envo<$0C><$20>lveu o local!!』
+212,鈴海 ｢どうだ! <r3F>爆<r3A>[k69]<r15>[k21]<r2F>体!!」,fuzzy,0.54,101,,
+213,[kB0][kB0][kB0][kB0] <r20>死<r34>出の<r3B>[k04]<r1B>[k03],exact,1.0,147,<$AD><$20>Feather<$AE><$20> Robe o<$AF><$20>f Death,<$AD><$20>Manto<$AE><$20> da Mo<$AF><$20>rte
+214,鈴海 ｢クラウンズ<0C>イリ<A4>－ジョン!!」,fuzzy,0.34,99,,
+215,[kB0][kB0][kB0][kB0][kB0] <r30>[k2F]しの<r11>剣,fuzzy,0.31,89,,
+216,鈴海 ｢レイン<BB>－<0C><7B>イク<9B>ン!!」,fuzzy,0.31,99,,
+217,鈴海 ｢<7B>イク<9B>ン<0C>ウェ－ブ!」,fuzzy,0.32,95,,
+218,鈴海 ｢はあぁ－－－っ!」,exact,1.0,95,Genkai 「Haaa---!」,Genkai 「Haaa---!」
+219,鈴海 ｢くらいたまえっ!」,fuzzy,0.78,108,,
+220,鈴海 ｢みにくいものには <r20>死を!!」,fuzzy,0.47,114,,
+221,鈴海 ｢[kEF]は <rB9>[kE8]<rBA>[kE9]をつくるっ!!」,fuzzy,0.55,114,,
+222,鈴海 ｢[kEF]は [kF4]しいッ !!!!!」,fuzzy,0.59,102,,
+223,鈴海 ｢これだっ !!!」,fuzzy,0.64,114,,
+224,鈴海 ｢<AB> !!!」,fuzzy,0.58,112,,
+225,『カ~ドの<r28>呪<r3F>縛で、パワ~ダウン!!』,fuzzy,0.45,21,,
+226,鈴海 ｢<r3F>爆<r54>裂<9B><79>ットォ～ッ !!!!!」,fuzzy,0.48,102,,
+227,鈴海 ｢[kEF]は たくましいッ !!!!!」,fuzzy,0.56,102,,
+228,[kB0][kB0][kB0][kB0] <r57>支<r58>配<r59>者<r5A>機<r5B>雷,exact,1.0,158,<$D5><$20>Mine<$D6><$20> of t<$D7><$20>he Rul<$D8><$20>er <$D9><$20>,<$D5><$20>Mina<$D6><$20> do D<$D7><$20>omina<$D8><$20>dor<$D9><$20>
+229,鴉 ｢<rAF>[kB5]け!」,fuzzy,0.67,169,,
+230,[kB0][kB0][kB0][kB0][kB0] <r80>手<r81>[k8E]<r82>弾,exact,1.0,160,Karasu 「<$EB><$20>Hand G<$EC><$20>renade」,Karasu 「<$EB><$20>Granad<$EC><$20>a de Mão」
+231,[kB0][kB0][kB0][kB0][kB0] <r83>閃<r84>光<r85>弾,exact,1.0,161,Karasu 「<$6C><$20>Flash <$6D><$20>Bomb!」,Karasu 「<$6C><$20>Bomba<$6D><$20> de Luz!」
+232,[kB0][kB0][kB0][kB0][kB0]<r88>地<r89>下<r8A>爆<r8B>弾,exact,1.0,162,Karasu 「<$A6><$20>Und<$A7><$20>ergr<$A8><$20>oun<$A9><$20>d Bomb!」,Karasu 「<$A6><$20>Bom<$A7><$20>ba Su<$A8><$20>bte<$A9><$20>rrânea!」
+233,[kB0][kB0][kB0][kB0][kB0]<r7A>追<r7B>跡<r7C>爆<r7D>弾,exact,1.0,163,Karasu 「<$ED><$20>Chas<$EE><$20>er <$EF><$20>Bomb!」,Karasu 「<$ED><$20>Bomb<$EE><$20>a P<$EF><$20>erseguidora!」
+234,<r88>地<r89>下<r8A>爆<r8B>弾 ｢つかまえた．．」,exact,1.0,164,<$A6><$20>Unde<$A7><$20>rgro<$A8><$20>un<$A9><$20>d Bomb 「Got you...」,<$A6><$20>Bomb<$A7><$20>a Su<$A8><$20>bt<$A9><$20>errânea 「Peguei você...」
+235,鴉 ｢フッ．．」,fuzzy,0.74,69,,
+236,鴉 ｢こおおおお!!」,exact,1.0,165,Karasu 「Koooo!!」,Karasu 「Koooo!!」
+237,<r88>地<r89>下<r8A>爆<r8B>弾 ｢キキキキ．．」,exact,1.0,166,<$A6><$20>Unde<$A7><$20>rgro<$A8><$20>un<$A9><$20>d Bomb 「Kikikiki...」,<$A6><$20>Bomb<$A7><$20>a Su<$A8><$20>bt<$A9><$20>errânea 「Kikikiki...」
+238,<r7A>追<r7B>跡<r7C>爆<r7D>弾 ｢ギギギギッ!!」,exact,1.0,167,<$ED><$20>Chase<$EE><$20>r B<$EF><$20>omb 「Gigigigi!!」,<$ED><$20>Bomba<$EE><$20> Pe<$EF><$20>rseguidora 「Gigigigi!!」
+239,鴉 ｢フッ．．愚かな．．」,fuzzy,0.75,69,,
+240,鴉 ｢とうッ!」,exact,1.0,169,Karasu 「Tou!」,Karasu 「Tou!」
+241,鴉 ｢はあッ!」,exact,1.0,170,Karasu 「Haa!」,Karasu 「Haa!」
+242,鴉 ｢フフッ．．．．!!」,fuzzy,0.87,168,Karasu 「Fufufufu...!!」,Karasu 「Fufufufu...!!」
+243,[kB0][kB0][kB0][kB0][kB0] <r20>死の<r4A>舞い,exact,1.0,171,<$D5><$20>Danc<$DA><$20>e of<$DB><$20> Death,<$D5><$20>Danç<$DA><$20>a da<$DB><$20> Morte de Karasu
+244,『<r57>支<r58>配<r59>者<r5A>機<r5B>雷が さく<r54>裂!!』,fuzzy,0.73,173,,
+245,『<r57>支<r58>配<r59>者<r5A>機<r5B>雷が とりついた!!』,exact,1.0,173,『<$D5><$20>Ruler<$D6><$20> Min<$D7><$20>e clun<$D8><$20>g t<$D9><$20>o <name>』,『A Mina do Dominador grudou no corpo!!』
+246,<r7A>追<r7B>跡<r7C>爆<r7D>弾 ｢ギ～～～～ス!!」,fuzzy,0.69,167,,
+247,武威 ｢ぬおおおおおおおおお!!!!!」,exact,1.0,177,Bui 「Nuoooooo!!」,Bui 「Nuoooooo!!」
+248,武威 ｢ぬおぉっ!!!」,exact,1.0,178,Bui 「Nuooo!!」,Bui 「Nuooo!!」
+249,武威 ｢ふんっ!!」,exact,1.0,179,Bui 「Hunf!!」,Bui 「Hunf!!」
+250,武威 ｢むんっ!!」,exact,1.0,180,Bui 「Hmm!!」,Bui 「Hmm!!」
+251,武威 ｢<r4A>魔<r37>闘<r2D>戦<r46>斧!!!」,exact,1.0,181,Bui 「<$60><$20>Demon <$64><$20>Battl<$65><$20>e Axe!!!」,Bui 「<$60><$20>Machado<$64><$20> de Gu<$65><$20>erra Demoníaco!!」
+252,武威 ｢<r4A>魔<r37>闘<r52>裂<r2D>閃<r24>掌!!!」,exact,1.0,182,Bui 「<$60><$20>Demon <$66><$20>Slicin<$67><$20>g Pal<$68><$20>m!!!」,Bui 「<$60><$20>Palma Co<$66><$20>rtant<$67><$20>e Dem<$68><$20>oníaca!!」
+253,武威 ｢<r4A>魔<r37>闘<r24>翔<r1F>斬<r46>斧!!!」,exact,1.0,183,Bui 「<$60><$20>Demon <$61><$20>Flying<$62><$20> Batt<$63><$20>le Axe!!!」,Bui 「<$60><$20>Machado<$61><$20> Voador<$62><$20> Demo<$63><$20>níaco!!」
+254,武威 ｢はあ－－－っ!!」,exact,1.0,184,Bui 「Haa---!!」,Bui 「Haa---!!」
+255,武威 ｢おまえも<rB6>本<r0C>気を出せ!!!」,exact,1.0,185,Bui 「Show me <$A0><$20>your re<$94><$20>al power too!!!」,Bui 「<$A0><$20>Most<$94><$20>re sua força de verdade!!!」
+256,武威 ｢たあっ!!!」,exact,1.0,186,Bui 「Taaa!!!」,Bui 「Taaa~!!」
+257,武威 ｢はあっ!!」,exact,1.0,71,Kurama 「Haaa!!」,Kurama 「Haaa!!」
+258,[kB0][kB0][kB0][kB0][kB0] <r38>[k65][kB0]<r18>[k23],exact,1.0,188,<$87><$20>Roar of Fury,<$87><$20>Rugido de Fúria
+259,[kB0][kB0][kB0][kB0] <r7E>武<r7F>[k59][kFC][kFD][kFE],fuzzy,0.15,89,,
+260,[kB0][kB0][kB0][kB0] <r86>[k1F]<r87>身[kFC][kFD][kFE],fuzzy,0.19,121,,
+261,戸愚呂 ｢くくくっ．．」,exact,1.0,191,Toguro 「Kukuku...」,Toguro 「Kukuku...」
+262,戸愚呂 ｢くくくくく．．」,fuzzy,0.81,191,Toguro 「Kukuku...」,Toguro 「Kukuku...」
+263,戸愚呂 ｢ひゃひゃひゃひゃ－－っ!!」,fuzzy,0.61,193,,
+264,戸愚呂 ｢けけけ．．」,exact,1.0,194,Toguro 「Kekeke...」,Toguro 「Kekeke...」
+265,戸愚呂 ｢けっけっけっ．．」,exact,1.0,195,Toguro 「Kek kek kek...」,Toguro 「Kek kek kek...」
+266,戸愚呂 ｢どちらが本物か わかるまい．．」,fuzzy,0.67,197,,
+267,戸愚呂 ｢くくく．．<r20>死ね!」,exact,1.0,196,Elder Toguro 「Kukuku... Di<$78><$20>e!」,Toguro Mais Velho 「<$78><$20>Kukuku... Morra!」
+268,戸愚呂 ｢おれの<r26>心<rA4>臓がどこか わかるまい」,exact,1.0,197,Toguro 「You cannot find <$8E><$20>my hea<$8F><$20>rt.」,Toguro 「Não vai achar meu <$8E><$20>coraçã<$8F><$20>o né?」
+269,戸愚呂 ｢くくく．<rA7>[k2A]<r2F>[k5E]さ．」,fuzzy,0.79,191,,
+270,戸愚呂 ｢むひょう!!」,exact,1.0,199,Toguro 「Muhyoo!!」,Toguro 「Muhyoo!!」
+271,戸愚呂 ｢なん<r38>度でも<rBB>元<rBC>通りになるぞ．．」,exact,1.0,200,<$38><$20>I can retu<$BB><$20>rn to norm<$BC><$20>al any time...,<$38><$20>Volto ao nor<$BB><$20>mal quantas v<$BC><$20>ezes quiser...
+272,[kB0][kB0][kB0][kB0][kB0] <rA7>[k2A][kB0]<r2F>[k5E],exact,1.0,201,<$DC><$20>False Form,<$DC><$20>Forma Falsa
+273,[kB0][kB0][kB0][kB0][kB0] <rC7>[k1F][kB0]<r2F>[k5E],exact,1.0,202,<$90><$20>Guard Form,<$90><$20>Forma Defensiva
+274,『<r4D>妖<r0C>気を<r0D>吸<r23>収した!!』,exact,1.0,204,『<$93><$20>Toguro <$94><$20>absorbe<$95><$20>d demon<$96><$20> energy!』,『<$93><$20>Tog<$94><$20>uro <$95><$20>absorv<$96><$20>eu energia demoníaca!』
+275,『<r4D>妖<r0C>気を<r49>放<r21>射した!!』,exact,1.0,205,『<$93><$20>Toguro <$94><$20>release<$97><$20>d demon<$8A><$20> energy!』,『<$93><$20>Tog<$94><$20>uro <$97><$20>liber<$8A><$20>ou energia demoníaca!』
+276,[kB0][kB0][kB0][kB0][kB0]<r3F>爆<r3A>[k69]<r15>[k21]<r2F>体,exact,1.0,206,<$20><$20>Explos<$85><$20>ive S<$0C><$20>teel <$86><$20>Body,<$20><$20>Corpo<$85><$20> de Aç<$0C><$20>o E<$86><$20>xplosivo
+277,[kB0][kB0][kB0][kB0][kB0] <r38>[k65][kB0]<r18>[k23],exact,1.0,188,<$87><$20>Roar of Fury,<$87><$20>Rugido de Fúria
+278,[kB0][kB0][kB0][kB0][kB0] <r0F>空[kB0]<r11>拳,exact,1.0,208,<$51><$20>Void F<$08><$20>ist,<$51><$20>Pun<$08><$20>ho Vazio
+279,[kB0][kB0][kB0][kB0][kB0] <r20>[k2C][kB0]<r32>弾,exact,1.0,209,<$39><$20>Finge<$0D><$20>r Bullet,<$39><$20>Disp<$0D><$20>aro de Dedo
+280,戸愚呂 ｢100!．．!!!」,fuzzy,0.89,212,Toguro 「100%!」,Toguro 「100%!」
+281,戸愚呂 ｢100![k13]の100!!!!!!」,fuzzy,0.73,212,,
+282,戸愚呂 ｢ぬおおっ!!」,exact,1.0,214,Toguro 「Nuooo!」,Toguro 「Nuooo!」
+283,戸愚呂 ｢．ふっ．!!」,exact,1.0,215,Toguro 「..Hmph..!!」,Toguro 「..Hmpf..!!」
+284,戸愚呂 ｢フフン．」,fuzzy,0.61,194,,
+285,戸愚呂 ｢るああ－－－－っ!!」,fuzzy,0.71,210,,
+286,戸愚呂 ｢ やるねェ 」,fuzzy,0.55,217,,
+287,戸愚呂 ｢ふんっ!!」,exact,1.0,216,Toguro 「Hunf!」,Toguro 「Hunf!」
+288,戸愚呂 ｢フ．．」,fuzzy,0.73,194,,
+289,戸愚呂 ｢80!!!」,exact,1.0,217,Toguro 「80%!」,Toguro 「80%!」
+290,戸愚呂 ｢[kE4][kE0]だ!!!」,fuzzy,0.78,211,,

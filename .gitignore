@@ -1,0 +1,4 @@
+rom/
+*.sfc
+*.smc
+__pycache__/
