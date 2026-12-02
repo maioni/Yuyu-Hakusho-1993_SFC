@@ -65,3 +65,8 @@ Uso: referencia visual para montar a tabela codigo->caractere (comparar strings 
 - Prováveis (conferir nas capturas): 0B=華, DD=禁, DE=止, 00=入, 24=黒.
 - OCR (tesseract jpn) nas capturas de 256x224 não funcionou (fonte de 16 px, muito ruído); o caminho é leitura visual das capturas ou comparar bitmaps de glifo.
 - Os dados da tabela de glifos de kanji em WRAM ($7E:B000) só aparecem carregados em certas cenas; o dump feito na tela de formato de luta estava fragmentado.
+
+## Etapa 8 — Captura do modo história e busca do roteiro (02/12/2026)
+- A captura automática (cap93.py, 115 quadros) só registrou 4 falas da abertura (Hiei/Yusuke) e depois ficou preso na luta/tela de senha: 11 imagens únicas. Para capítulos posteriores é preciso entrar pelas senhas (docs/GAMEFAQS_NOTAS.md) ou usar as 106 telas enviadas pelo usuário.
+- Busca no ROM das falas já transcritas (かんちがい…, さしあたり, ありがとう, しかたない) com a tabela de kana da batalha, em bytes e palavras LE/BE: nenhum acerto. Só strings de batalha (ex.: おまえは em 0x3E901) aparecem.
+- Conclusão: o texto da história NÃO está em claro no formato de batalha; provavelmente comprimido (LZ, rotina lzp.py) ou com outra tabela. Próximo passo: varrer ponteiros para blocos LZ, descomprimir e procurar os códigos 20xx/10yy.
