@@ -5,7 +5,6 @@ uso: build_battle_en.py <rom_jp> <saida.sfc> [ips]
 2) strings de batalha (ponteiros em 0x3CDDB, banco $87): reescreve em 0x3D021.. usando en/battle_en.tsv
 """
 import sys,os,re,json
-from PIL import Image,ImageDraw,ImageFont
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
 rom=bytearray(open(sys.argv[1],'rb').read())
@@ -44,15 +43,11 @@ chars=[c for c in need if c in txt]
 chars_all=[c for c in need]
 assert len(cand)>=len(chars),(len(cand),len(chars))
 cmap={' ':0x20,'{L}':0x07,'{R}':0x08,'<<':0x0A,'>>':0x0B}
-uf=ImageFont.truetype('/usr/share/fonts/opentype/unifont/unifont_jp.otf',16)
+GJ=os.path.join(HERE,'..','en','latin_glyphs.json')
+GL=json.load(open(GJ)) if os.path.exists(GJ) else {}
 def glyph(ch):
-    im=Image.new('1',(8,16),0);ImageDraw.Draw(im).text((0,0),ch,font=uf,fill=1)
-    out=bytearray()
-    for y in range(16):
-        v=0
-        for x in range(8): v=(v<<1)|(1 if im.getpixel((x,y)) else 0)
-        out.append(v)
-    return bytes(out)
+    if ch in GL: return bytes.fromhex(GL[ch])
+    raise SystemExit('glifo ausente: '+ch)
 for ch,c in zip(chars,cand):
     cmap[ch]=c;font[TAB+c*16:TAB+c*16+16]=glyph(ch)
 enc=lzp.enc(bytes(font))
