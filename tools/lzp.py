@@ -17,10 +17,10 @@ def enc(data):
     toks=[];i=0;n=len(data)
     while i<n:
         best=(0,0)
-        for d in range(1,257):
+        for d in range(1,256):
             if i-d<0:break
             l=0
-            while l<256 and i+l<n and data[i+l]==data[i+l-d]:l+=1
+            while l<255 and i+l<n and data[i+l]==data[i+l-d]:l+=1
             if l>best[0]:best=(l,d)
         if best[0]>=3:
             toks.append(('m',best[0],best[1]));i+=best[0]

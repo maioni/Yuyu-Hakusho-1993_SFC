@@ -76,3 +76,9 @@ Uso: referencia visual para montar a tabela codigo->caractere (comparar strings 
 - Não há letras latinas nessa tabela (só dígitos e pontuação) → será preciso desenhar A–Z/a–z como glifos 8x16 em slots livres ou nos de katakana.
 - Origem: logo depois do boot (≈ frame 723 após o reset) a tabela aparece em `$7E:4000+` (descompactada ou copiada para lá) e depois é movida para `$A000`. Não aparece em claro no ROM, nem em nenhum dos 78 blocos LZ chamados via `JSL $80:A5DC`, nem nos blocos 06CE87/07B28B/07BA39. Os blocos 07B28B (192 glifos 8x8 2bpp com A–Z, 0–9 e kana) pertencem a outra fonte (provavelmente menus/história).
 - Próximo passo: descobrir a rotina que preenche `$7E:4000` (provavelmente cópia com outra compressão ou geração a partir do bloco 8x8) e escolher: (a) substituir glifos na origem, ou (b) gravar glifos latinos na WRAM por um gancho em `$81:E187` (como o VWF do Tokubetsu-hen).
+
+## Etapa 10 — Fonte de batalha localizada e primeira inserção (02/12/2026)
+- O bloco real da fonte de kana de batalha é `B4:ACCC` (file `0x1A2CCC`), 3328 B descompactados (208 códigos x 16 B, 1bpp 8x16, código 0 no início), chamado por `JSL $80:A507` (descompressor para `$7F:xxxx`, `LDA #bank / LDY #addr / LDX #dest`) em `$80:8A3C` (dest `$A000`) e em `$80:6005` (dest `$4000`). O stream tem 2154 B e o bloco seguinte começa logo depois (o tamanho comprimido precisa ser exato → preenchimento com grupos de literais).
+- O ponto de partida 0x1A2CA4 achado antes era uma ressincronização dentro de outro stream (lição: procurar os chamadores `22 07 A5 80`).
+- Decodificador: flags de 7 tokens + sentinela, literal = 1 byte, match = n(0→256), b2 (d = 256-b2, 0→256). Funciona com o codificador `tools/lzp.py` (d,n ≤ 255).
+- Inglês inserido: `tools/build_battle_en.py` + `en/battle_en.tsv` (≈190/291 strings). Verificado no emulador (Yusuke, Hiei).

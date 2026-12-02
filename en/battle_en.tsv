@@ -1,0 +1,193 @@
+0	<<Dodged!!>>
+1	<<Jumped right away!!>>
+2	<<Deflected it!!>>
+3	<<Whoa! Staggered!!>>
+4	<<Blown away!!!>>
+5	<<Jump!!>>
+6	<<Threw a punch!!>>
+7	<<HP recovered!!>>
+8	<<But the foe is airborne!!>>
+9	<<Fighting spirit burns!!>>
+10	<<Spirit power raised!!>>
+11	<<Hit rate UP!>>
+12	<<Spirit and Rei UP!!>>
+13	<<Dodging got easier!>>
+14	<<Jump power UP!>>
+15	<<Jump power UP!>>
+16	<<Punch power UP!!>>
+17	<<Movement slowed!>>
+18	<<Hit rate DOWN!!>>
+19	<<Fighting spirit fades!!>>
+20	<<Techniques are sealed!>>
+21	<<Techniques sealed!>>
+22	<<Spirit overflows!!>>
+23	<<Rei power is falling!!>>
+24	<<Blocked it!!>>
+25	<<HP greatly recovered!!>>
+26	<<Rei is surging!>>
+27	<<Technique power surges!>>
+28	<<Jump was sealed!>>
+29	{L}What!?{R}
+30	<<Down~!!!>>
+31	<<Rei fills the body!!!>>
+32	<<Power fills the body!!!>>
+33	<<Absorbed foe's Rei!!>>
+34	Yusuke {L}Take this!{R}
+35	Yusuke {L}Spirit Wave!!{R}
+36	Yusuke {L}Urah!{R}
+37	Yusuke {L}SPIRIT GUN!!!{R}
+38	Yusuke {L}SHOTGUN!!!{R}
+39	Yusuke {L}Seen worse!!{R}
+41	Kuwabara {L}Leadoff Sword!{R}
+42	Kuwabara {L}Nuooooh!!!{R}
+43	Kuwabara {L}Spirit Sword!{R}
+44	Kuwabara {L}Orya!{R}
+45	Kuwabara {L}Fly!!!{R}
+46	Kuwabara {L}Stretch!!{R}
+47	Kuwabara {L}Bend~!!{R}
+48	Kuwabara {L}Dual Blades!!{R}
+49	Kuwabara {L}Dooryaa!!{R}
+50	Kuwabara {L}I'm tough!!{R}
+51	Kuwabara {L}Sword, rise!{R}
+54	<<Man-eater summoned!>>
+55	Kurama {L}Rose Whip!!{R}
+56	Kurama {L}Flower Dance!!{R}
+57	<<Summoned a Mimosa!!>>
+58	Kurama {L}Rose has thorns{R}
+59	<<Shimaneki sprouts!>>
+61	Kurama {L}Heh..{R}
+62	Kurama {L}Haaa!!{R}
+63	Kurama {L}Hah!!{R}
+67	Mimosa {L}Kill kill....!!{R}
+68	Hiei {L}Haa!{R}
+69	Hiei {L}Take this!!{R}
+70	Hiei {L}Jaou Flame Sword!{R}
+71	Hiei {L}Die..{R}
+73	Hiei {L}Rengoku Flame!!{R}
+74	Hiei {L}Afterimage..{R}
+75	Hiei {L}Fear my Jagan!!{R}
+77	Hiei {L}Taa!{R}
+78	Hiei {L}Keep up with me?!{R}
+79	Hiei {L}Hmph!{R}
+80	Hiei {L}Haaaah!{R}
+81	Hiei {L}Heh..{R}
+83	<<16-hit slash!!!>>
+85	Genkai {L}Spirit Wave!!{R}
+86	Genkai {L}Haaaah!{R}
+87	Genkai {L}Mirror Reflect!{R}
+88	Genkai {L}Spirit Gun!!{R}
+89	Genkai {L}Kou!{R}
+91	Genkai {L}Not to my taste{R}
+92	Genkai {L}Kou! Jou!!{R}
+93	Genkai {L}Kou! Jou! Sai!!{R}
+94	Genkai {L}Hmph!{R}
+99	Suzaku {L}Behold!{R}
+101	Suzaku {L}Take this!{R}
+105	Suzaku {L}Take a look!{R}
+107	Suzaku {L}Heh.{R}
+110	Rinku {L}Can you see me?{R}
+111	Rinku {L}Haaa!{R}
+112	Rinku {L}Take that!{R}
+113	Rinku {L}Walkies~!{R}
+114	Rinku {L}Here goes!{R}
+115	Rinku {L}Shield Yo-Yo!!{R}
+116	Rinku {L}Big Wheel!!!{R}
+117	Rinku {L}Devil Yo-Yo!!{R}
+118	Rinku {L}Take that!!!{R}
+119	Rinku {L}Double Yo-Yo!!!{R}
+120	Rinku {L}Where ya aiming?{R}
+121	Rinku {L}Taa!!{R}
+122	Rinku {L}Heh heh!{R}
+123	Zeru {L}Haaaah!{R}
+125	Zeru {L}Haa!{R}
+126	Zeru {L}Take that!{R}
+131	Zeru {L}Ashes for you!!{R}
+132	Zeru {L}Hmph!!{R}
+133	Zeru {L}Hup!{R}
+134	<<Fire aura spreads!!>>
+135	Chu {L}Nuoooh!{R}
+137	Chu {L}Hic..!{R}
+138	Chu {L}Bleeeegh!!!{R}
+139	Chu {L}Feeling better..{R}
+140	Chu {L}Here I go!!{R}
+141	Chu {L}Hmph!{R}
+142	Chu {L}Take this!!{R}
+143	Chu {L}Uooryaaah!!!{R}
+144	Chu {L}Take this!!!{R}
+147	Chu {L}Urp!!!!!{R}
+148	Chu {L}Eat this!!{R}
+149	Chu {L}Haa!!{R}
+155	Touya {L}Haaaa!{R}
+156	Touya {L}Die!!{R}
+158	Touya {L}Take this!!{R}
+163	Touya {L}Ice Sword!!{R}
+165	Touya {L}Hmph!{R}
+166	<<Icy aura spreads!!>>
+167	<<Floating on the wind!>>
+168	Jin {L}Mun!!{R}
+169	Jin {L}Blast Barrier!!{R}
+170	Jin {L}Here I come~!{R}
+171	Jin {L}Shura Whirlwind!!{R}
+172	Jin {L}Shura Whirlwind!!{R}
+173	Jin {L}Double Whirlwind!!!{R}
+176	Jin {L}Haaaa!{R}
+177	Jin {L}I'm getting pumped!{R}
+178	Jin {L}Nice breeze, huh!{R}
+179	Jin {L}Here I come!{R}
+180	Risho {L}Come, Mad Door!!{R}
+181	Risho {L}Sand Storm!!{R}
+182	Risho {L}Take this!{R}
+183	Risho {L}Here I go!{R}
+185	Risho {L}Stone Knuckle!!{R}
+186	Risho {L}Bomber Tackle!!{R}
+187	Risho {L}Earth Shaker!!{R}
+188	Risho {L}Rock Vulcan!!{R}
+189	Risho {L}Behold!!{R}
+190	Risho {L}Which is real?{R}
+192	Risho {L}Where ya aiming?{R}
+193	Risho {L}Hmph!{R}
+197	Shishi {L}Try this!!{R}
+198	Shishi {L}Take it!{R}
+205	Shishi {L}Taaah!{R}
+206	Shishi {L}I'll kill you!{R}
+207	Shishi {L}Here I come!!{R}
+208	Shishi {L}Haaaah!{R}
+210	Shishi {L}Hmph!{R}
+211	<<Death aura surrounds!!>>
+214	Suzuki {L}Crowns Illusion!{R}
+216	Suzuki {L}Rainbow Cyclone!{R}
+218	Suzuki {L}Haaaa!{R}
+219	Suzuki {L}Take this!{R}
+223	Suzuki {L}This is it!!!{R}
+225	<<Card curse: Power Down>>
+235	Karasu {L}Heh..{R}
+236	Karasu {L}Koooooh!!{R}
+239	Karasu {L}Heh.. foolish..{R}
+240	Karasu {L}Hup!{R}
+241	Karasu {L}Haa!{R}
+242	Karasu {L}Hehe....!!{R}
+244	<<Ruler Mine bursts!!>>
+245	<<Ruler Mine latched on!>>
+247	Bui {L}Nuoooooooh!!!!{R}
+248	Bui {L}Nuooh!!!{R}
+249	Bui {L}Hmph!!{R}
+250	Bui {L}Mun!!{R}
+255	Bui {L}Show true power!!!{R}
+256	Bui {L}Taah!!!{R}
+257	Bui {L}Haah!!{R}
+261	Toguro {L}Kukuku..{R}
+262	Toguro {L}Kukukuku..{R}
+263	Toguro {L}Hyahyahyah!!{R}
+264	Toguro {L}Kekeke..{R}
+265	Toguro {L}Ke-ke-ke..{R}
+267	Toguro {L}Kukuku.. Die!{R}
+270	Toguro {L}Muhyo!!{R}
+271	Toguro {L}I'll regenerate!{R}
+274	<<Absorbed demon aura!!>>
+275	<<Released demon aura!!>>
+282	Toguro {L}Nuooh!!{R}
+284	Toguro {L}Fufun.{R}
+285	Toguro {L}Ruaaaah!!!{R}
+286	Toguro {L}Not bad, kid{R}
+287	Toguro {L}Hmph!!{R}
+288	Toguro {L}Fu..{R}
