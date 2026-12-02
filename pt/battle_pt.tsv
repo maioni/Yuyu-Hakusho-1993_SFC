@@ -1,0 +1,291 @@
+0	<<Esquivou!!>>
+1	<<Pulou na hora!!>>
+2	<<Rebateu!!>>
+3	<<Uau! Cambaleou!!>>
+4	<<Voou longe!!!>>
+5	<<Pulo!!>>
+6	<<Lançou um soco!!>>
+7	<<HP recuperado!!>>
+8	<<Mas o inimigo está no ar!!>>
+9	<<Espírito de luta arde!!>>
+10	<<Espírito subiu!!>>
+11	<<Acerto SOBE!>>
+12	<<Espírito e Rei sobem!!>>
+13	<<Ficou fácil esquivar!>>
+14	<<Pulo AUMENTOU!>>
+15	<<Pulo AUMENTOU!>>
+16	<<Soco AUMENTOU!!>>
+17	<<Ficou lento!>>
+18	<<Acerto DIMINUIU!!>>
+19	<<Espírito de luta some!!>>
+20	<<Golpes foram selados!>>
+21	<<Golpes selados!>>
+22	<<Espírito transborda!!>>
+23	<<Rei está caindo!!>>
+24	<<Defendeu!!>>
+25	<<HP muito recuperado!!>>
+26	<<Rei está subindo!>>
+27	<<Poder dos golpes sobe!>>
+28	<<Pulo foi selado!>>
+29	{L}O quê!?{R}
+30	<<Caiu~!!!>>
+31	<<Rei enche o corpo!!!>>
+32	<<Poder enche o corpo!!!>>
+33	<<Absorveu Rei inimigo!!>>
+34	Yusuke {L}Toma essa!{R}
+35	Yusuke {L}Onda Espírito!!{R}
+36	Yusuke {L}Urah!{R}
+37	Yusuke {L}REI GAN!!!{R}
+38	Yusuke {L}SHOTGUN!!!{R}
+39	Yusuke {L}Já vi pior!!{R}
+40	Yusuke {L}Não vou perder!!{R}
+41	Kuwabara {L}Espada Inicial!{R}
+42	Kuwabara {L}Nuooooh!!!{R}
+43	Kuwabara {L}Rei Espada!{R}
+44	Kuwabara {L}Orya!{R}
+45	Kuwabara {L}Voa!!!{R}
+46	Kuwabara {L}Estica!!{R}
+47	Kuwabara {L}Dobra~!!{R}
+48	Kuwabara {L}Duas Lâminas!!{R}
+49	Kuwabara {L}Dooryaa!!{R}
+50	Kuwabara {L}Sou duro!!{R}
+51	Kuwabara {L}Espada, surja!{R}
+52	Kuwabara {L}Yukina-saaan!!{R}
+53	<<O amor restaura HP~!!>>
+54	<<Devoradora invocada!>>
+55	Kurama {L}Chicote Rosa!!{R}
+56	Kurama {L}Dança Flores!!{R}
+57	<<Invocou uma Mimosa!!>>
+58	Kurama {L}Rosa tem espinhos{R}
+59	<<Shimaneki brotou!>>
+60	Kurama {L}Pela minha mãe..{R}
+61	Kurama {L}Heh..{R}
+62	Kurama {L}Haaa!!{R}
+63	Kurama {L}Hah!!{R}
+64	{S}Pólen dos Sonhos
+65	{S}Perfume de Rosa
+66	{S}Semente Shima
+67	Mimosa {L}Mata mata....!!{R}
+68	Hiei {L}Haa!{R}
+69	Hiei {L}Toma essa!!{R}
+70	Hiei {L}Espada Chama Jaou!{R}
+71	Hiei {L}Morra..{R}
+72	Hiei {L}Onda Dragão Negro!!{R}
+73	Hiei {L}Chama Rengoku!!{R}
+74	Hiei {L}Pós-imagem..{R}
+75	Hiei {L}Tema meu Jagan!!{R}
+76	Hiei {L}..Yukina..{R}
+77	Hiei {L}Taa!{R}
+78	Hiei {L}Me acompanha?!{R}
+79	Hiei {L}Hmph!{R}
+80	Hiei {L}Haaaah!{R}
+81	Hiei {L}Heh..{R}
+82	{S}Espada Demônio
+83	<<16 cortes!!!>>
+84	Hiei {L}Enzatsu..{R}
+85	Genkai {L}Onda Espírito!!{R}
+86	Genkai {L}Haaaah!{R}
+87	Genkai {L}Espelho Refletor!{R}
+88	Genkai {L}Rei Gan!!{R}
+89	Genkai {L}Kou!{R}
+90	Genkai {L}KATSU!!!{R}
+91	Genkai {L}Não é meu gosto{R}
+92	Genkai {L}Kou! Jou!!{R}
+93	Genkai {L}Kou! Jou! Sai!!{R}
+94	Genkai {L}Hmph!{R}
+95	Suzaku {L}Arte Negra Secreta{R}
+96	Suzaku {L}Raio Negro!!{R}
+97	Murugu {L}Eu ajudo, Suzaku!{R}
+98	Suzaku {L}Raio Negro Veloz!{R}
+99	Suzaku {L}Veja!{R}
+100	Suzaku {L}Punho Raio Negro!{R}
+101	Suzaku {L}Toma essa!{R}
+102	Suzaku {L}Onda Raio Negro!{R}
+103	{S}Flauta Negra
+104	Suzaku {L}Raio Negro x7!!{R}
+105	Suzaku {L}Dê uma olhada!{R}
+106	Murugu {L}Uma brecha~!!{R}
+107	Suzaku {L}Heh.{R}
+108	<<Murugu bicou você!!>>
+109	<<Murugu se agarrou!!>>
+110	Rinku {L}Consegue me ver?{R}
+111	Rinku {L}Haaa!{R}
+112	Rinku {L}Toma essa!{R}
+113	Rinku {L}Passeando~!{R}
+114	Rinku {L}Lá vai!{R}
+115	Rinku {L}Ioiô Escudo!!{R}
+116	Rinku {L}Roda Gigante!!!{R}
+117	Rinku {L}Ioiô Diabo!!{R}
+118	Rinku {L}Toma essa!!!{R}
+119	Rinku {L}Ioiô Duplo!!!{R}
+120	Rinku {L}Pra onde mira?{R}
+121	Rinku {L}Taa!!{R}
+122	Rinku {L}Hehe!{R}
+123	Zeru {L}Haaaah!{R}
+124	{S}Chama Demoníaca
+125	Zeru {L}Haa!{R}
+126	Zeru {L}Toma essa!{R}
+127	{S}Assalto Demoníaco
+128	{S}Tiro Demoníaco
+129	{S}Meteoro Demoníaco
+130	{S}Corte Demoníaco
+131	Zeru {L}Vire cinzas!!{R}
+132	Zeru {L}Hmph!!{R}
+133	Zeru {L}Hup!{R}
+134	<<Aura de fogo surge!!>>
+135	Chu {L}Nuoooh!{R}
+136	Chu {L}Onikoroshi é forte!{R}
+137	Chu {L}Hic..!{R}
+138	Chu {L}Blééégh!!!{R}
+139	Chu {L}Estou melhor..{R}
+140	Chu {L}Lá vou eu!!{R}
+141	Chu {L}Hmph!{R}
+142	Chu {L}Toma essa!!{R}
+143	Chu {L}Uooryaaah!!!{R}
+144	Chu {L}Toma essa!!!{R}
+145	Chu {L}A bebida bateu..{R}
+146	Chu {L}Glub glub..{R}
+147	Chu {L}Urp!!!!!{R}
+148	Chu {L}Come essa!!{R}
+149	Chu {L}Haa!!{R}
+150	{S}Punho Bêbado
+151	{S}Ilusão Bêbada
+152	{S}Bala Bêbada
+153	{S}Palma Bêbada
+154	{S}Abraço Embriagado
+155	Touya {L}Haaaa!{R}
+156	Touya {L}Morra!!{R}
+157	Touya {L}Corpo de Gelo!!{R}
+158	Touya {L}Toma essa!!{R}
+159	Touya {L}Formação Gélida!!{R}
+160	Touya {L}Onda Gelo!!{R}
+161	Touya {L}Muro de Cristal!!{R}
+162	Touya {L}Tiro Flauta Mágica!{R}
+163	Touya {L}Espada Gelo!!{R}
+164	Touya {L}Esfrie.. eu ajudo{R}
+165	Touya {L}Hmph!{R}
+166	<<Aura gélida surge!!>>
+167	<<Flutuando no vento!>>
+168	Jin {L}Mun!!{R}
+169	Jin {L}Barreira Vento!!{R}
+170	Jin {L}Lá vou eu~!{R}
+171	Jin {L}Redemoinho Shura!!{R}
+172	Jin {L}Redemoinho Shura!!{R}
+173	Jin {L}Redemoinho Duplo!!!{R}
+174	Jin {L}Golpe Rajada Shura!!{R}
+175	Jin {L}Corte Vendaval Shura{R}
+176	Jin {L}Haaaa!{R}
+177	Jin {L}Estou animado!{R}
+178	Jin {L}Brisa boa, né!{R}
+179	Jin {L}Lá vou eu!{R}
+180	Risho {L}Venha, Porta Louca{R}
+181	Risho {L}Tempestade Areia!{R}
+182	Risho {L}Toma essa!{R}
+183	Risho {L}Lá vou eu!{R}
+184	Risho {L}Armadura Argila!{R}
+185	Risho {L}Punho de Pedra!!{R}
+186	Risho {L}Investida Bomba!!{R}
+187	Risho {L}Tremor de Terra!!{R}
+188	Risho {L}Vulcan Rocha!!{R}
+189	Risho {L}Veja!!{R}
+190	Risho {L}Qual é o real?{R}
+191	Risho {L}Quer tanto morrer?!{R}
+192	Risho {L}Pra onde mira?{R}
+193	Risho {L}Hmph!{R}
+194	Risho {L}Aqui!{R}
+195	Risho {L}Então!{R}
+196	Risho {L}Hora do final!!{R}
+197	Shishi {L}Experimente!!{R}
+198	Shishi {L}Tome!{R}
+199	Shishi {L}Barreira Rancor!!{R}
+200	{S}Manto da Morte
+201	Shishi {L}Coro do Demônio!!{R}
+202	Shishi {L}Espada Lamentosa!{R}
+203	Shishi {L}Enterro Crânio!{R}
+204	Shishi {L}Praga do Rancor!{R}
+205	Shishi {L}Taaah!{R}
+206	Shishi {L}Vou te matar!{R}
+207	Shishi {L}Lá vou eu!!{R}
+208	Shishi {L}Haaaah!{R}
+209	Shishi {L}Absurdo!!{R}
+210	Shishi {L}Hmph!{R}
+211	<<Aura da morte envolve!!>>
+212	Suzuki {L}Veja! Corpo Ferro!{R}
+213	{S}Manto da Morte
+214	Suzuki {L}Ilusão das Coroas!{R}
+215	{S}Espada Mortal
+216	Suzuki {L}Ciclone Arco-íris{R}
+217	Suzuki {L}Onda Ciclone!{R}
+218	Suzuki {L}Haaaa!{R}
+219	Suzuki {L}Toma essa!{R}
+220	Suzuki {L}Morte à feiura!{R}
+221	Suzuki {L}Eu faço músculos!!{R}
+222	Suzuki {L}Sou lindo!!!!!{R}
+223	Suzuki {L}É isso!!!{R}
+224	Suzuki {L}Ge !!!{R}
+225	<<Maldição: Poder Menor>>
+226	Suzuki {L}Foguete Bomba!!{R}
+227	Suzuki {L}Sou musculoso!!!!!{R}
+228	{S}Mina Soberana
+229	Karasu {L}Vai!{R}
+230	{S}Granada de Mão
+231	{S}Bomba Flash
+232	{S}Bomba Subterrânea
+233	{S}Bomba Rastreio
+234	Mine {L}Te peguei..{R}
+235	Karasu {L}Heh..{R}
+236	Karasu {L}Koooooh!!{R}
+237	Mine {L}Kikikiki..{R}
+238	Bomb {L}Gigigigi!!{R}
+239	Karasu {L}Heh.. tolo..{R}
+240	Karasu {L}Hup!{R}
+241	Karasu {L}Haa!{R}
+242	Karasu {L}Hehe....!!{R}
+243	{S}Dança da Morte
+244	<<Mina explode!!>>
+245	<<Mina grudou!>>
+246	Bomb {L}Giiiiiss!!{R}
+247	Bui {L}Nuoooooooh!!!!{R}
+248	Bui {L}Nuooh!!!{R}
+249	Bui {L}Hmph!!{R}
+250	Bui {L}Mun!!{R}
+251	Bui {L}Machado Demoníaco!!!{R}
+252	Bui {L}Corte Punho Demônio!!{R}
+253	Bui {L}Machado Voador!!!{R}
+254	Bui {L}Haaaaah!!{R}
+255	Bui {L}Mostre o poder!!!{R}
+256	Bui {L}Taah!!!{R}
+257	Bui {L}Haah!!{R}
+258	{S}Fúria
+259	{S}Batalha
+260	{S}Proteção
+261	Toguro {L}Kukuku..{R}
+262	Toguro {L}Kukukuku..{R}
+263	Toguro {L}Hyahyahyah!!{R}
+264	Toguro {L}Kekeke..{R}
+265	Toguro {L}Ke-ke-ke..{R}
+266	Toguro {L}Qual é o real?{R}
+267	Toguro {L}Kukuku.. Morra!{R}
+268	Toguro {L}Cadê meu coração?{R}
+269	Toguro {L}Kukuku.. uma isca.{R}
+270	Toguro {L}Muhyo!!{R}
+271	Toguro {L}Vou me regenerar!{R}
+272	{S}Mimetismo
+273	{S}Guarda
+274	<<Absorveu aura demônio!!>>
+275	<<Soltou aura demônio!!>>
+276	{S}Corpo de Ferro
+277	{S}Fúria
+278	{S}Punho Vazio
+279	{S}Bala de Dedo
+280	Toguro {L}100%..!!!{R}
+281	Toguro {L}100% dos 100%!!!{R}
+282	Toguro {L}Nuooh!!{R}
+283	Toguro {L}..Heh..!!{R}
+284	Toguro {L}Fufun.{R}
+285	Toguro {L}Ruaaaah!!!{R}
+286	Toguro {L}Nada mal, moço{R}
+287	Toguro {L}Hmph!!{R}
+288	Toguro {L}Fu..{R}
+289	Toguro {L}80%!!!{R}
+290	Toguro {L}Vamos lutar!!!{R}

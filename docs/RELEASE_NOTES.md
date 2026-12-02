@@ -1,5 +1,12 @@
 # Release notes
 
+## ptBR v0.1 (02/12/2026)
+`pt/patch/YuYuHakusho1993_ptBR_v0.1.ips` (aplicar na ROM JP, MD5 7c1b4a78dca0a2cd3acd23b419213601). **Primeira versão em português do Brasil: 291/291 mensagens de batalha**, com acentos (ã ç é ê í ó ô õ ú etc.), mesmos nomes dos personagens e furigana em romaji. Texto em `pt/battle_pt.tsv`. Alguns nomes de golpe foram encurtados para caber na caixa e no espaço de strings.
+
+## enUS v0.6 (02/12/2026)
+`en/patch/YuYuHakusho1993_enUS_v0.6.ips`. **Furigana em romaji em todas as mensagens que tinham furigana no original** (falas, narrações e golpes: 156 mensagens, antes só as 34 etiquetas). Os leituras vêm dos glifos de furigana do original (`en/ruby_en.tsv`).
+Mudança técnica: a ROM cresce 32 KB (novo banco $C0 no fim): tabela de ponteiros + strings foram movidas para lá e a rotina de texto ($80:E17A) usa DB=$C0 (antes o espaço em $87 não bastava). Os romaji usam sílabas agrupadas em células de 16 px (até 172 glifos).
+
 ## enUS v0.5 (02/12/2026)
 `en/patch/YuYuHakusho1993_enUS_v0.5.ips`. **Furigana em romaji** sobre as etiquetas de golpe: a tradução fica na linha principal e a leitura original (ex.: SHUYOU TAISHIN sobre "Booze Body Wrap") aparece em letras miúdas 3x5 acima, como no outro jogo. Bloco de furigana da ROM (LZ em 0x19E761, 16x8 px por glifo) regravado com `en/ruby_en.tsv` + `en/ruby_font3x5.json`. "Shide no Hagoromo" virou "Feather Robe of Death" (romaji no furigana). Algumas leituras foram transcritas do furigana original na tela (ex.: Tame no Ken, Bakuniku Koutai podem precisar de revisão).
 

@@ -8,19 +8,25 @@ import sys,os,re,json
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
 rom=bytearray(open(sys.argv[1],'rb').read())
+rom+=bytes([0xFF])*0x8000   # banco novo
+rom[0xE17B]=0xC0
+rom[0xE183:0xE185]=(0x8000-2).to_bytes(2,'little')
 FONT_OFF=0x1A2CCC;FONT_MAX=2154;TAB=0
-PTR=0x3CDDB;NSTR=291;STR_START=0x3D021;STR_END=0x40000;BASE=0x38000
-tsv=os.path.join(HERE,'..','en','battle_en.tsv')
+PTR0=0x3CDDB;NSTR=291;BASE0=0x38000
+# banco novo ($C0, 32 KB no fim da ROM): tabela de ponteiros + strings; a rotina de texto ($80:E17A) passa a usar DB=$C0
+NB=0x200000
+PTR=NB;STR_START=NB+2*NSTR;STR_END=NB+0x8000;BASE=NB
+tsv=sys.argv[3] if len(sys.argv)>3 and sys.argv[3].endswith('.tsv') else os.path.join(HERE,'..','en','battle_en.tsv')
 tr={}
 for ln in open(tsv,encoding='utf-8'):
     ln=ln.rstrip('\n')
     if ln.strip() and '\t' in ln:
         a,b=ln.split('\t',1);tr[int(a)]=b
 # --- original strings
-offs=[int.from_bytes(rom[PTR+2*i:PTR+2*i+2],'little') for i in range(NSTR)]
+offs=[int.from_bytes(rom[PTR0+2*i:PTR0+2*i+2],'little') for i in range(NSTR)]
 orig=[]
 for o in offs:
-    p=BASE+(o&0x7fff);ws=[]
+    p=BASE0+(o&0x7fff);ws=[]
     while True:
         w=int.from_bytes(rom[p:p+2],'little');p+=2
         if w==0xFFFF:break
@@ -36,7 +42,7 @@ still=set()
 for i,ws in enumerate(orig):
     if i not in tr: still|=set(w for w in ws if w<0x1000)
 cand=[c for c in range(0x21,ntab) if c not in still and True]
-need="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?.,'\"-:;&%/()~"
+need="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?.,'\"-:;&%/()~ÁÀÂÃÇÉÊÍÓÔÕÚáàâãçéêíóôõú"
 txt=set()
 for t in tr.values(): txt|=set(t.replace('{S}','').replace('{L}','').replace('{R}','').replace('<<','').replace('>>',''))
 chars=[c for c in need if c in txt]
@@ -47,6 +53,11 @@ GJ=os.path.join(HERE,'..','en','latin_glyphs.json')
 GL=json.load(open(GJ)) if os.path.exists(GJ) else {}
 def glyph(ch):
     if ch in GL: return bytes.fromhex(GL[ch])
+    from PIL import Image,ImageDraw,ImageFont
+    f=ImageFont.truetype('/usr/share/fonts/opentype/unifont/unifont.otf',16)
+    im=Image.new('1',(8,16),0);ImageDraw.Draw(im).text((0,0),ch,font=f,fill=1)
+    if im.getbbox() and ord(ch)>127:
+        return bytes(sum((im.getpixel((x,y))&1)<<(7-x) for x in range(8)) for y in range(16))
     raise SystemExit('glifo ausente: '+ch)
 for ch,c in zip(chars,cand):
     cmap[ch]=c;font[TAB+c*16:TAB+c*16+16]=glyph(ch)
@@ -75,7 +86,7 @@ if os.path.exists(rtsv):
     for ln in open(rtsv,encoding='utf-8'):
         ln=ln.rstrip('\n')
         if '\t' in ln:
-            a,b=ln.split('\t',1);rubyt[int(a)]=b.upper()
+            a,b=ln.split('\t',1);rubyt[int(a)]=b.upper() if not b.startswith('@') else '@'+b[1:].upper()
 RF=json.load(open(os.path.join(HERE,'..','en','ruby_font3x5.json')))
 def ruby_glyph(chunk):
     chunk=chunk.ljust(4)
@@ -89,19 +100,33 @@ def ruby_glyph(chunk):
     return bytes([x>>8 for x in rows])+bytes([x&255 for x in rows])
 rfont=bytearray(lzp.dec(bytes(rom[RUBY_OFF:])))
 rcodes={};rchunks=[]
-def ruby_words(i,nlet):
-    cells=(nlet+1)//2
-    t=rubyt[i];room=4*cells
-    assert len(t)<=room,(i,t,room)
-    t=(' '*((room-len(t))//2)+t).ljust(room)
-    ws=[]
-    for c in range(cells):
-        ch=t[c*4:c*4+4]
-        if ch not in rcodes:
-            rcodes[ch]=len(rcodes);assert len(rcodes)<=208
-            rfont[rcodes[ch]*16:rcodes[ch]*16+16]=ruby_glyph(ch)
-        ws.append(0x2000|rcodes[ch])
-    return ws
+SYL=re.compile(r"[BCDFGHJKMNPRSTWYZ]*[AEIOU]+(?:N(?![AEIOU])|T(?=[KPTC]))?|.")
+def ruby_chunks(t):
+    """quebra o romaji em silabas e junta ate 4 letras por celula de 16 px (chunks repetidos compartilham glifos)"""
+    out=[];cur=''
+    for w in t.split(' '):
+        for sy in SYL.findall(w):
+            if len(cur)+len(sy)<=4: cur+=sy
+            else: out.append(cur);cur=sy
+        if len(cur)<4: cur+=' '
+    if cur.strip(): out.append(cur.rstrip())
+    return out
+def ruby_cell(ch):
+    if ch not in rcodes:
+        rcodes[ch]=len(rcodes);assert len(rcodes)<=208,'glifos de ruby demais'
+        rfont[rcodes[ch]*16:rcodes[ch]*16+16]=ruby_glyph(ch)
+    return 0x2000|rcodes[ch]
+def ruby_apply(i,txt):
+    """intercala r-words a cada 2 caracteres; celulas que faltam vao depois do fim, sobre espacos"""
+    ch=ruby_chunks(rubyt[i].lstrip('@'))
+    n=len(txt);cells=max((n+1)//2,len(ch))
+    ch+=['']*(cells-len(ch))
+    bb=[]
+    for k,x in enumerate(txt):
+        if k%2==0 and ch[k//2]: bb.append(ruby_cell(ch[k//2]))
+        bb.append(x)
+    for e in range((n+1)//2,cells): bb+=[ruby_cell(ch[e]),cmap[' ']]
+    return bb
 # --- strings
 def encode(t):
     ws=[];i=0
@@ -117,14 +142,22 @@ for i,ws in enumerate(orig):
         body=encode(tr[i][3:])
         k=max(0,(28-len(body))//4)          # centraliza: cada [kB0] ocupa 2 colunas
         if i in rubyt:
-            rw=ruby_words(i,len(body));bb=[]
-            for c,x in enumerate(body):
-                if c%2==0: bb.append(rw[c//2])
-                bb.append(x)
-            body=bb
+            body=ruby_apply(i,body)
         w=[0x10B0]*k+body
     else:
         w=encode(tr[i]) if i in tr else ws
+        if i in tr and i in rubyt:
+            st=0
+            if not rubyt[i].startswith('@'):
+                st=1+max(w.index(x) for x in (cmap['{L}'],cmap['<<']) if x in w[:12]) if (cmap['{L}'] in w[:12] or cmap['<<'] in w[:12]) else 0
+                st=1+min(w.index(x) for x in (cmap['{L}'],cmap['<<']) if x in w)
+            en=len(w)-1 if st else min(len(w),(st+4))
+            if not st:
+                nm=w.index(cmap[' ']) if cmap[' '] in w else 4
+                en=nm
+            txt=w[st:en]
+            bb=ruby_apply(i,txt)
+            w=w[:st]+bb+w[en:]
     key=tuple(w)
     if key in cache: newoffs.append(cache[key]);continue
     cache[key]=0x8000|(pos-BASE)&0x7fff

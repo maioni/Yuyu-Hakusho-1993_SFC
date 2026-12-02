@@ -1,5 +1,5 @@
 import sys
-a=open(sys.argv[1],'rb').read();b=open(sys.argv[2],'rb').read();assert len(a)==len(b)
+a=open(sys.argv[1],'rb').read();b=open(sys.argv[2],'rb').read();a=a+bytes(len(b)-len(a)) if len(b)>len(a) else a;assert len(a)==len(b)
 out=bytearray(b'PATCH');i=0;n=len(a)
 while i<n:
     if a[i]!=b[i]:
