@@ -1,5 +1,9 @@
 # Release notes
 
+## enUS v0.3 (02/12/2026)
+`en/patch/YuYuHakusho1993_enUS_v0.3.ips`. 278 de 291 mensagens de batalha em inglês (+24). Os kanji restantes foram lidos nas capturas de tela do usuário (furigana visível): Rose Fragrance, Dark Secret Art, Demon Flame Assault/Meteor, Drunk Illusion Bind, Shura Clay Armor, Iron Muscle Body, Angry Roar, Battle/Protect Aura etc.
+Faltam 13 mensagens; menus, história, abertura e créditos continuam em japonês.
+
 ## enUS v0.2 (02/12/2026)
 `en/patch/YuYuHakusho1993_enUS_v0.2.ips`. Agora 254 de 291 mensagens de batalha em inglês (+61): nomes de golpes dos chefes e rivais (Chu, Touya, Jin, Risho, Shishiwakamaru, Suzuki, Karasu, Bui, Toguro, Suzaku/Murugu), etiquetas de técnica centralizadas na caixa.
 Faltam ~37 mensagens com kanji ainda não decifrados, além de menus, história, abertura e créditos.
