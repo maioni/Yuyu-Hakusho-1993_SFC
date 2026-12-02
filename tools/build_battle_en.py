@@ -9,7 +9,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
 NB=0x200000
 rom=bytearray(open(sys.argv[1],'rb').read())
-rom+=bytes([0xFF])*0x8000   # banco novo
+rom+=bytes(0x200000)   # ROM de 4 MB (tamanho potencia de 2, banco novo $C0 em 0x200000)
 # modo historia: continua com a fonte de kana ORIGINAL (copia do stream em $C0:E000); so a batalha usa a fonte modificada
 rom[NB+0x6000:NB+0x6000+2154]=rom[0x1A2CCC:0x1A2CCC+2154]
 rom[0x60051]=0xC0;rom[0x60053:0x60055]=(0xE000).to_bytes(2,'little')
@@ -174,4 +174,9 @@ print('strings: %d traduzidas, usados %d B (disp. %d)'%(len(tr),pos-STR_START,ST
 renc=pad_to(lzp.enc(bytes(rfont)),RUBY_MAX)
 rom[RUBY_OFF:RUBY_OFF+RUBY_MAX]=renc
 print('ruby: %d glifos romaji, bloco %d B'%(len(rcodes),len(renc)))
+rom[0x7FD7]=0x0C   # tamanho da ROM no cabecalho: 4 MB
+rom[0x3FFFFF]=0xFF # forca o IPS a estender o arquivo ate 4 MB
+rom[0x7FDC:0x7FE0]=bytes(4)
+ck=sum(rom)&0xFFFF
+rom[0x7FDC:0x7FDE]=((ck^0xFFFF)).to_bytes(2,'little');rom[0x7FDE:0x7FE0]=ck.to_bytes(2,'little')
 open(sys.argv[2],'wb').write(rom)
