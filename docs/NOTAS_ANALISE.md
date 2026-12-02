@@ -58,3 +58,10 @@ Uso: referencia visual para montar a tabela codigo->caractere (comparar strings 
 - Resultado: s93_decoded.txt (texto japonês legível das 291 strings, com [kXX] onde o kanji ainda não foi identificado) e s93_translation.csv (rascunho EN/PT reaproveitando as traduções do TH por casamento: 164 de 291 strings).
 - Atenção: as traduções do TH contêm códigos de furigana <$xx><$20> ligados à tabela de furigana do TH; não valem para o 1993, precisam ser regeradas.
 - Pendente para inserir: portar o motor VWF (main-vwf.asm do TH) para $81:E187, expandir a ROM (hoje 2 MB), gerar furigana/fonte latina, tratar os kanji restantes (ex.: 力 = k BF) pelas imagens dos glifos (B000) ou pelo texto dos modos História/menus (outras tabelas).
+
+## Etapa 7 - kanji resolvidos por leitura do furigana e contexto (dez/2026)
+- O código de furigana 20xx identifica a leitura; cruzando com a lista de kanji do TH para o mesmo 20xx e com o sentido da frase, resolvemos 22 códigos (data/k93_manual.json, chave "confident"):
+  力 回 復 高 命 中 率 跳 躍 動 技 封 全 大 車 輪 犬 散 歩 眼 筋 肉. Strings com kanji desconhecido: 120 -> 98.
+- Prováveis (conferir nas capturas): 0B=華, DD=禁, DE=止, 00=入, 24=黒.
+- OCR (tesseract jpn) nas capturas de 256x224 não funcionou (fonte de 16 px, muito ruído); o caminho é leitura visual das capturas ou comparar bitmaps de glifo.
+- Os dados da tabela de glifos de kanji em WRAM ($7E:B000) só aparecem carregados em certas cenas; o dump feito na tela de formato de luta estava fragmentado.
