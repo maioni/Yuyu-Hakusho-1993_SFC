@@ -1,5 +1,9 @@
 # Release notes
 
+## enUS v0.4 (02/12/2026)
+`en/patch/YuYuHakusho1993_enUS_v0.4.ips`. **291/291 mensagens de batalha em inglês.** Últimos kanji decifrados pela tabela de kanji da WRAM (`$7E:B000`, 32 B/glifo, esquerda 16 B + direita 16 B, igual em todas as lutas): 雪菜 (Yukina), 勝負, 愛, 私, 美, 喝, 擬態, 護, 夢花粉, 鬼. Tabela em `data/k93_manual.json`.
+Faltam: menus, história, abertura, créditos; furigana em romaji nas etiquetas de golpe.
+
 ## enUS v0.3 (02/12/2026)
 `en/patch/YuYuHakusho1993_enUS_v0.3.ips`. 278 de 291 mensagens de batalha em inglês (+24). Os kanji restantes foram lidos nas capturas de tela do usuário (furigana visível): Rose Fragrance, Dark Secret Art, Demon Flame Assault/Meteor, Drunk Illusion Bind, Shura Clay Armor, Iron Muscle Body, Angry Roar, Battle/Protect Aura etc.
 Faltam 13 mensagens; menus, história, abertura e créditos continuam em japonês.

@@ -50,6 +50,8 @@
 49	Kuwabara {L}Dooryaa!!{R}
 50	Kuwabara {L}I'm tough!!{R}
 51	Kuwabara {L}Sword, rise!{R}
+52	Kuwabara {L}Yukina-saaan!!{R}
+53	<<Love restores HP~!!>>
 54	<<Man-eater summoned!>>
 55	Kurama {L}Rose Whip!!{R}
 56	Kurama {L}Flower Dance!!{R}
@@ -60,6 +62,7 @@
 61	Kurama {L}Heh..{R}
 62	Kurama {L}Haaa!!{R}
 63	Kurama {L}Hah!!{R}
+64	{S}Pollen of Dreams
 65	{S}Rose Fragrance
 66	{S}Shimaneki Seed
 67	Mimosa {L}Kill kill....!!{R}
@@ -71,11 +74,13 @@
 73	Hiei {L}Rengoku Flame!!{R}
 74	Hiei {L}Afterimage..{R}
 75	Hiei {L}Fear my Jagan!!{R}
+76	Hiei {L}..Yukina..{R}
 77	Hiei {L}Taa!{R}
 78	Hiei {L}Keep up with me?!{R}
 79	Hiei {L}Hmph!{R}
 80	Hiei {L}Haaaah!{R}
 81	Hiei {L}Heh..{R}
+82	{S}Demon Sword
 83	<<16-hit slash!!!>>
 84	Hiei {L}Enzatsu..{R}
 85	Genkai {L}Spirit Wave!!{R}
@@ -83,6 +88,7 @@
 87	Genkai {L}Mirror Reflect!{R}
 88	Genkai {L}Spirit Gun!!{R}
 89	Genkai {L}Kou!{R}
+90	Genkai {L}KATSU!!!{R}
 91	Genkai {L}Not to my taste{R}
 92	Genkai {L}Kou! Jou!!{R}
 93	Genkai {L}Kou! Jou! Sai!!{R}
@@ -213,7 +219,10 @@
 218	Suzuki {L}Haaaa!{R}
 219	Suzuki {L}Take this!{R}
 220	Suzuki {L}Death to ugliness!{R}
+221	Suzuki {L}I build muscle!!{R}
+222	Suzuki {L}I'm beautiful!!!!!{R}
 223	Suzuki {L}This is it!!!{R}
+224	Suzuki {L}Ge !!!{R}
 225	<<Card curse: Power Down>>
 226	Suzuki {L}Exploding Rocket!!{R}
 227	Suzuki {L}I'm so buff!!!!!{R}
@@ -258,8 +267,11 @@
 266	Toguro {L}Which one is real?{R}
 267	Toguro {L}Kukuku.. Die!{R}
 268	Toguro {L}Where's my heart?{R}
+269	Toguro {L}Kukuku.. a decoy.{R}
 270	Toguro {L}Muhyo!!{R}
 271	Toguro {L}I'll regenerate!{R}
+272	{S}Mimicry
+273	{S}Guard Stance
 274	<<Absorbed demon aura!!>>
 275	<<Released demon aura!!>>
 276	{S}Iron Muscle Body
@@ -276,3 +288,4 @@
 287	Toguro {L}Hmph!!{R}
 288	Toguro {L}Fu..{R}
 289	Toguro {L}80%!!!{R}
+290	Toguro {L}Let's fight!!!{R}
