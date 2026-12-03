@@ -1,5 +1,10 @@
 # Release notes
 
+## enUS v0.9 / ptBR v0.4 (03/12/2026)
+**Abertura, modo História (cenas 1–56) e encerramento/créditos traduzidos** (EN e PT-BR), tudo em `story/story_tr.tsv` (chave `cena.página`). Quebra de linha manual em 28 colunas, no máximo 4 linhas por janela (textos longos são divididos em telas), velocidade de digitação dobrada e tempo de leitura proporcional ao tamanho do texto. Nomes adaptados do japonês; elenco e equipe em romaji (nomes em kanji da equipe mantidos).
+Mudança técnica: o roteiro traduzido não cabia no banco $8C (23 KB contra 19,9 KB), então foi movido para o banco $C1 (arquivo 0x208000); as 31 leituras do roteiro no motor (`LDA $0000,X`) viraram `JSR` para trampolins em $8C:F7C4 que leem `$C1:0000+k,X`. Os ponteiros da tabela de cenas ($8C:902C) continuam 0x8000–0xFFFF. Fonte da história com glifos latinos nos códigos de kana não usados. Ferramentas: `tools/build_story.py`, `tools/build_all.sh`.
+Pendente: textos gráficos do torneio ("誰が戦いますか?", "それでは試合開始です!", "選手の勝利です!") e menus.
+
 ## enUS v0.8 / ptBR v0.3 (02/12/2026)
 Correção de compatibilidade: a ROM tinha 2 MB + 32 KB (tamanho que alguns emuladores/flashcarts mapeiam errado e a abertura não iniciava). Agora a ROM é **4 MB** (potência de 2), cabeçalho com tamanho 4 MB e checksum corrigido; o banco novo fica em $C0 (offset 0x200000). Testado no snes9x (abertura inicia igual à ROM original). Sem mudanças de texto.
 
