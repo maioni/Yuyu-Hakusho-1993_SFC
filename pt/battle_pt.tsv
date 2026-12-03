@@ -8,7 +8,7 @@
 7	<<HP recuperado!!>>
 8	<<Mas o inimigo está no ar!!>>
 9	<<Espírito de luta arde!!>>
-10	<<Espírito subiu!!>>
+10	<<Poder de Espírito subiu!!>>
 11	<<Acerto SOBE!>>
 12	<<Espírito e Rei sobem!!>>
 13	<<Ficou fácil esquivar!>>
@@ -39,9 +39,9 @@
 38	Yusuke {L}SHOTGUN!!!{R}
 39	Yusuke {L}Já vi pior!!{R}
 40	Yusuke {L}Não vou perder!!{R}
-41	Kuwabara {L}Espada Inicial!{R}
+41	Kuwabara {L}Espada Rebatedora!{R}
 42	Kuwabara {L}Nuooooh!!!{R}
-43	Kuwabara {L}Rei Espada!{R}
+43	Kuwabara {L}Espada Espiritual!{R}
 44	Kuwabara {L}Orya!{R}
 45	Kuwabara {L}Voa!!!{R}
 46	Kuwabara {L}Estica!!{R}
@@ -53,8 +53,8 @@
 52	Kuwabara {L}Yukina-saaan!!{R}
 53	<<O amor restaura HP~!!>>
 54	<<Devoradora invocada!>>
-55	Kurama {L}Chicote Rosa!!{R}
-56	Kurama {L}Dança Flores!!{R}
+55	Kurama {L}Chicote de Rosa!!{R}
+56	Kurama {L}Dança das Flores!!{R}
 57	<<Invocou uma Mimosa!!>>
 58	Kurama {L}Rosa tem espinhos{R}
 59	<<Shimaneki brotou!>>
@@ -65,14 +65,14 @@
 64	{S}Pólen dos Sonhos
 65	{S}Perfume de Rosa
 66	{S}Semente Shima
-67	Mimosa {L}Mata mata....!!{R}
+67	Mimosa {L}Matar matar....!!{R}
 68	Hiei {L}Haa!{R}
 69	Hiei {L}Toma essa!!{R}
-70	Hiei {L}Espada Chama Jaou!{R}
+70	Hiei {L}Espada das Chamas Negras Mortais!{R}
 71	Hiei {L}Morra..{R}
-72	Hiei {L}Onda Dragão Negro!!{R}
-73	Hiei {L}Chama Rengoku!!{R}
-74	Hiei {L}Pós-imagem..{R}
+72	Hiei {L}Chamas Negras Mortais!!{R}
+73	Hiei {L}Chamas Mortais do Purgatório!!{R}
+74	Hiei {L}Imagem residual..{R}
 75	Hiei {L}Tema meu Jagan!!{R}
 76	Hiei {L}..Yukina..{R}
 77	Hiei {L}Taa!{R}
@@ -80,9 +80,9 @@
 79	Hiei {L}Hmph!{R}
 80	Hiei {L}Haaaah!{R}
 81	Hiei {L}Heh..{R}
-82	{S}Espada Demônio
+82	{S}Espada das Chamas Negras Mortais
 83	<<16 cortes!!!>>
-84	Hiei {L}Enzatsu..{R}
+84	Hiei {L}Chamas mortais..{R}
 85	Genkai {L}Onda Espírito!!{R}
 86	Genkai {L}Haaaah!{R}
 87	Genkai {L}Espelho Refletor!{R}
@@ -90,8 +90,8 @@
 89	Genkai {L}Kou!{R}
 90	Genkai {L}KATSU!!!{R}
 91	Genkai {L}Não é meu gosto{R}
-92	Genkai {L}Kou! Jou!!{R}
-93	Genkai {L}Kou! Jou! Sai!!{R}
+92	Genkai {L}Luz! Purificação! Julgamento!!{R}
+93	Genkai {L}Reflexo da Onda Espiritual!!{R}
 94	Genkai {L}Hmph!{R}
 95	Suzaku {L}Arte Negra Secreta{R}
 96	Suzaku {L}Raio Negro!!{R}
@@ -125,10 +125,10 @@
 124	{S}Chama Demoníaca
 125	Zeru {L}Haa!{R}
 126	Zeru {L}Toma essa!{R}
-127	{S}Assalto Demoníaco
-128	{S}Tiro Demoníaco
-129	{S}Meteoro Demoníaco
-130	{S}Corte Demoníaco
+127	{S}Ataque da Chama Demoníaco
+128	{S}Tiro da Chama Demoníaca
+129	{S}Meteoro da Chama Demoníaca
+130	{S}Corte da Chama Demoníaca
 131	Zeru {L}Vire cinzas!!{R}
 132	Zeru {L}Hmph!!{R}
 133	Zeru {L}Hup!{R}
@@ -158,10 +158,10 @@
 157	Touya {L}Corpo de Gelo!!{R}
 158	Touya {L}Toma essa!!{R}
 159	Touya {L}Formação Gélida!!{R}
-160	Touya {L}Onda Gelo!!{R}
+160	Touya {L}Onda de Gelo!!{R}
 161	Touya {L}Muro de Cristal!!{R}
-162	Touya {L}Tiro Flauta Mágica!{R}
-163	Touya {L}Espada Gelo!!{R}
+162	Touya {L}Sopro de Flauta Mágica!{R}
+163	Touya {L}Espada de Gelo!!{R}
 164	Touya {L}Esfrie.. eu ajudo{R}
 165	Touya {L}Hmph!{R}
 166	<<Aura gélida surge!!>>
@@ -210,7 +210,7 @@
 209	Shishi {L}Absurdo!!{R}
 210	Shishi {L}Hmph!{R}
 211	<<Aura da morte envolve!!>>
-212	Suzuki {L}Veja! Corpo Ferro!{R}
+212	Suzuki {L}Veja! Corpo de Ferro!{R}
 213	{S}Manto da Morte
 214	Suzuki {L}Ilusão das Coroas!{R}
 215	{S}Espada Mortal
@@ -229,9 +229,9 @@
 228	{S}Mina Soberana
 229	Karasu {L}Vai!{R}
 230	{S}Granada de Mão
-231	{S}Bomba Flash
+231	{S}Bomba de Luz
 232	{S}Bomba Subterrânea
-233	{S}Bomba Rastreio
+233	{S}Bomba Rastreadora
 234	Mine {L}Te peguei..{R}
 235	Karasu {L}Heh..{R}
 236	Karasu {L}Koooooh!!{R}
