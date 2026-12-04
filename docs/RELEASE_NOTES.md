@@ -80,3 +80,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## ptBR v0.18 / enUS v0.20
 - Menus: novas placas OPÇÕES, NOVO JOGO, SENHA (ptBR), TECLAS e SOM (ptBR), KEY CONFIG e SOUND (enUS), com a mesma fonte pixel. Textos do topo e rótulos pequenos ainda em japonês.
+
+## ptBR v0.19
+- Tela de senha do modo história: rótulo "PASSWORD" (gráfico de fundo, bloco 0xC28EF) trocado por "SENHA" (tools/patch_pwlabel.py). enUS mantém PASSWORD.

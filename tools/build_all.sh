@@ -14,3 +14,4 @@ python3 tools/patch_intro.py "$OUT/ptBR.sfc"
 # placas dos menus (botoes do modo de jogo)
 python3 tools/patch_menus.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_menus.py "$OUT/ptBR.sfc" ptBR
+python3 tools/patch_pwlabel.py "$OUT/ptBR.sfc"
