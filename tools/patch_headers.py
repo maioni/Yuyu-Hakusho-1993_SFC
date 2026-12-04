@@ -127,6 +127,19 @@ def main():
                 o=((s*2+r)*32+c)*2;k=cells[(s,r,c)]
                 val=ids[k] if k is not None else 0
                 M[o]=val&255;M[o+1]=val>>8
+    # cabecalho da tela "comeca a luta": tiles 46..60 (topo) e 61..75 (base), 15 celulas = 120 px (a celula 45 fica)
+    mtxt=("The match begins!","Que comece a luta!")[0 if lang=='enUS' else 1]
+    P,cw=layout(mtxt,-1);assert cw<=118,(mtxt,cw);ox=(120-cw)//2
+    P={(a+ox,b) for a,b in P}
+    T[45*16:45*16+16]=bytes(16)
+    for r in range(2):
+        for c in range(15):
+            n=46+r*15+c
+            for y in range(8):
+                b=0
+                for x in range(8):
+                    if (c*8+x,r*8+y) in P:b|=1<<(7-x)
+                T[n*16+y*2]=b;T[n*16+y*2+1]=0
     # cabecalho da selecao de personagens: tiles fixos 23..33 (topo) e 34..44 (base), 11 celulas = 88 px
     ctxt=("Who fights?","Quem luta?")[0 if lang=='enUS' else 1]
     P,cw=layout(ctxt,-1);assert cw<=86,(ctxt,cw);ox=(88-cw)//2

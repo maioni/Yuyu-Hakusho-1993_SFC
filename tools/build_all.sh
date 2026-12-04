@@ -18,3 +18,9 @@ python3 tools/patch_pwlabel.py "$OUT/ptBR.sfc"
 # cabecalhos dos menus (faixa do topo)
 python3 tools/patch_headers.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_headers.py "$OUT/ptBR.sfc" ptBR
+# rotulos do modo (selecao de personagens)
+python3 tools/patch_label.py "$OUT/enUS.sfc" enUS
+python3 tools/patch_label.py "$OUT/ptBR.sfc" ptBR
+# 'VS' vermelho da tela de inicio da luta
+python3 tools/patch_vs.py "$OUT/enUS.sfc"
+python3 tools/patch_vs.py "$OUT/ptBR.sfc"
