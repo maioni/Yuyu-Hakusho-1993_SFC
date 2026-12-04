@@ -1,5 +1,8 @@
 # Release notes
 
+## enUS v0.16 / ptBR v0.11
+- MP 1 px mais abaixo (y 201); TEC e MP da esquerda 1 px para a esquerda (x 32).
+
 ## enUS v0.15 / ptBR v0.10
 - MP volta 2 px acima (y 200); TEC fica em y 170.
 
