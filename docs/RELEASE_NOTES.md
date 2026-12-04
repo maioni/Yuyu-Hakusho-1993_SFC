@@ -1,5 +1,8 @@
 # Release notes
 
+## enUS v0.17 / ptBR v0.12
+- HP vermelho nas laterais da barra de vida do topo (mesmo mecanismo da legenda; paleta BG 7 ganhou o vermelho no indice 13).
+
 ## enUS v0.16 / ptBR v0.11
 - MP 1 px mais abaixo (y 201); TEC e MP da esquerda 1 px para a esquerda (x 32).
 

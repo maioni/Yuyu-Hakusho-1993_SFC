@@ -126,7 +126,7 @@ MAP=0x77d28   # $8E:FD28, mapa 32x16 (linhas 16-31 do mapa BG) carregado em VRAM
 S35={'H':["#.#","#.#","###","#.#","#.#"],'P':["##.","#.#","##.","#..","#.."],'T':["###",".#.",".#.",".#.",".#."],
  'E':["###","#..","##.","#..","###"],'C':[".##","#..","#..","#..",".##"],'M':["#.#","###","###","#.#","#.#"]}
 # (texto, x, y em pixels de tela, cor 'B' azul / 'Y' amarelo)
-LABELS=[('TEC',32,170,'B'),('MP',32,201,'Y'),('TEC',213,170,'B'),('MP',217,201,'Y')]
+LABELS=[('TEC',32,170,'B'),('MP',32,201,'Y'),('TEC',213,170,'B'),('MP',217,201,'Y'),('HP',0,10,'R'),('HP',249,10,'R')]
 PAL2=0x7F503
 def get_t(d,i,fh=0,fv=0):
     b=d[(i-FIRST)*32:(i-FIRST)*32+32];t=[[0]*8 for _ in range(8)]
@@ -140,12 +140,12 @@ def remap(t,pn):
     # leva os pixels da arte para a paleta 7 (= pal2 com 14/15 trocados por amarelo/azul)
     P=lambda o:[rom0[o+i]|rom0[o+i+1]<<8 for i in range(0,32,2)]
     src=P(0x7F4E3) if pn==1 else P(PAL2)
-    dst=P(PAL2)[:14]
+    dst=P(PAL2)[:13]
     def near(c):
         r,g,b=c&31,c>>5&31,c>>10&31
-        return min(range(14),key=lambda k:(r-(dst[k]&31))**2+(g-(dst[k]>>5&31))**2+(b-(dst[k]>>10&31))**2)
+        return min(range(13),key=lambda k:(r-(dst[k]&31))**2+(g-(dst[k]>>5&31))**2+(b-(dst[k]>>10&31))**2)
     mp=[0]+[near(src[i]) if (pn==1 or i<14) else near(src[i]) for i in range(1,16)]
-    if pn==2:mp=[i if i<14 else near(src[i]) for i in range(16)]
+    if pn==2:mp=[i if i<13 else near(src[i]) for i in range(16)]
     return [[mp[p] for p in row] for row in t]
 def legend(rom):
     global rom0;rom0=bytes(rom)
@@ -159,11 +159,12 @@ def legend(rom):
                 for xx,c in enumerate(row):
                     if c!='#':continue
                     px=x0+i*4+xx;py=y0+yy;cc,rr=px//8,py//8
-                    o=(rr-12)*64+cc*2;w=m[o]|m[o+1]<<8
+                    if col=='R':rr=-1;py-=8     # barra de vida do topo = linha 1 do bloco (mapa 17)
+                    o=(1 if col=='R' else rr-12)*64+cc*2;w=m[o]|m[o+1]<<8
                     if (cc,rr) not in cells:cells[(cc,rr)]=[w,remap(get_t(d,w&0x3ff),(w>>10)&7)]
                     w,t=cells[(cc,rr)]
                     lx=px%8;ly=py%8
-                    t[7-ly if w&0x8000 else ly][7-lx if w&0x4000 else lx]=15 if col=='B' else 14
+                    t[7-ly if w&0x8000 else ly][7-lx if w&0x4000 else lx]={'B':15,'Y':14,'R':13}[col]
     nid=215
     for (cc,rr),(w,t) in sorted(cells.items()):
         # pixels de arte com indice 14/15 viram 13 (14=amarelo, 15=azul na paleta 7); o texto ja usa 14/15
@@ -174,7 +175,7 @@ def legend(rom):
                 for pl,o in enumerate((0,1,16,17)):
                     if (p>>pl)&1:b[y*2+o]|=1<<(7-x)
         d+=b
-        o=(rr-12)*64+cc*2
+        o=(1 if rr==-1 else rr-12)*64+cc*2
         nw=(w&~0x1FFF)|(w&0x2000)|(7<<10)|nid;nid+=1
         m[o:o+2]=nw.to_bytes(2,'little')
     assert nid<=224,nid
@@ -182,7 +183,7 @@ def legend(rom):
 def install(rom,d,m):
     e=lzp.enc(bytes(d));e2=lzp.enc(bytes(m))
     A=0x6A20
-    pal=bytearray(rom[PAL2:PAL2+32]);pal[30:32]=(0x7F2C).to_bytes(2,'little');pal[28:30]=(0x1F3F).to_bytes(2,'little')
+    pal=bytearray(rom[PAL2:PAL2+32]);pal[30:32]=(0x7F2C).to_bytes(2,'little');pal[28:30]=(0x1F3F).to_bytes(2,'little');pal[26:28]=(0x0C1F).to_bytes(2,'little')
     # rotina do NMI (so na batalha): escreve a paleta 7 no CGRAM sombra ($7E:08E0) e no PPU
     C=A+len(e)
     tab=C+0x40
