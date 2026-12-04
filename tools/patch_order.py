@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Tela de ordem da equipe: plaquinhas de posicao (一 二 三 四 大将) = sprites 16x16 no bloco LZ 0x78000.
+Redesenha como 1 2 3 4 e CAP (capitao). uso: patch_order.py <rom.sfc> <enUS|ptBR>"""
+import sys,os,importlib.util
+HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
+import lzp
+spec=importlib.util.spec_from_file_location('ph',os.path.join(HERE,'patch_headers.py'));ph=importlib.util.module_from_spec(spec);spec.loader.exec_module(ph)
+OFF=0x78000
+# (tiles TL,TR,BL,BR de cada sprite 16x16) -> plaquinhas
+SP=[(12,13,28,29),(14,15,30,31),(32,33,48,49),(34,35,50,51),(36,37,52,53),(38,39,54,55)]
+FILL=['f','e','d','c','5','5']
+TXT={'enUS':['1','2','3','4','CAP'],'ptBR':['1','2','3','4','CAP']}
+def getpx(d,t,x,y):
+    b=d[t*32:t*32+32];return sum((((b[y*2+o]>>(7-x))&1)<<pl) for pl,o in enumerate((0,1,16,17)))
+def setpx(d,t,x,y,v):
+    for pl,o in enumerate((0,1,16,17)):
+        i=t*32+y*2+o;m=1<<(7-x)
+        d[i]=(d[i]|m) if (v>>pl)&1 else (d[i]&~m)
+def main():
+    rom=bytearray(open(sys.argv[1],'rb').read());lang=sys.argv[2]
+    d=bytearray(lzp.dec(bytes(rom[OFF:])));sz=lzp.size(bytes(rom[OFF:]))
+    txt=TXT[lang]
+    groups=[(0,),(1,),(2,),(3,),(4,5)]
+    for gi,g in enumerate(groups):
+        W=16*len(g)
+        # fundo: interior com a cor da placa, borda 6 preservada
+        for si,s in enumerate(g):
+            for Y in range(16):
+                for X in range(16):
+                    if 1<=X<=14 and 1<=Y<=14:
+                        t=SP[s][(Y//8)*2+X//8];setpx(d,t,X%8,Y%8,int(FILL[s],16))
+        # texto
+        P=set();x=0
+        for ch in txt[gi]:
+            p,w=ph.glyph(ch)
+            if gi<4:p=p|{(a+1,b) for a,b in p};w+=1
+            P|={(x+a,b) for a,b in p};x+=w+1
+        w=x-1
+        ys=[b for _,b in P];h=max(ys)-min(ys)+1
+        ox=(W-w)//2;oy=1+(14-h)//2-min(ys)
+        for a,b in P:
+            X=a+ox;Y=b+oy
+            if not(1<=X<=W-2 and 1<=Y<=14):continue
+            s=g[X//16];t=SP[s][(Y//8)*2+(X%16)//8];setpx(d,t,X%8,Y%8,2)
+    e=lzp.enc(bytes(d));print('order',len(e),'/',sz);assert len(e)<=sz
+    rom[OFF:OFF+sz]=lzp.pad(e,sz)
+    open(sys.argv[1],'wb').write(rom)
+main()

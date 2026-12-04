@@ -26,3 +26,7 @@ python3 tools/patch_vs.py "$OUT/enUS.sfc"
 python3 tools/patch_vs.py "$OUT/ptBR.sfc"
 python3 tools/patch_keysnd.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_keysnd.py "$OUT/ptBR.sfc" ptBR
+python3 tools/patch_title.py "$OUT/enUS.sfc" enUS
+python3 tools/patch_title.py "$OUT/ptBR.sfc" ptBR
+python3 tools/patch_order.py "$OUT/enUS.sfc" enUS
+python3 tools/patch_order.py "$OUT/ptBR.sfc" ptBR

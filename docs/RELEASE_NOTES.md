@@ -97,3 +97,7 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## ptBR v0.30 / enUS v0.31
 - Telas de som e teclas: rótulos pequenos traduzidos (ESTEREO/MONO, TOM, MODO, VOZ, SAIR, ESQUIVA/DEFESA/ALTA DEF/BAIX DEF, FRA/FOR SOCO, botões T/D/E/S, VOLT/FIM).
+
+## ptBR v0.31 / enUS v0.32
+- Título: © traduzidos ("© Y. Togashi/Shueisha", "© Fuji TV/Studio Pierrot"); ptBR com "PRESSIONE START" (enUS mantém PRESS START).
+- Ordem da equipe: plaquinhas 一二三四大将 viram 1 2 3 4 e CAP.

@@ -186,4 +186,4 @@ def main():
                     for dy in range(2):im.putpixel((a*2+dx,s*34+b*2+dy),255)
         im.save(sys.argv[3])
 ICON={'{I}':(6,19),'{A}':(55,69)}
-main()
+if __name__=="__main__":main()
