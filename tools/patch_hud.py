@@ -121,6 +121,65 @@ def patch_orbs(rom,red,blue,yellow):
     assert len(e)<=1255,len(e)
     rom[ORB:ORB+len(e)]=e
     return 'orbes %d B (max 1255)'%len(e)
+# ---- legenda na faixa escura inferior (linha 30 do mapa BG, 7 tiles novos nos ids 215-221) ----
+MAP=0x77d28   # $8E:FD28, mapa 32x16 (linhas 16-31) carregado em VRAM word $7E00
+K8={ # kanji 8x8 desenhados a mao
+'体':[".#..#...",".#..#...","##.#####","#.#..#..","..#.###.","..#..#..","..#.#.#.","..#.#..#"],
+'力':["...#....","#######.","...#..#.","...#..#.","..#...#.","..#...#.",".#...##.","#...##.."],
+'技':[".#...#..",".#...#..","#######.",".#..#...",".#.####.",".#.#..#.",".#.#.#..","##.#...#"],
+'霊':["#######.",".#.#.#..","#######.",".#.#.#..","..###...",".#.#.#..",".#####..","#.....#."]}
+S35={'H':["#.#","#.#","###","#.#","#.#"],'P':["##.","#.#","##.","#..","#.."],'T':["###",".#.",".#.",".#.",".#."],
+ 'E':["###","#..","##.","#..","###"],'C':[".##","#..","#..","#..",".##"],'M':["#.#","###","###","#.#","#.#"]}
+def txt35(text):
+    rows=["" for _ in range(5)]
+    for i,ch in enumerate(text):
+        for y in range(5):rows[y]+=S35[ch][y]+("." if i<len(text)-1 else "")
+    rows=[r.ljust(16,'.') for r in rows]
+    return rows
+def tiles_of(items):
+    """items: lista de bitmaps 8x8 (kanji) ou ('t',texto) -> lista de tiles 8x8 (strings)"""
+    out=[]
+    for it in items:
+        if isinstance(it,tuple):
+            r=txt35(it[1]);n=2 if len(it[1])>2 else 1
+            for k in range(n):out.append([(r[y] if 0<=y<5 else '.'*16)[k*8:k*8+8] for y in (-1,0,1,2,3,4,5,6)][:8] if False else [('.'*8 if y<1 or y>5 else r[y-1][k*8:k*8+8]) for y in range(8)])
+        else:out.append(it)
+    return out
+# (itens, coluna inicial, paleta BG, indice do fundo, indice do texto): vermelho (2,1), azul (1,6), claro (2,9)
+LEG=[(['体','力',('t','HP')],4,2,8,1),(['技',('t','TEC')],15,1,3,6),(['霊',('t','MP')],26,2,8,9)]
+def legend(rom):
+    d=bytearray(lzp.dec(bytes(rom[BLK:BLK+0x2000])))
+    m=bytearray(lzp.dec(bytes(rom[MAP:MAP+0x400])))
+    assert len(d)==151*32 and len(m)==1024
+    nid=215
+    for items,col,pal,bg,fg in LEG:
+        its=[K8[i] if isinstance(i,str) else i for i in items]
+        for k,bm in enumerate(tiles_of(its)):
+            t=[[bg]*8 for _ in range(8)]
+            for y,row in enumerate(bm):
+                for x,c in enumerate(row):
+                    if c=='#':t[y][x]=fg
+            b=bytearray(32)
+            for y in range(8):
+                for x in range(8):
+                    p=t[y][x]
+                    for pl,o in enumerate((0,1,16,17)):
+                        if (p>>pl)&1:b[y*2+o]|=1<<(7-x)
+            d+=b
+            w=0x2000|(pal<<10)|nid;nid+=1
+            m[14*64+(col+k)*2:14*64+(col+k)*2+2]=w.to_bytes(2,'little')
+    assert nid<=224
+    e=lzp.enc(bytes(d));e2=lzp.enc(bytes(m))
+    A,B=0x6A20,0x7D00     # espaco livre (FF) do banco $80: $80:EA20 e $80:FD00 (bancos $C0+ nao funcionam com o descompressor $80:A5DC)
+    assert set(rom[0x6A17:0x7FC0])<={0xff} and A+len(e)<=B and B+len(e2)<=0x7FC0
+    rom[A:A+len(e)]=e;rom[B:B+len(e2)]=e2
+    for site,lo,hi in ((CALL-0x0b,A&0xFFFF|0x8000,0),(0x8297-0x0b,B&0xFFFF|0x8000,0)):
+        pass
+    p=CALL-0x0b;q=0x8297-0x0b
+    assert rom[p:p+3]==bytes([0xf4,0x8e,0x8e]) and rom[q:q+9]==bytes([0xf4,0x8e,0x8e,0xab,0xab,0xa2,0x28,0xfd,0xa0]),(rom[p:p+8].hex(),rom[q:q+9].hex())
+    rom[p+1]=rom[p+2]=0x80;rom[p+6]=(A+0x8000)&255;rom[p+7]=(A+0x8000)>>8
+    rom[q+1]=rom[q+2]=0x80;rom[q+6]=(B+0x8000)&255;rom[q+7]=(B+0x8000)>>8
+    return 'legenda %d B / mapa %d B'%(len(e),len(e2))
 def patch(rom,skill,spirit):
     d=bytearray(lzp.dec(bytes(rom[BLK:BLK+0x2000])))
     label(d,[[0x80,0x81,0x82],[0x92,0x93,0x94],[0xa3,0xa4,0xa5]],skill)
@@ -138,7 +197,7 @@ def patch(rom,skill,spirit):
     return 'relocado $C2:8000 (%d B)'%len(e)
 if __name__=='__main__':
     r=bytearray(open(sys.argv[1],'rb').read())
-    print(patch(r,sys.argv[2],sys.argv[3]))
+    print(legend(r))
     if len(sys.argv)>=7:print(patch_orbs(r,sys.argv[4],sys.argv[5],sys.argv[6]))
     r[0x7FDC:0x7FE0]=bytes(4);ck=sum(r)&0xFFFF
     r[0x7FDC:0x7FDE]=(ck^0xFFFF).to_bytes(2,'little');r[0x7FDE:0x7FE0]=ck.to_bytes(2,'little')

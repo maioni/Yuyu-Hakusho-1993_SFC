@@ -12,7 +12,7 @@ Origem: imagens de batalha e lista de itens do usuário (A ou Y). A regra do Tok
 
 Barras (retangulares): 技 em cima e 霊 embaixo. Já traduzido como "Técnica" e "Espírito" na configuração de teclas.
 
-Estado: mapeamento documentado. A troca dos símbolos nos orbes da ROM de 1993 ainda não foi feita: falta localizar os tiles desses orbes na ROM.
+Estado: feito (v0.12/v0.7). Orbes: bloco LZ $8F:D8C4 (arquivo 0x7D8C4), sprites 16x16 (quadrado e redondo); tools/patch_hud.py troca o glifo por HP/TEC/MP.
 
 ## Legendas do HUD (1993 SFC)
 
@@ -26,4 +26,4 @@ Mesmo padrão do Tokubetsu-hen (kanji + palavra + sigla, nas cores das barras), 
 
 Notas:
 - A sigla da barra azul fica como "TEC", para não confundir com "BP" do Tokubetsu-hen.
-- A aplicação na tela depende de editar os tiles do HUD na ROM. Ainda não feito.
+- Feito: bloco do painel $8E:8000 (tiles em VRAM $E800, ids 64-214) e mapa $8E:FD28 (linhas 16-31, VRAM $FC00); a legenda usa a linha 30 do mapa e os tiles 215-222. Os bancos $C0+ não funcionam como origem do descompressor $80:A5DC, por isso os blocos novos ficam em $80:EA20 e $80:FD00. Cores disponíveis no BG: paleta 2 índice 1 (vermelho), paleta 1 índice 6 (azul-claro), paleta 2 índice 9 (claro).
