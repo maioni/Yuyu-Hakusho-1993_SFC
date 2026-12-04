@@ -77,3 +77,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - HUD de batalha: os kanji 技/霊 das barras foram mantidos; legenda colorida na linha inferior do painel, como no Tokubetsu-hen: 体力 HP (vermelho), 技 TEC (azul), 霊 MP (claro). Blocos do painel e do mapa relocados para o espaço livre de $80:EA20/$80:FD00 (tools/patch_hud.py).
 - Orbes (sprites vermelho/azul/amarelo, formas quadrada e redonda): 愛/技/霊 trocados por HP / TEC / MP (bloco LZ $8F:D8C4).
 - Menus e tela de logo ainda em japonês (mapeamento em andamento).
+
+## ptBR v0.18 / enUS v0.20
+- Menus: novas placas OPÇÕES, NOVO JOGO, SENHA (ptBR), TECLAS e SOM (ptBR), KEY CONFIG e SOUND (enUS), com a mesma fonte pixel. Textos do topo e rótulos pequenos ainda em japonês.
