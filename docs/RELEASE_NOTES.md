@@ -39,3 +39,8 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - Modo luta: ~193 de 291 mensagens de batalha (falas e nomes de golpes) em inglês, com fonte latina 8x16 de largura fixa.
 - Ainda em japonês: ~98 mensagens (golpes com kanji não decifrados), menus, modo história, abertura e créditos.
 - Reconstruir: `tools/build_battle_en.py` + `tools/mkips.py` (ver `en/README.md`).
+
+## enUS v0.11 / ptBR v0.6
+- HUD de batalha: rótulos das barras 技/霊 trocados por TEC / MP (tools/patch_hud.py, bloco LZ $8E:8000).
+- Orbes (sprites vermelho/azul/amarelo, formas quadrada e redonda): 愛/技/霊 trocados por HP / TEC / MP (bloco LZ $8F:D8C4).
+- Menus e tela de logo ainda em japonês (mapeamento em andamento).

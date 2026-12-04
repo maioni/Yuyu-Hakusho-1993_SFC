@@ -6,3 +6,6 @@ python3 tools/build_battle_en.py "$JP" "$OUT/b_en.sfc"
 python3 tools/build_battle_en.py "$JP" "$OUT/b_pt.sfc" pt/battle_pt.tsv
 python3 tools/build_story.py "$OUT/b_en.sfc" "$OUT/enUS.sfc" en "$JP"
 python3 tools/build_story.py "$OUT/b_pt.sfc" "$OUT/ptBR.sfc" pt "$JP"
+# rotulos do HUD (barras 技/霊) e orbes (HP / TEC / MP)
+python3 tools/patch_hud.py "$OUT/enUS.sfc" TEC MP HP TEC MP
+python3 tools/patch_hud.py "$OUT/ptBR.sfc" TEC MP HP TEC MP
