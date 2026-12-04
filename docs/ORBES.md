@@ -27,3 +27,6 @@ Mesmo padrão do Tokubetsu-hen (kanji + palavra + sigla, nas cores das barras), 
 Notas:
 - A sigla da barra azul fica como "TEC", para não confundir com "BP" do Tokubetsu-hen.
 - Feito: bloco do painel $8E:8000 (tiles em VRAM $E800, ids 64-214) e mapa $8E:FD28 (linhas 16-31, VRAM $FC00); a legenda usa a linha 30 do mapa e os tiles 215-222. Os bancos $C0+ não funcionam como origem do descompressor $80:A5DC, por isso os blocos novos ficam em $80:EA20 e $80:FD00. Cores disponíveis no BG: paleta 2 índice 1 (vermelho), paleta 1 índice 6 (azul-claro), paleta 2 índice 9 (claro).
+
+## Experimento: legenda na faixa preta inferior (não funcionou)
+As linhas 216-223 (e as 8 primeiras) da tela de batalha ficam pretas e nenhuma camada aparece ali: nem o fundo (testado preenchendo todo o mapa), nem sprites (testado com 5 sprites OBJ via gancho no NMI $80:03BC escrevendo nos slots 123-127 do OAM sombra $7E:0A00, paleta OBJ 15; aparecem em qualquer y menos em y>=216). A máscara não é janela HDMA do canal 5 (tabela em $7E:13F0, entradas de janela) nem IRQ (batalha só usa NMI). Causa ainda não encontrada. Os tiles livres para sprites no bloco dos orbes ($8F:D8C4) são 36-43 e 52-59.
