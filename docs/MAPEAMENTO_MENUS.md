@@ -27,3 +27,10 @@ Capturas em `docs` (lote `telas.zip`, 71 telas, 171 a 241). Lista de traduções
 ## Ferramentas
 - `/tmp/emu/emu.py`: emulador libretro snes9x com `mem(i)` (1 = RTC, 2 = WRAM, 3 = VRAM), `press`, `shot`.
 - `tools/build_all.sh`: gera as ROMs de batalha e história (EN e PT-BR).
+
+## Método que funcionou para o HUD (aplicar aos menus)
+1. Chegar à tela no emulador e despejar a VRAM.
+2. Descomprimir todos os blocos LZ da ROM (tools/lzp.py, varredura de todos os offsets) e comparar tiles de 32 bytes com a VRAM: o bloco com mais acertos é a fonte (ex.: HUD = $8E:8000, orbes = $8F:D8C4).
+3. A chamada de carga mostra o destino: `f4 BB BB ab ab a2 LL HH a0 DD DD 22 dc a5 80` = banco, endereço de origem, endereço de VRAM.
+4. Editar os tiles, recomprimir (lzp.enc) e gravar em espaço livre do banco $80 ($80:EA20-$80:FFC0); bancos $C0+ não funcionam como origem desse descompressor.
+Os menus (telas 174-241) ainda não foram mapeados com este método.
