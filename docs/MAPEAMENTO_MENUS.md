@@ -17,6 +17,8 @@ Capturas em `docs` (lote `telas.zip`, 71 telas, 171 a 241). Lista de traduções
 - "プレイ" (be 99): quatro ocorrências (0x21926, 0x21a1e, 0x5a592, 0xe44eb), ao redor de tabelas de efeitos. Não confirmado.
 - Dumps de memória (ambiente de emulador): WRAM (tipo 2) tem muitos blocos mudando entre título e modo (153 de 256 bytes). VRAM (tipo 3) tem 945 de 1024 blocos de 64 bytes diferentes. Ambas as comparações são ruidosas, então não isolam o texto.
 
+- Os trechos de ROM em 0x1243d3, 0x2191a e 0x5a586 (12 bytes cada) não aparecem na WRAM nem na VRAM da tela de modo: esses blocos não são copiados em claro para a tela de menu. Descartar como texto do menu, salvo se estiverem comprimidos.
+
 ## Próximos passos
 1. Rastrear, no emulador, a rotina que lê 0x1243df ou a que preenche a VRAM na tela de modo.
 2. Confirmar se o texto do menu é tile de texto (códigos) ou bitmap.
