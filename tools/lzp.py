@@ -59,3 +59,14 @@ def size(s):
             c=bits&1;bits>>=1
             if bits==0:break
             i+=1 if c else 2
+
+def pad(e,n):
+    """completa o bloco LZ ate exatamente n bytes (o jogo encadeia blocos: o tamanho tem de ser exato)"""
+    e=bytearray(e[:-1]);k=n-len(e)-1
+    assert k>=0
+    while k>0:
+        if k==1:raise SystemExit('pad impossivel')
+        m=min(k-1,6)
+        if k-(m+1)==1:m-=1
+        e+=bytes([(1<<m)|((1<<m)-1)])+bytes(m);k-=m+1
+    e.append(0);return bytes(e)

@@ -15,3 +15,6 @@ python3 tools/patch_intro.py "$OUT/ptBR.sfc"
 python3 tools/patch_menus.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_menus.py "$OUT/ptBR.sfc" ptBR
 python3 tools/patch_pwlabel.py "$OUT/ptBR.sfc"
+# cabecalhos dos menus (faixa do topo)
+python3 tools/patch_headers.py "$OUT/enUS.sfc" enUS
+python3 tools/patch_headers.py "$OUT/ptBR.sfc" ptBR
