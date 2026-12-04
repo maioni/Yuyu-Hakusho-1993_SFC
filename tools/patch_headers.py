@@ -6,7 +6,7 @@ uso: patch_headers.py <rom.sfc> <enUS|ptBR> [preview.png]"""
 import sys,os,json
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
-TILES=0x6ce87;MAP=0x7ddab
+TILES=0x6ce87;MAP=0x7ddab;NAMES_OFF=0x7ba39
 TXT={ # indice da faixa: (enUS, ptBR)
  0:("START was pressed!","START apertado!"),
  1:("Choose a game mode","Qual modo de jogo?"),
@@ -127,6 +127,36 @@ def main():
                 o=((s*2+r)*32+c)*2;k=cells[(s,r,c)]
                 val=ids[k] if k is not None else 0
                 M[o]=val&255;M[o+1]=val>>8
+    # cabecalho da selecao de personagens: tiles fixos 23..33 (topo) e 34..44 (base), 11 celulas = 88 px
+    ctxt=("Who fights?","Quem luta?")[0 if lang=='enUS' else 1]
+    P,cw=layout(ctxt,-1);assert cw<=86,(ctxt,cw);ox=(88-cw)//2
+    P={(a+ox,b) for a,b in P}
+    for r in range(2):
+        for c in range(11):
+            n=23+r*11+c
+            for y in range(8):
+                b=0
+                for x in range(8):
+                    if (c*8+x,r*8+y) in P:b|=1<<(7-x)
+                T[n*16+y*2]=b;T[n*16+y*2+1]=0
+    # nomes dos lutadores (bloco 0x7BA39 -> VRAM 0xE300): 19 conjuntos de 16 tiles (8 colunas x 2 linhas = 64x16 px)
+    NAMES=["Yusuke","Kuwabara","Kurama","Hiei","Genkai","Suzaku","Rinku","Zeru","Chu","Touya","Jin","Risho","Shishi","Suzuki","Karasu","Bui",
+           "Toguro Sr." if lang=="enUS" else "Toguro Sr.","Toguro Jr." if lang=="enUS" else "Toguro Jr."]
+    NB=bytearray(lzp.dec(bytes(rom[NAMES_OFF:])));nsz=lzp.size(bytes(rom[NAMES_OFF:]))
+    for k,nm in enumerate(NAMES):
+        P,wd=layout(nm,0);assert wd<=64,(nm,wd);ox=(64-wd)//2
+        P={(a+ox,b) for a,b in P}
+        for r in range(2):
+            for c in range(8):
+                t=k*16+r*8+c
+                for y in range(8):
+                    b=0
+                    for x in range(8):
+                        if (c*8+x,r*8+y) in P:b|=1<<(7-x)
+                    NB[t*16+y*2]=b;NB[t*16+y*2+1]=0
+    e=lzp.enc(bytes(NB));print('nomes',len(e),'/',nsz)
+    if len(e)>nsz:raise SystemExit('nomes maior que o bloco')
+    rom[NAMES_OFF:NAMES_OFF+nsz]=lzp.pad(e,nsz)
     for off,data,osz,name in ((TILES,T,tsz,'tiles'),(MAP,M,msz,'mapa')):
         e=lzp.enc(bytes(data))
         print(name,len(e),'/',osz)
