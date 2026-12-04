@@ -24,3 +24,5 @@ python3 tools/patch_label.py "$OUT/ptBR.sfc" ptBR
 # 'VS' vermelho da tela de inicio da luta
 python3 tools/patch_vs.py "$OUT/enUS.sfc"
 python3 tools/patch_vs.py "$OUT/ptBR.sfc"
+python3 tools/patch_keysnd.py "$OUT/enUS.sfc" enUS
+python3 tools/patch_keysnd.py "$OUT/ptBR.sfc" ptBR

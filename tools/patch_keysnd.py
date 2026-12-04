@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Rotulos pequenos das telas de SOM (bloco LZ 0x72C60, tile k = sprite-0x80) e TECLAS (bloco 0x76695, k = sprite).
+Cada rotulo = sprites 16x16 (4bpp). O anel externo (1 px) fica; o interior e refeito com texto latino.
+uso: patch_keysnd.py <rom.sfc> <enUS|ptBR>"""
+import sys,os,json
+HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
+import lzp
+G={k:bytes.fromhex(v) for k,v in json.load(open(os.path.join(HERE,'..','en','latin_glyphs.json'))).items()}
+TINY={k:[[int(c) for c in r] for r in v] for k,v in json.load(open(os.path.join(HERE,'..','en','ruby_font3x5.json'))).items()}
+TINY['^']=[[0,1,0],[1,1,1],[0,1,0],[0,1,0],[0,1,0]]
+TINY['v']=[[0,1,0],[0,1,0],[0,1,0],[1,1,1],[0,1,0]]
+def big(t):
+    P=set();x=0
+    for ch in t:
+        if ch==' ':x+=4;continue
+        rows=[[(r>>(7-i))&1 for i in range(8)] for r in G[ch]]
+        pts={(a,b) for b in range(16) for a in range(8) if rows[b][a]}
+        x0=min(a for a,_ in pts);x1=max(a for a,_ in pts)
+        P|={(x+a-x0,b) for a,b in pts};x+=x1-x0+2
+    return P,x-1
+def tiny(t):
+    P=set();x=0
+    for ch in t:
+        g=TINY[ch]
+        for b in range(5):
+            for a in range(3):
+                if g[b][a]:P.add((x+a,b))
+        x+=4
+    return P,x-1
+def norm(P):
+    x0=min(a for a,_ in P);y0=min(b for _,b in P)
+    P={(a-x0,b-y0) for a,b in P};return P,max(a for a,_ in P)+1,max(b for _,b in P)+1
+# ---- especificacao: (bloco, offset de tile, [grade de sprites (linhas) ], bg, ink, {lang:texto} ou {lang:(esq,dir)})
+KEY=(0x76695,0)
+SND=(0x72c60,-0x80)
+# cada rotulo: (bloco, grade [[t,...],...] , bg, ink, textos, modo)  modo: 'h' horizontal, 'v' vertical (letras empilhadas), 'c' circulo (1 letra)
+OUTLINE={0x80:3,0x86:3,0xa8:3,0xac:3,0xc0:3,0xcc:3}   # tile inicial do rotulo (SND) -> indice do contorno
+CIRC={0x68:(5,12),0x6a:(13,3),0x6c:(15,7),0x6e:(14,9)}   # (fundo, brilho) de cada botao redondo
+LABELS=[
+ (SND,[[0x80,0x82,0x84]],9,2,{'enUS':'STEREO','ptBR':'ESTEREO'},'h'),
+ (SND,[[0x86,0x88,0x8a]],9,2,{'enUS':'MONO','ptBR':'MONO'},'h'),
+ (SND,[[0xa0,0xa2]],14,1,{'enUS':'MODE','ptBR':'MODO'},'h'),
+ (SND,[[0xa4,0xa6]],14,1,{'enUS':'TONE','ptBR':'TOM'},'h'),
+ (SND,[[0xa8,0xaa]],11,2,{'enUS':'NORMAL','ptBR':'NORMAL'},'h'),
+ (SND,[[0xac,0xae]],11,2,{'enUS':'BASS','ptBR':'GRAVE'},'h'),
+ (SND,[[0xc0,0xc2]],11,2,{'enUS':'MID','ptBR':'MEDIO'},'h'),
+ (SND,[[0xcc,0xce]],11,2,{'enUS':'TREBLE','ptBR':'AGUDO'},'h'),
+ (SND,[[0xc8,0xca]],12,1,{'enUS':'VOICE','ptBR':'VOZ'},'h'),
+ (SND,[[0xc4,0xc6]],8,1,{'enUS':'EXIT','ptBR':'SAIR'},'h'),
+ # teclas (verde)
+ (KEY,[[0,2]],5,3,{'enUS':'DODGE','ptBR':'ESQUIVA'},'h'),
+ (KEY,[[4,6]],5,3,{'enUS':'GUARD','ptBR':'DEFESA'},'h'),
+ (KEY,[[8,10]],5,3,{'enUS':('HIGH','BLK'),'ptBR':('ALTA','DEF')},'h2'),
+ (KEY,[[12]],5,3,{'enUS':('LOW',),'ptBR':('BAIX',)},'h1'),
+ # teclas (rosa)
+ (KEY,[[0x4a,0x4c]],14,3,{'enUS':('HVY^','FIST'),'ptBR':('FOR^','SOCO')},'h2'),
+ (KEY,[[0x4e]],14,3,{'enUS':('HVYv',),'ptBR':('FORv',)},'h1'),
+ (KEY,[[0x44,0x46]],14,3,{'enUS':('LGT^','FIST'),'ptBR':('FRA^','SOCO')},'h2'),
+ (KEY,[[0x48]],14,3,{'enUS':('LGTv',),'ptBR':('FRAv',)},'h1'),
+ # botoes redondos (1P/2P usam os mesmos sprites)
+ (KEY,[[0x68]],5,1,{'enUS':'T','ptBR':'T'},'c'),
+ (KEY,[[0x6a]],5,1,{'enUS':'G','ptBR':'D'},'c'),
+ (KEY,[[0x6c]],5,1,{'enUS':'S','ptBR':'E'},'c'),
+ (KEY,[[0x6e]],5,1,{'enUS':'P','ptBR':'S'},'c'),
+ # caixas verticais 16x32
+ (KEY,[[0x60],[0x62]],11,1,{'enUS':'BACK','ptBR':'VOLT'},'v'),
+ (KEY,[[0x64],[0x66]],11,1,{'enUS':'END','ptBR':'FIM'},'v'),
+]
+def main():
+    rom=bytearray(open(sys.argv[1],'rb').read());lang=sys.argv[2]
+    blocks={}
+    for (off,sh) in (KEY,SND):
+        blocks[off]=[bytearray(lzp.dec(bytes(rom[off:]))),lzp.size(bytes(rom[off:]))]
+    def getpx(d,t,x,y):
+        return sum((((d[t*32+y*2+(pl//2)*16+(pl%2)]>>(7-x))&1)<<pl) for pl in range(4))
+    def setpx(d,t,x,y,v):
+        for pl in range(4):
+            o=t*32+y*2+(pl//2)*16+(pl%2)
+            if (v>>pl)&1:d[o]|=1<<(7-x)
+            else:d[o]&=~(1<<(7-x))&255
+    for (blk,grid,bg,ink,txt,mode) in LABELS:
+        off,sh=blk;d=blocks[off][0]
+        # mapa de pixels do rotulo -> (tile, x, y)
+        H=16*len(grid);Wd=16*len(grid[0]) if mode not in ('h1',) else 16
+        loc={}
+        for gy,row in enumerate(grid):
+            for gx,t in enumerate(row):
+                k=t+sh
+                for dy in range(2):
+                    for dx in range(2):
+                        for y in range(8):
+                            for x in range(8):loc[(gx*16+dx*8+x,gy*16+dy*8+y)]=(k+dx+dy*16,x,y)
+        t=txt[lang]
+        if mode in ('h','c','v'):
+            if mode=='h':
+                P,w,h=big(t) if False else (None,0,0)
+                Pb,wb,hb=norm(big(t)[0]);Pt,wt,ht=norm(tiny(t)[0])
+                inner=Wd-4
+                if wb<=inner:P,w,h=Pb,wb,hb
+                else:P,w,h=Pt,wt,ht
+                assert w<=inner,(t,w,inner)
+                ox=(Wd-w)//2;oy=(H-h)//2
+                pts={(ox+a,oy+b) for a,b in P}
+                olp=set()
+                if blk==SND and grid[0][0] in OUTLINE:
+                    for (a,b) in pts:
+                        for dy in(-1,0,1):
+                            for dx in(-1,0,1):
+                                if (a+dx,b+dy) not in pts:olp.add((a+dx,b+dy))
+            elif mode=='c':
+                P,w,h=norm(big(t)[0]);pts={((16-w)//2+a,(16-h)//2+b) for a,b in P}
+            else:
+                pts=set();n=len(t);ch_h=5;gap=1;tot=n*ch_h+(n-1)*gap;y0=(H-tot)//2
+                for i,ch in enumerate(t):
+                    for b in range(5):
+                        for a in range(3):
+                            if TINY[ch][b][a]:pts.add((6+a,y0+i*(ch_h+gap)+b))
+            for (x,y),(tt,px,py) in loc.items():
+                if x==0 or y==0 or x==Wd-1 or y==H-1:continue
+                o=getpx(d,tt,px,py)
+                if mode=='c':
+                    cb,ch_=CIRC[grid[0][0]]
+                    if o not in (cb,ink,ch_):continue
+                    setpx(d,tt,px,py,ink if (x,y) in pts else cb);continue
+                if mode=='h' and blk==SND and grid[0][0] in OUTLINE and (x,y) in olp:
+                    setpx(d,tt,px,py,OUTLINE[grid[0][0]]);continue
+                setpx(d,tt,px,py,ink if (x,y) in pts else bg)
+        else:
+            # h2: duas metades (esq: 16 px com o anel esq.; dir: 16 px com o anel dir.); h1: so a metade esquerda (a direita e compartilhada)
+            parts=list(t)
+            for pi,s in enumerate(parts):
+                P,w,h=norm(tiny(s)[0]);assert w<=15,(s,w)
+                ox=pi*16+max((16-w)//2,1 if pi==0 else 0);oy=(H-h)//2
+                pts={(ox+a,oy+b) for a,b in P}
+                for x in range(pi*16,pi*16+16):
+                    for y in range(16):
+                        if (x,y) not in loc:continue
+                        if y==0 or y==15 or (pi==0 and x==0) or (mode=='h2' and pi==1 and x==31):continue
+                        tt,px,py=loc[(x,y)]
+                        setpx(d,tt,px,py,ink if (x,y) in pts else bg)
+    for off,(d,osz) in blocks.items():
+        e=lzp.enc(bytes(d));print(hex(off),len(e),'/',osz)
+        if len(e)>osz:raise SystemExit('bloco %x maior'%off)
+        rom[off:off+osz]=lzp.pad(e,osz)
+    open(sys.argv[1],'wb').write(rom)
+main()
