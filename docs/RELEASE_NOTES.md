@@ -1,5 +1,10 @@
 # Release notes
 
+## enUS v0.13 / ptBR v0.8
+- HUD de batalha: legenda junto das barras (TEC azul acima da barra azul, MP amarelo abaixo da barra amarela, dos dois lados); HP ja existe na barra do topo.
+- Paleta BG 7 propria aplicada por hook no NMI (so em batalha); blocos realocados em $80:EA20+.
+- Orbes: HP / TEC / MP. Menus e logo ainda pendentes.
+
 ## enUS v0.9 / ptBR v0.4 (03/12/2026)
 **Abertura, modo História (cenas 1–56) e encerramento/créditos traduzidos** (EN e PT-BR), tudo em `story/story_tr.tsv` (chave `cena.página`). Quebra de linha manual em 28 colunas, no máximo 4 linhas por janela (textos longos são divididos em telas), velocidade de digitação dobrada e tempo de leitura proporcional ao tamanho do texto. Nomes adaptados do japonês; elenco e equipe em romaji (nomes em kanji da equipe mantidos).
 Mudança técnica: o roteiro traduzido não cabia no banco $8C (23 KB contra 19,9 KB), então foi movido para o banco $C1 (arquivo 0x208000); as 31 leituras do roteiro no motor (`LDA $0000,X`) viraram `JSR` para trampolins em $8C:F7C4 que leem `$C1:0000+k,X`. Os ponteiros da tabela de cenas ($8C:902C) continuam 0x8000–0xFFFF. Fonte da história com glifos latinos nos códigos de kana não usados. Ferramentas: `tools/build_story.py`, `tools/build_all.sh`.

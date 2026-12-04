@@ -121,65 +121,93 @@ def patch_orbs(rom,red,blue,yellow):
     assert len(e)<=1255,len(e)
     rom[ORB:ORB+len(e)]=e
     return 'orbes %d B (max 1255)'%len(e)
-# ---- legenda na faixa escura inferior (linha 30 do mapa BG, 7 tiles novos nos ids 215-221) ----
-MAP=0x77d28   # $8E:FD28, mapa 32x16 (linhas 16-31) carregado em VRAM word $7E00
-K8={ # kanji 8x8 desenhados a mao
-'体':[".#..#...",".#..#...","##.#####","#.#..#..","..#.###.","..#..#..","..#.#.#.","..#.#..#"],
-'力':["...#....","#######.","...#..#.","...#..#.","..#...#.","..#...#.",".#...##.","#...##.."],
-'技':[".#...#..",".#...#..","#######.",".#..#...",".#.####.",".#.#..#.",".#.#.#..","##.#...#"],
-'霊':["#######.",".#.#.#..","#######.",".#.#.#..","..###...",".#.#.#..",".#####..","#.....#."]}
+# ---- legenda TEC / MP junto as barras (tiles BG novos 215+, desenhados sobre a arte; paleta 7 propria) ----
+MAP=0x77d28   # $8E:FD28, mapa 32x16 (linhas 16-31 do mapa BG) carregado em VRAM word $7E00
 S35={'H':["#.#","#.#","###","#.#","#.#"],'P':["##.","#.#","##.","#..","#.."],'T':["###",".#.",".#.",".#.",".#."],
  'E':["###","#..","##.","#..","###"],'C':[".##","#..","#..","#..",".##"],'M':["#.#","###","###","#.#","#.#"]}
-def txt35(text):
-    rows=["" for _ in range(5)]
-    for i,ch in enumerate(text):
-        for y in range(5):rows[y]+=S35[ch][y]+("." if i<len(text)-1 else "")
-    rows=[r.ljust(16,'.') for r in rows]
-    return rows
-def tiles_of(items):
-    """items: lista de bitmaps 8x8 (kanji) ou ('t',texto) -> lista de tiles 8x8 (strings)"""
-    out=[]
-    for it in items:
-        if isinstance(it,tuple):
-            r=txt35(it[1]);n=2 if len(it[1])>2 else 1
-            for k in range(n):out.append([(r[y] if 0<=y<5 else '.'*16)[k*8:k*8+8] for y in (-1,0,1,2,3,4,5,6)][:8] if False else [('.'*8 if y<1 or y>5 else r[y-1][k*8:k*8+8]) for y in range(8)])
-        else:out.append(it)
-    return out
-# (itens, coluna inicial, paleta BG, indice do fundo, indice do texto): vermelho (2,1), azul (1,6), claro (2,9)
-LEG=[(['体','力',('t','HP')],4,2,8,1),(['技',('t','TEC')],15,1,3,6),(['霊',('t','MP')],26,2,8,9)]
+# (texto, x, y em pixels de tela, cor 'B' azul / 'Y' amarelo)
+LABELS=[('TEC',33,168,'B'),('MP',33,200,'Y'),('TEC',213,168,'B'),('MP',217,200,'Y')]
+PAL2=0x7F503
+def get_t(d,i,fh=0,fv=0):
+    b=d[(i-FIRST)*32:(i-FIRST)*32+32];t=[[0]*8 for _ in range(8)]
+    for y in range(8):
+        for x in range(8):
+            p=0
+            for pl,o in enumerate((0,1,16,17)):p|=((b[y*2+o]>>(7-x))&1)<<pl
+            t[y][x]=p
+    return t
+def remap(t,pn):
+    # leva os pixels da arte para a paleta 7 (= pal2 com 14/15 trocados por amarelo/azul)
+    P=lambda o:[rom0[o+i]|rom0[o+i+1]<<8 for i in range(0,32,2)]
+    src=P(0x7F4E3) if pn==1 else P(PAL2)
+    dst=P(PAL2)[:14]
+    def near(c):
+        r,g,b=c&31,c>>5&31,c>>10&31
+        return min(range(14),key=lambda k:(r-(dst[k]&31))**2+(g-(dst[k]>>5&31))**2+(b-(dst[k]>>10&31))**2)
+    mp=[0]+[near(src[i]) if (pn==1 or i<14) else near(src[i]) for i in range(1,16)]
+    if pn==2:mp=[i if i<14 else near(src[i]) for i in range(16)]
+    return [[mp[p] for p in row] for row in t]
 def legend(rom):
+    global rom0;rom0=bytes(rom)
     d=bytearray(lzp.dec(bytes(rom[BLK:BLK+0x2000])))
     m=bytearray(lzp.dec(bytes(rom[MAP:MAP+0x400])))
     assert len(d)==151*32 and len(m)==1024
+    cells={}   # (col,row) -> tile 8x8 (pixels no espaco do tile)
+    for text,x0,y0,col in LABELS:
+        for i,ch in enumerate(text):
+            for yy,row in enumerate(S35[ch]):
+                for xx,c in enumerate(row):
+                    if c!='#':continue
+                    px=x0+i*4+xx;py=y0+yy;cc,rr=px//8,py//8
+                    o=(rr-12)*64+cc*2;w=m[o]|m[o+1]<<8
+                    if (cc,rr) not in cells:cells[(cc,rr)]=[w,remap(get_t(d,w&0x3ff),(w>>10)&7)]
+                    w,t=cells[(cc,rr)]
+                    lx=px%8;ly=py%8
+                    t[7-ly if w&0x8000 else ly][7-lx if w&0x4000 else lx]=15 if col=='B' else 14
     nid=215
-    for items,col,pal,bg,fg in LEG:
-        its=[K8[i] if isinstance(i,str) else i for i in items]
-        for k,bm in enumerate(tiles_of(its)):
-            t=[[bg]*8 for _ in range(8)]
-            for y,row in enumerate(bm):
-                for x,c in enumerate(row):
-                    if c=='#':t[y][x]=fg
-            b=bytearray(32)
-            for y in range(8):
-                for x in range(8):
-                    p=t[y][x]
-                    for pl,o in enumerate((0,1,16,17)):
-                        if (p>>pl)&1:b[y*2+o]|=1<<(7-x)
-            d+=b
-            w=0x2000|(pal<<10)|nid;nid+=1
-            m[14*64+(col+k)*2:14*64+(col+k)*2+2]=w.to_bytes(2,'little')
-    assert nid<=224
+    for (cc,rr),(w,t) in sorted(cells.items()):
+        # pixels de arte com indice 14/15 viram 13 (14=amarelo, 15=azul na paleta 7); o texto ja usa 14/15
+        b=bytearray(32)
+        for y in range(8):
+            for x in range(8):
+                p=t[y][x]
+                for pl,o in enumerate((0,1,16,17)):
+                    if (p>>pl)&1:b[y*2+o]|=1<<(7-x)
+        d+=b
+        o=(rr-12)*64+cc*2
+        nw=(w&~0x1FFF)|(w&0x2000)|(7<<10)|nid;nid+=1
+        m[o:o+2]=nw.to_bytes(2,'little')
+    assert nid<=224,nid
+    return d,m
+def install(rom,d,m):
     e=lzp.enc(bytes(d));e2=lzp.enc(bytes(m))
-    A,B=0x6A20,0x7D00     # espaco livre (FF) do banco $80: $80:EA20 e $80:FD00 (bancos $C0+ nao funcionam com o descompressor $80:A5DC)
-    assert set(rom[0x6A17:0x7FC0])<={0xff} and A+len(e)<=B and B+len(e2)<=0x7FC0
-    rom[A:A+len(e)]=e;rom[B:B+len(e2)]=e2
-    for site,lo,hi in ((CALL-0x0b,A&0xFFFF|0x8000,0),(0x8297-0x0b,B&0xFFFF|0x8000,0)):
-        pass
+    A=0x6A20
+    pal=bytearray(rom[PAL2:PAL2+32]);pal[30:32]=(0x7F2C).to_bytes(2,'little');pal[28:30]=(0x1F3F).to_bytes(2,'little')
+    # rotina do NMI (so na batalha): escreve a paleta 7 no CGRAM sombra ($7E:08E0) e no PPU
+    C=A+len(e)
+    tab=C+0x40
+    pre=[0x08,0xC2,0x30,0x48,0xDA,0xE2,0x20]
+    chk=[0xAF,0x94,0x00,0x7E,0xC9,0x61,0xD0,0, 0xAF,0x97,0x00,0x7E,0xC9,0x6E,0xD0,0]
+    body=[0xC2,0x10,0xA9,0x70,0x8D,0x21,0x21,0xA2,0,0,
+          0xBF,(tab+0x8000)&255,(tab+0x8000)>>8,0x80,0x9F,0xE0,0x08,0x7E,0x8D,0x22,0x21,0xE8,0xE0,0x20,0x00,0xD0,0xEF]
+    post=[0xC2,0x30,0xFA,0x68,0x28,0x9C,0x02,0x21,0x9C,0x03,0x21,0x6B]
+    chk[7]=len(chk)-8+len(body);chk[15]=len(body)
+    code=bytearray(pre+chk+body+post)
+    assert len(code)<=0x40
+    B=tab+32
+    assert set(rom[0x6A17:0x7FC0])<={0xff} and B+len(e2)<=0x7FC0,(hex(B),len(e2))
+    rom[A:A+len(e)]=e;rom[C:C+len(code)]=code;rom[tab:tab+32]=pal;rom[B:B+len(e2)]=e2
     p=CALL-0x0b;q=0x8297-0x0b
     assert rom[p:p+3]==bytes([0xf4,0x8e,0x8e]) and rom[q:q+9]==bytes([0xf4,0x8e,0x8e,0xab,0xab,0xa2,0x28,0xfd,0xa0]),(rom[p:p+8].hex(),rom[q:q+9].hex())
     rom[p+1]=rom[p+2]=0x80;rom[p+6]=(A+0x8000)&255;rom[p+7]=(A+0x8000)>>8
     rom[q+1]=rom[q+2]=0x80;rom[q+6]=(B+0x8000)&255;rom[q+7]=(B+0x8000)>>8
-    return 'legenda %d B / mapa %d B'%(len(e),len(e2))
+    h=0x3BC
+    assert rom[h:h+6]==bytes([0x9C,0x02,0x21,0x9C,0x03,0x21]),rom[h:h+6].hex()
+    c=C+0x8000
+    rom[h:h+6]=bytes([0x22,c&255,c>>8,0x80,0xEA,0xEA])
+    return 'legenda: bloco %d B, mapa %d B, rotina %d B'%(len(e),len(e2),len(code))
+def legend_patch(rom):
+    d,m=legend(rom);return install(rom,d,m)
 def patch(rom,skill,spirit):
     d=bytearray(lzp.dec(bytes(rom[BLK:BLK+0x2000])))
     label(d,[[0x80,0x81,0x82],[0x92,0x93,0x94],[0xa3,0xa4,0xa5]],skill)
@@ -197,7 +225,7 @@ def patch(rom,skill,spirit):
     return 'relocado $C2:8000 (%d B)'%len(e)
 if __name__=='__main__':
     r=bytearray(open(sys.argv[1],'rb').read())
-    print(legend(r))
+    print(legend_patch(r))
     if len(sys.argv)>=7:print(patch_orbs(r,sys.argv[4],sys.argv[5],sys.argv[6]))
     r[0x7FDC:0x7FE0]=bytes(4);ck=sum(r)&0xFFFF
     r[0x7FDC:0x7FDE]=(ck^0xFFFF).to_bytes(2,'little');r[0x7FDE:0x7FE0]=ck.to_bytes(2,'little')
