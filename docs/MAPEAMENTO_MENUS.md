@@ -53,3 +53,6 @@ Os menus (telas 174-241) ainda não foram mapeados com este método.
 ### Textos da barra do topo / narrador (em investigacao)
 - Os textos do topo (どのモードで…, どこから始めますか？, 大会の記録を入力してください！, さあ！今スタートボタンが押されました！) mudam entre telas e o buffer WRAM 0x15000-0x15BBE (~3 KB, tiles) e diferente entre elas: sao desenhados dinamicamente (texto), nao imagens fixas.
 - Busca direta na ROM (codigos de kana da historia; katakana deduzido por ordem: タ=80, ボ=bb, ド=b6...) nao achou as strings: estao em outra codificacao ou comprimidas. Proximo passo: rastrear a rotina que preenche 0x7E:5000 (WRAM $15000) e localizar o ponteiro da string.
+
+### Telas de referencia (capturas do usuario, ptBR v0.16)
+docs/reference-art/: menu_config_escolha.png (設定を変えられます。 / キーコンフィグ / サウンド設定), menu_key_config.png (キーの配置を変更できます。 1P/2P, 戻す), menu_sound_config_1.png e _2.png (サウンド設定: モード ステレオ/モノラル, 音質 ノーマル/低音/中音/高音, BGM, ボイス, 終了 etc.). Alem das telas de modo/inicio/senha ja mapeadas.
