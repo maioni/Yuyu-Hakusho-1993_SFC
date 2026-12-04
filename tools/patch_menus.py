@@ -16,17 +16,17 @@ RIGHT=(rows(92,Y6,[0x80,0x82,0x84,0x86,0x88,0x8a])+rows(108,Y6,[0x8c,0x8e,0xa0,0
       +rows(140,Y6,[0xc4,0xc6,0xc8,0xca,0xcc,0xce])+rows(156,Y6,[0xe0,0xe2,0xe4,0xe6,0xe8,0xea]))
 # nome: (entrada da tabela, tile base do bloco, paleta OBJ, sprites, faixa (x,y,w,h) em coordenadas de tela, {lang: texto}, (xscap,capair,gap))
 PLATES={
- 'story':(0,0x00,0,LEFT,(26,150,92,12),{'enUS':'STORY','ptBR':'HISTÓRIA'},(0.8,2,1)),
+ 'story':(0,0x00,0,LEFT,(26,149,92,14),{'enUS':'STORY','ptBR':'HISTÓRIA'},(0.8,2,1)),
  'free': (1,0x80,1,RIGHT,(138,150,92,12),{'enUS':'FREE BATTLE','ptBR':'COMBATE LIVRE'},(0.56,1,1)),
  # placas ja em ingles no original: so o ptBR e redesenhado
  'option':(8,0,2,rows(176,X8,[0,2,4,6,8,10])+rows(192,X8,[12,14,32,34,36,38]),(90,184,76,16),{'ptBR':'OPÇÕES'},(0.8,2,1)),
  'newgame':(9,0,2,rows(160,X6,[0,2,4,6,8,10])+rows(176,X6,[12,14,32,34,36,38]),(32,168,80,16),{'ptBR':'NOVO JOGO'},(0.6,1,1)),
  'password':(9,0,2,rows(160,Y6,[40,42,44,46,64,66])+rows(176,Y6,[68,70,72,74,76,66]),(146,168,72,16),{'ptBR':'SENHA'},(0.8,2,1)),
- 'key':(10,0,1,rows(92,X6,[0,2,4,6,8,10])+rows(108,X6,[12,14,32,34,36,38])+rows(124,X6,[40,42,44,46,64,66])+rows(140,X6,[68,70,72,74,76,78])+rows(156,X6,[96,98,100,102,104,106]),(27,150,88,14),{'enUS':'KEY CONFIG','ptBR':'TECLAS'},(0.8,2,1)),
- 'sound':(11,0,0,rows(92,Y6,[0,2,4,6,8,10])+rows(108,Y6,[12,14,32,34,36,38])+rows(124,Y6,[40,42,44,46,64,66])+rows(140,Y6,[68,70,72,74,76,78])+rows(156,Y6,[96,98,100,102,104,106]),(143,150,88,14),{'enUS':'SOUND','ptBR':'SOM'},(0.8,2,1)),
+ 'key':(10,0,1,rows(92,X6,[0,2,4,6,8,10])+rows(108,X6,[12,14,32,34,36,38])+rows(124,X6,[40,42,44,46,64,66])+rows(140,X6,[68,70,72,74,76,78])+rows(156,X6,[96,98,100,102,104,106]),(26,150,92,14),{'enUS':'KEY CONFIG','ptBR':'TECLAS'},(0.8,2,1)),
+ 'sound':(11,0,0,rows(92,Y6,[0,2,4,6,8,10])+rows(108,Y6,[12,14,32,34,36,38])+rows(124,Y6,[40,42,44,46,64,66])+rows(140,Y6,[68,70,72,74,76,78])+rows(156,Y6,[96,98,100,102,104,106]),(138,150,92,14),{'enUS':'SOUND','ptBR':'SOM'},(0.8,2,1)),
 }
 EXTRA={}
-ACC={'~':[(0,1),(1,0),(2,0),(3,1)],'´':[(0,1),(1,0)],'`':[(0,0),(1,1)],'^':[(0,1),(1,0),(2,1)]}
+ACC={'~':[(0,1),(1,0),(2,1),(3,0)],'´':[(0,1),(1,0)],'`':[(0,0),(1,1)],'^':[(0,1),(1,0),(2,1)]}
 BASE={'Ã':('A','~'),'Õ':('O','~'),'É':('E','´'),'Ê':('E','^'),'Á':('A','´'),'Â':('A','^'),'Í':('I','´'),'Ó':('O','´'),'Ô':('O','^'),'Ú':('U','´'),'À':('A','`'),'Ç':('C','ç')}
 EXTRA[id(PLATES['password'][4])]=[(218,168,6,16)]
 def layout(text,gap,capair):
@@ -42,7 +42,7 @@ def layout(text,gap,capair):
             cx=x+w//2
             if a=='ç':out.add((cx,base+1))
             else:
-                for (dx,dy) in ACC[a]:out.add((cx-2+dx,dy-2))
+                for (dx,dy) in ACC[a]:out.add((cx-2+dx,dy-3))
         x+=w+gap;prev=ch
     return out,x-gap
 def get_sheet(d,cols=16):

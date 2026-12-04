@@ -83,3 +83,4 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## ptBR v0.19
 - Tela de senha do modo história: rótulo "PASSWORD" (gráfico de fundo, bloco 0xC28EF) trocado por "SENHA" (tools/patch_pwlabel.py). enUS mantém PASSWORD.
+- ptBR v0.19 / enUS v0.21: limpeza de restos de katakana nas bordas das placas TECLAS/SOM (KEY CONFIG/SOUND), faixa maior em HISTÓRIA e acentos (´ ~) elevados para não colarem na letra.
