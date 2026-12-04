@@ -40,3 +40,7 @@ Os menus (telas 174-241) ainda não foram mapeados com este método.
 - Rotina de carga em 0x4DA0-0x4E00 (4 chamadas A5DC): $8F:EB91→VRAM $6000 (mapa, 2048 B, arquivo 0x7EB91), $8F:95E5→$0000 (tiles, 8992 B, 0x795E5), $8F:EFC6→$7000 (mapa, 2048 B, 0x7EFC6), $8F:CE44→$2000 (tiles, 4896 B, 0x7CE44).
 - Mapas: ids de tile quase todos pares (provável 4bpp/8bpp ou modo 3); o formato dos tiles (bpp, ordem) ainda não foi decifrado; renderizar como 2bpp/4bpp/8bpp simples não reproduz as telas.
 - Plano ptBR (como no Tokubetsu-hen): "Produzido por", "Apresentando o ... PROJETO"; enUS mantém.
+
+### Telas iniciais: formato decifrado
+- BG em modo 16x16, 2bpp; cada entrada do mapa (32x32) aponta o tile-id do canto sup. esquerdo de um bloco 2x2 (id, id+1, id+16, id+17), folha de 16 tiles de largura. M1 usa A, M2 usa B. O gradiente do texto "Produced by" e funcao da linha (indices por linha).
+- tools/patch_intro.py redesenha o texto (glifos reaproveitados; p, z, i, a, o, A desenhados) e grava os tiles novos num bloco extra carregado apos o bloco B por um stub em espaco livre (JSL A5DC encadeado); mapas realocados.

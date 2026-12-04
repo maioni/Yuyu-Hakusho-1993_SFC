@@ -1,5 +1,8 @@
 # Release notes
 
+## ptBR v0.13 (enUS segue v0.17)
+- Telas iniciais: "Produzido por NAMCO LTD.", "Apresentando o ... PROJETO" (tools/patch_intro.py; BG 16x16 2bpp; tiles novos em blocos extras carregados por um stub). enUS mantem o original. Titulo (PRESS START) pendente.
+
 ## enUS v0.17 / ptBR v0.12
 - HP vermelho nas laterais da barra de vida do topo (mesmo mecanismo da legenda; paleta BG 7 ganhou o vermelho no indice 13).
 

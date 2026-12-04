@@ -9,3 +9,5 @@ python3 tools/build_story.py "$OUT/b_pt.sfc" "$OUT/ptBR.sfc" pt "$JP"
 # rotulos do HUD (barras 技/霊) e orbes (HP / TEC / MP)
 python3 tools/patch_hud.py "$OUT/enUS.sfc" x x HP TEC MP
 python3 tools/patch_hud.py "$OUT/ptBR.sfc" x x HP TEC MP
+# telas iniciais (Produzido por / Apresentando o ... PROJETO): so ptBR; enUS mantem o original
+python3 tools/patch_intro.py "$OUT/ptBR.sfc"
