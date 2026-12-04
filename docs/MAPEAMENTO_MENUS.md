@@ -44,3 +44,8 @@ Os menus (telas 174-241) ainda não foram mapeados com este método.
 ### Telas iniciais: formato decifrado
 - BG em modo 16x16, 2bpp; cada entrada do mapa (32x32) aponta o tile-id do canto sup. esquerdo de um bloco 2x2 (id, id+1, id+16, id+17), folha de 16 tiles de largura. M1 usa A, M2 usa B. O gradiente do texto "Produced by" e funcao da linha (indices por linha).
 - tools/patch_intro.py redesenha o texto (glifos reaproveitados; p, z, i, a, o, A desenhados) e grava os tiles novos num bloco extra carregado apos o bloco B por um stub em espaco livre (JSL A5DC encadeado); mapas realocados.
+
+## Tela de modo de jogo (どのモードでプレイしますか？) — mapeada
+- Fundo = BG 4bpp, tiles em VRAM byte $8000 (bloco $8D:8000, arquivo 0x68000), mapa em VRAM byte $B000 (32x32). Barra do titulo "どのモード…" = mapa em $B800 (so o texto da barra; BG).
+- Os botoes sao SPRITES 16x16 (nomes em byte $4000 de VRAM, folha de 16 tiles de largura): botao ストーリー = bloco 0x74fb1 (3968 B, 124 tiles; faixa do rotulo = linhas de tile 6-7, sprites 0x60..0x6a), botao フリー対戦 = bloco 0x78b0b (vram +0x1000 → sprites 0x80..0xeb; rotulo = sprites 0xe0..0xea). Placas de OPTION / 1P vs COM em blocos 0x75b33 e 0x75488 (a confirmar).
+- Plano: redesenhar a faixa do rotulo (96x16 px) com fonte pixel (como no Tokubetsu-hen): ストーリー -> HISTORIA/História, フリー対戦 -> COMBATE LIVRE (EN: STORY / FREE BATTLE), OPTION -> OPÇÕES; barra do titulo -> "Qual modo deseja jogar?" (EN: "Which mode do you want to play?"). Localizar as chamadas A5DC desses blocos (padrao f4 bb bb ab ab a2 lo hi a0 vram 22 dc a5 80) antes de gravar.
