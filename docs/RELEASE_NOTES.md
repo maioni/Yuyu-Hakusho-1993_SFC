@@ -1,5 +1,8 @@
 # Release notes
 
+## ptBR v0.15
+- "z" de "Produzido" mais fino, no peso das outras letras.
+
 ## enUS v0.18 / ptBR v0.14
 - MP com M de 5 px de largura (nao parece mais H); ids de tile livres reaproveitados.
 - ptBR: telas iniciais traduzidas (ver abaixo, antes v0.13).

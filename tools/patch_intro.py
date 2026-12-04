@@ -55,8 +55,9 @@ def draw_z(w,y0,y1,t):
     for y in range(y0,y0+t):hline(g,y,0,w-1)
     for y in range(y1-t+1,y1+1):hline(g,y,0,w-1)
     for y in range(y0,y1+1):
-        f=(y-y0)/(h-1);xr=round((w-1)-f*(w-1)-0)   # diagonal do canto sup. direito ao inf. esquerdo
-        for x in range(max(0,xr-t-1),min(w,xr+t//1+1)):g.r[y-g.y0][x]=1
+        f=(y-y0)/(h-1);xc=(w-1)-f*(w-1)      # diagonal do canto sup. direito ao inf. esquerdo
+        for x in range(w):
+            if abs(x-xc)<=3.0:g.r[y-g.y0][x]=1
     return g
 def ellipse_ring(w,y0,y1,t):
     h=y1-y0+1;g=blank(w,y0,y1)
@@ -104,7 +105,7 @@ def make_screens(r):
     i_g=blank(6,216,245)
     for y in range(216,222):hline(i_g,y,0,5)
     for y in range(224,246):hline(i_g,y,0,5)
-    z_g=draw_z(20,224,245,6)
+    z_g=draw_z(18,224,245,4)
     p_g=flipv(b,469)
     parts=[gp['P'],gp['r'],gp['o'],gp['d'],gp['u'],z_g,i_g,gp['d'],gp['o'],12,p_g,gp['o'],gp['r']]
     items,wid=compose(parts,3)
