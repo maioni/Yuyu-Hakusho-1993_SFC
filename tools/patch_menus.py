@@ -65,7 +65,7 @@ def put_sheet(im,nt,cols=16):
                 for pl in range(4):b[pl]|=((p>>pl)&1)<<(7-x)
             d[t*32+y*2],d[t*32+y*2+1],d[t*32+16+y*2],d[t*32+16+y*2+1]=b
     return bytes(d)
-def edit(d,spr,tile0,strip,text,font,clear_all=False):
+def edit(d,spr,tile0,strip,text,font,clear_all=False,yoff=0):
     """d: bloco descomprimido; retorna (novo bloco, preview-info)"""
     im=get_sheet(d)
     # mapa tela -> (px da folha)
@@ -96,7 +96,7 @@ def edit(d,spr,tile0,strip,text,font,clear_all=False):
     bf.XSCAP=xs;bf.CAPAIR=air;bf.BRUSH2=False;bf.YS=0.82
     P,tw=layout(text,gap,air)
     ys=[y for _,y in P];top=min(ys);bot=max(ys);th=bot-top+1
-    ox=x0+(w-tw)//2;oy=y0+(h-th)//2-top+1
+    ox=x0+(w-tw)//2;oy=y0+(h-th)//2-top+1+yoff
     pts={(ox+px,oy+py) for px,py in P}
     for (x,y) in pts:
         for dy in(-1,0,1):
@@ -116,7 +116,7 @@ def main(rom_path,lang,prev=None):
             d=lzp.dec(bytes(rom[off:off+0x4000]));cur[ent]=[off,d,len(lzp.enc(d))]
         off,d,orig=cur[ent];best=None
         for k in range(20,9,-1):              # maior largura de letra que ainda cabe no espaco original
-            f=(k/20.0,font[1],font[2]);nd,bg,sz=edit(d,spr,tile0,strip,texts[lang],f,name in ('option','newgame','password'));enc=lzp.enc(nd)
+            f=(k/20.0,font[1],font[2]);nd,bg,sz=edit(d,spr,tile0,strip,texts[lang],f,name in ('option','newgame','password'),-1 if name=='story' else 0);enc=lzp.enc(nd)
             if len(enc)<=orig and sz[0]<=strip[2]-4:best=(nd,bg,sz,enc,k/20.0);break
         if not best:raise SystemExit('bloco %s: nao coube (%d > %d)'%(name,len(enc),orig))
         nd,bg,sz,enc,xsel=best;info[name]=(off,orig,len(enc),bg,sz,xsel);cur[ent][1]=nd
