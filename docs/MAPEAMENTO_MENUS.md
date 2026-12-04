@@ -61,3 +61,10 @@ docs/reference-art/: menu_config_escolha.png (設定を変えられます。 / �
 - Tabela de blocos de sprites em arquivo 0x5A260 (8 B/entrada: dest VRAM(2) paleta(3) gfx(3)): 0 Story, 1 Free, 2 botoes ABXY/START, 3-7 outras placas, 8 OPTION, 9 NEW GAME/PASSWORD, 10 キーコンフィグ, 11 サウンド設定 (blocos 0x74fb1, 0x78b0b, 0x7384a, 0x74404, 0x771ee, 0x75b33, 0x72028, 0x7d3c5, 0x6f545, 0x7a9df, 0x79ff3).
 - tools/patch_menus.py: mapeia os sprites da OAM (16x16, folha 16 tiles de largura) para a faixa do rotulo (borda branca + fundo + texto cor 2 com contorno cor 1), limpa o texto e desenha com tools/bigfont2.py; escolhe a maior largura de letra que ainda comprime no tamanho original do bloco (gravacao no mesmo lugar).
 - Pendentes: placas 3-7, 8 (OPTION -> OPÇÕES), 9, 10, 11, rotulos pequenos do menu de som/teclas.
+
+## Situação (04/12/2026)
+- Placas (sprites 16x16, tabela 0x5A260): 0 STORY, 1 FREE BATTLE, 2 senha (START/letras), 3 TAIMAN, 4 TEAM, 5/6/7 "1P VS COM/2P" (já em inglês), 8 OPTION, 9 NEW GAME/PASSWORD, 10 KEY CONFIG, 11 SOUND — todas tratadas por tools/patch_menus.py (+ patch_pwlabel.py para o rótulo PASSWORD da tela de senha, bloco 0xC28EF).
+- Armadilha corrigida: tamanho real de um bloco LZ = lzp.size(); nunca usar len(enc(dec(...))) (ultrapassava o fim e corrompia o bloco vizinho).
+- Textos do topo, nomes dos personagens, rótulos pequenos das telas de som/teclas (モード, 音質, ステレオ...) são renderizados em tempo de execução: tiles 2bpp (1 plano) em VRAM ~$C000, glifos 8x16; a fonte NÃO está em ROM em formato bruto nem em bloco LZ comum (testado 1bpp/2bpp, stride 1/2, bit-reverso, transposto, e varredura LZ de toda a ROM). Rotina/fonte ainda não localizadas.
+- Tela de título (©, PRESS START): não está em blocos das chamadas A5DC nem na tabela 0x5A260; bloco 0x90000 só casa 19/177 tiles (não é o título).
+- Limite de linha das frases de batalha: 28 colunas incluindo nome, {L} e {R}.
