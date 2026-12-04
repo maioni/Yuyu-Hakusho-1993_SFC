@@ -1,5 +1,8 @@
 # Release notes
 
+## ptBR v0.16
+- Tela "Apresentando o": PROJETO acima do logo YU YU HAKUSHO (ordem do PT); enUS mantem PROJECT no fim.
+
 ## ptBR v0.15
 - "z" de "Produzido" mais fino, no peso das outras letras.
 

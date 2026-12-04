@@ -132,8 +132,20 @@ def make_screens(r):
     items,wid=compose(parts,2)
     erase(p2,118,141,150,380)
     stamp(p2,items,256-wid//2,lambda y:3)
+    # ordem PT: Apresentando o / PROJETO / logo  (logo desce 3 celulas, PROJETO sobe 6)
+    logo=[[row[:] for row in p2[r*16:(r+1)*16]] for r in range(9,16)];lpal=[pal2[r][:] for r in range(9,16)]
+    proj=[[row[:] for row in p2[r*16:(r+1)*16]] for r in range(16,18)];ppal=[pal2[r][:] for r in range(16,18)]
+    for r in range(9,18):
+        for y in range(r*16,r*16+16):p2[y]=[0]*512
+        pal2[r]=[0]*32
+    for k,r in enumerate(range(12,19)):
+        for j in range(16):p2[r*16+j]=logo[k][j]
+        pal2[r]=lpal[k]
+    for k,r in enumerate(range(10,12)):
+        for j in range(16):p2[r*16+j]=proj[k][j]
+        pal2[r]=ppal[k]
     # PROJECT -> PROJETO
-    Y0b,Y1b=256,276
+    Y0b,Y1b=160,180
     sgp=segs(p2,Y0b,Y1b)
     Pp=[G(glyph(p2,Y0b,Y1b,a,b_),Y0b) for a,b_ in sgp]  # P R O J E C T
     prof2=prof(p2,Y0b,Y1b,200,310)
