@@ -1,5 +1,8 @@
 # Release notes
 
+## enUS v0.19 / ptBR v0.17
+- Tela de modo: placas ストーリー e フリー対戦 redesenhadas (HISTÓRIA / COMBATE LIVRE; STORY / FREE BATTLE) com a fonte pixel do Tokubetsu-hen (tools/patch_menus.py). OPTION ja estava em ingles. Barra do topo (texto) pendente.
+
 ## ptBR v0.16
 - Tela "Apresentando o": PROJETO acima do logo YU YU HAKUSHO (ordem do PT); enUS mantem PROJECT no fim.
 

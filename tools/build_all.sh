@@ -11,3 +11,6 @@ python3 tools/patch_hud.py "$OUT/enUS.sfc" x x HP TEC MP
 python3 tools/patch_hud.py "$OUT/ptBR.sfc" x x HP TEC MP
 # telas iniciais (Produzido por / Apresentando o ... PROJETO): so ptBR; enUS mantem o original
 python3 tools/patch_intro.py "$OUT/ptBR.sfc"
+# placas dos menus (botoes do modo de jogo)
+python3 tools/patch_menus.py "$OUT/enUS.sfc" enUS
+python3 tools/patch_menus.py "$OUT/ptBR.sfc" ptBR

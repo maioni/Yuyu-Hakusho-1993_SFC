@@ -56,3 +56,8 @@ Os menus (telas 174-241) ainda não foram mapeados com este método.
 
 ### Telas de referencia (capturas do usuario, ptBR v0.16)
 docs/reference-art/: menu_config_escolha.png (設定を変えられます。 / キーコンフィグ / サウンド設定), menu_key_config.png (キーの配置を変更できます。 1P/2P, 戻す), menu_sound_config_1.png e _2.png (サウンド設定: モード ステレオ/モノラル, 音質 ノーマル/低音/中音/高音, BGM, ボイス, 終了 etc.). Alem das telas de modo/inicio/senha ja mapeadas.
+
+### Placas dos menus (sprites) — feito para ストーリー / フリー対戦
+- Tabela de blocos de sprites em arquivo 0x5A260 (8 B/entrada: dest VRAM(2) paleta(3) gfx(3)): 0 Story, 1 Free, 2 botoes ABXY/START, 3-7 outras placas, 8 OPTION, 9 NEW GAME/PASSWORD, 10 キーコンフィグ, 11 サウンド設定 (blocos 0x74fb1, 0x78b0b, 0x7384a, 0x74404, 0x771ee, 0x75b33, 0x72028, 0x7d3c5, 0x6f545, 0x7a9df, 0x79ff3).
+- tools/patch_menus.py: mapeia os sprites da OAM (16x16, folha 16 tiles de largura) para a faixa do rotulo (borda branca + fundo + texto cor 2 com contorno cor 1), limpa o texto e desenha com tools/bigfont2.py; escolhe a maior largura de letra que ainda comprime no tamanho original do bloco (gravacao no mesmo lugar).
+- Pendentes: placas 3-7, 8 (OPTION -> OPÇÕES), 9, 10, 11, rotulos pequenos do menu de som/teclas.
