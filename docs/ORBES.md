@@ -1,15 +1,15 @@
 # Orbes do HUD de batalha (1993 SFC)
 
-Decisão: usar os mesmos símbolos do Tokubetsu-hen nos orbes, para manter a leitura igual entre os dois jogos.
+Decisão: os orbes usam os símbolos que aparecem nas barras e nos itens do jogo de 1993 (A ou Y). Confirmado por imagens e pela lista do usuário.
 
-Origem: `yuyu-hakusho-tokubetsuhen_sfc/docs/SPEC.md` (seção Orbs/HUD) e `docs/PLAN.md`.
+Origem: imagens de batalha e lista de itens do usuário (A ou Y). A regra do Tokubetsu-hen (気 no teal) foi descartada para este jogo, porque aqui o teal traz 技.
 
 | Orbe (cor) | Símbolo (TH) | Significado | Rótulo PT-BR | Rótulo EN |
 |---|---|---|---|---|
 | Vermelho | 愛 | vitalidade (HP) | 体力 HP (Pontos de Vida) | 体力 HP (Life Points) |
-| Azul/teal | 気 | equilíbrio (BP) | 気 BP (Pontos de Equilíbrio) | 気 StanceBP |
-| Amarelo | 霊 | energia espiritual (MP) | 霊 MP (Energia Espiritual) | 霊 EnergyMP |
+| Teal | 技 | técnica (ataques) | 技 Técnica | 技 Technique |
+| Amarelo | 霊 | energia espiritual (Reiki, MP) | 霊 MP (Energia Espiritual) | 霊 EnergyMP |
 
-Forma retangular (barras da tela): 技 = técnica, já traduzido como "Técnica" na configuração de teclas.
+Barras (retangulares): 技 em cima e 霊 embaixo. Já traduzido como "Técnica" e "Espírito" na configuração de teclas.
 
 Estado: mapeamento documentado. A troca dos símbolos nos orbes da ROM de 1993 ainda não foi feita: falta localizar os tiles desses orbes na ROM.
