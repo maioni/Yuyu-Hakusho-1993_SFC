@@ -38,3 +38,14 @@ def enc(data):
             else:out+=bytes([t[1]&255,(256-t[2])&255])
     out.append(0)
     return bytes(out)
+def size(s):
+    """bytes realmente consumidos pelo bloco LZ (inclui o 0 final)"""
+    i=0
+    while True:
+        f=s[i];i+=1
+        if f==0:return i
+        bits=f
+        while True:
+            c=bits&1;bits>>=1
+            if bits==0:break
+            i+=1 if c else 2

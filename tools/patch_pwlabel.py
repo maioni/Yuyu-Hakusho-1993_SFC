@@ -45,7 +45,7 @@ def build(d,text):
     return bytes(d)
 def main(rom_path,prev=None):
     rom=bytearray(open(rom_path,'rb').read())
-    d=lzp.dec(bytes(rom[OFF:OFF+0x8000]));orig=len(lzp.enc(d))
+    d=lzp.dec(bytes(rom[OFF:OFF+0x8000]));orig=lzp.size(bytes(rom[OFF:OFF+0x8000]))
     nd=build(d,'SENHA');enc=lzp.enc(nd)
     if len(enc)>orig:raise SystemExit('rotulo senha: %d > %d'%(len(enc),orig))
     rom[OFF:OFF+len(enc)]=enc;rom[OFF+len(enc):OFF+orig]=b'\xff'*(orig-len(enc))

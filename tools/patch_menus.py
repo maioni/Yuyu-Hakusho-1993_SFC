@@ -113,10 +113,10 @@ def main(rom_path,lang,prev=None):
         e=TABLE+8*ent;g=rom[e+5:e+8]
         off=((g[2]&0x7f)<<15)|((g[1]<<8|g[0])&0x7fff)
         if ent not in cur:
-            d=lzp.dec(bytes(rom[off:off+0x4000]));cur[ent]=[off,d,len(lzp.enc(d))]
+            d=lzp.dec(bytes(rom[off:off+0x4000]));cur[ent]=[off,d,lzp.size(bytes(rom[off:off+0x8000]))]
         off,d,orig=cur[ent];best=None
         for k in range(20,9,-1):              # maior largura de letra que ainda cabe no espaco original
-            f=(k/20.0,font[1],font[2]);nd,bg,sz=edit(d,spr,tile0,strip,texts[lang],f,name in ('option','newgame','password'),-1 if name=='story' else 0);enc=lzp.enc(nd)
+            f=(k/20.0,font[1],font[2]);nd,bg,sz=edit(d,spr,tile0,strip,texts[lang],f,name in ('option','newgame','password'),(-1 if lang=='ptBR' else 0) if name=='story' else 0);enc=lzp.enc(nd)
             if len(enc)<=orig and sz[0]<=strip[2]-4:best=(nd,bg,sz,enc,k/20.0);break
         if not best:raise SystemExit('bloco %s: nao coube (%d > %d)'%(name,len(enc),orig))
         nd,bg,sz,enc,xsel=best;info[name]=(off,orig,len(enc),bg,sz,xsel);cur[ent][1]=nd
