@@ -49,3 +49,7 @@ Os menus (telas 174-241) ainda não foram mapeados com este método.
 - Fundo = BG 4bpp, tiles em VRAM byte $8000 (bloco $8D:8000, arquivo 0x68000), mapa em VRAM byte $B000 (32x32). Barra do titulo "どのモード…" = mapa em $B800 (so o texto da barra; BG).
 - Os botoes sao SPRITES 16x16 (nomes em byte $4000 de VRAM, folha de 16 tiles de largura): botao ストーリー = bloco 0x74fb1 (3968 B, 124 tiles; faixa do rotulo = linhas de tile 6-7, sprites 0x60..0x6a), botao フリー対戦 = bloco 0x78b0b (vram +0x1000 → sprites 0x80..0xeb; rotulo = sprites 0xe0..0xea). Placas de OPTION / 1P vs COM em blocos 0x75b33 e 0x75488 (a confirmar).
 - Plano: redesenhar a faixa do rotulo (96x16 px) com fonte pixel (como no Tokubetsu-hen): ストーリー -> HISTORIA/História, フリー対戦 -> COMBATE LIVRE (EN: STORY / FREE BATTLE), OPTION -> OPÇÕES; barra do titulo -> "Qual modo deseja jogar?" (EN: "Which mode do you want to play?"). Localizar as chamadas A5DC desses blocos (padrao f4 bb bb ab ab a2 lo hi a0 vram 22 dc a5 80) antes de gravar.
+
+### Textos da barra do topo / narrador (em investigacao)
+- Os textos do topo (どのモードで…, どこから始めますか？, 大会の記録を入力してください！, さあ！今スタートボタンが押されました！) mudam entre telas e o buffer WRAM 0x15000-0x15BBE (~3 KB, tiles) e diferente entre elas: sao desenhados dinamicamente (texto), nao imagens fixas.
+- Busca direta na ROM (codigos de kana da historia; katakana deduzido por ordem: タ=80, ボ=bb, ド=b6...) nao achou as strings: estao em outra codificacao ou comprimidas. Proximo passo: rastrear a rotina que preenche 0x7E:5000 (WRAM $15000) e localizar o ponteiro da string.
