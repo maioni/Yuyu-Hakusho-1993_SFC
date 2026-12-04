@@ -124,9 +124,9 @@ def patch_orbs(rom,red,blue,yellow):
 # ---- legenda TEC / MP junto as barras (tiles BG novos 215+, desenhados sobre a arte; paleta 7 propria) ----
 MAP=0x77d28   # $8E:FD28, mapa 32x16 (linhas 16-31 do mapa BG) carregado em VRAM word $7E00
 S35={'H':["#.#","#.#","###","#.#","#.#"],'P':["##.","#.#","##.","#..","#.."],'T':["###",".#.",".#.",".#.",".#."],
- 'E':["###","#..","##.","#..","###"],'C':[".##","#..","#..","#..",".##"],'M':["#.#","###","###","#.#","#.#"]}
+ 'E':["###","#..","##.","#..","###"],'C':[".##","#..","#..","#..",".##"],'M':["#...#","##.##","#.#.#","#...#","#...#"]}
 # (texto, x, y em pixels de tela, cor 'B' azul / 'Y' amarelo)
-LABELS=[('TEC',32,170,'B'),('MP',32,201,'Y'),('TEC',213,170,'B'),('MP',217,201,'Y'),('HP',0,10,'R'),('HP',249,10,'R')]
+LABELS=[('TEC',32,170,'B'),('MP',32,201,'Y'),('TEC',213,170,'B'),('MP',215,201,'Y'),('HP',0,10,'R'),('HP',249,10,'R')]
 PAL2=0x7F503
 def get_t(d,i,fh=0,fv=0):
     b=d[(i-FIRST)*32:(i-FIRST)*32+32];t=[[0]*8 for _ in range(8)]
@@ -154,30 +154,45 @@ def legend(rom):
     assert len(d)==151*32 and len(m)==1024
     cells={}   # (col,row) -> tile 8x8 (pixels no espaco do tile)
     for text,x0,y0,col in LABELS:
+        ox=0
         for i,ch in enumerate(text):
+            gx=ox;ox+=len(S35[ch][0])+1
             for yy,row in enumerate(S35[ch]):
                 for xx,c in enumerate(row):
                     if c!='#':continue
-                    px=x0+i*4+xx;py=y0+yy;cc,rr=px//8,py//8
+                    px=x0+gx+xx;py=y0+yy;cc,rr=px//8,py//8
                     if col=='R':rr=-1;py-=8     # barra de vida do topo = linha 1 do bloco (mapa 17)
                     o=(1 if col=='R' else rr-12)*64+cc*2;w=m[o]|m[o+1]<<8
                     if (cc,rr) not in cells:cells[(cc,rr)]=[w,remap(get_t(d,w&0x3ff),(w>>10)&7)]
                     w,t=cells[(cc,rr)]
                     lx=px%8;ly=py%8
                     t[7-ly if w&0x8000 else ly][7-lx if w&0x4000 else lx]={'B':15,'Y':14,'R':13}[col]
-    nid=215
+    # ids livres: tiles do bloco que nenhuma outra celula do mapa referencia (celulas alteradas deixam de usar os antigos)
+    repl={(rr-12 if rr!=-1 else 1)*32+cc for (cc,rr) in cells}
+    ref=set()
+    for i in range(512):
+        if i in repl:continue
+        ref.add((m[i*2]|m[i*2+1]<<8)&0x3ff)
+    free=[t for t in range(FIRST,FIRST+len(d)//32) if t not in ref]
+    top=FIRST+len(d)//32
+    slots=free+list(range(top,224))
+    nid_i=0;newtiles=[]
     for (cc,rr),(w,t) in sorted(cells.items()):
-        # pixels de arte com indice 14/15 viram 13 (14=amarelo, 15=azul na paleta 7); o texto ja usa 14/15
         b=bytearray(32)
         for y in range(8):
             for x in range(8):
                 p=t[y][x]
                 for pl,o in enumerate((0,1,16,17)):
                     if (p>>pl)&1:b[y*2+o]|=1<<(7-x)
-        d+=b
+        nid=slots[nid_i];nid_i+=1
+        if nid<top:d[(nid-FIRST)*32:(nid-FIRST)*32+32]=b
+        else:
+            assert nid==top+len([1 for k in newtiles if k]),(nid,top)
+            d+=b;newtiles.append(1)
         o=(1 if rr==-1 else rr-12)*64+cc*2
-        nw=(w&~0x1FFF)|(w&0x2000)|(7<<10)|nid;nid+=1
+        nw=(w&~0x3ff&~0x1c00)|(7<<10)|nid
         m[o:o+2]=nw.to_bytes(2,'little')
+    nid=top+len(newtiles)
     assert nid<=224,nid
     return d,m
 def install(rom,d,m):

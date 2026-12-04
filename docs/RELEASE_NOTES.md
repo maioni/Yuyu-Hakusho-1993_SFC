@@ -1,6 +1,10 @@
 # Release notes
 
-## ptBR v0.13 (enUS segue v0.17)
+## enUS v0.18 / ptBR v0.14
+- MP com M de 5 px de largura (nao parece mais H); ids de tile livres reaproveitados.
+- ptBR: telas iniciais traduzidas (ver abaixo, antes v0.13).
+
+## ptBR v0.13
 - Telas iniciais: "Produzido por NAMCO LTD.", "Apresentando o ... PROJETO" (tools/patch_intro.py; BG 16x16 2bpp; tiles novos em blocos extras carregados por um stub). enUS mantem o original. Titulo (PRESS START) pendente.
 
 ## enUS v0.17 / ptBR v0.12
