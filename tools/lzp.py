@@ -14,18 +14,28 @@ def dec(s):
                 for _ in range(n):out.append(out[-d])
     return bytes(out)
 def enc(data):
-    toks=[];i=0;n=len(data)
-    while i<n:
-        best=(0,0)
+    """LZ otimo (programacao dinamica) no mesmo formato do jogo"""
+    n=len(data);ML=[0]*n;MD=[0]*n
+    for i in range(n):
+        bl=0;bd=0
         for d in range(1,256):
             if i-d<0:break
             l=0
             while l<255 and i+l<n and data[i+l]==data[i+l-d]:l+=1
-            if l>best[0]:best=(l,d)
-        if best[0]>=3:
-            toks.append(('m',best[0],best[1]));i+=best[0]
-        else:
-            toks.append(('l',data[i]));i+=1
+            if l>bl:bl=l;bd=d
+        ML[i]=bl;MD[i]=bd
+    INF=1<<60;cost=[INF]*(n+1);cost[n]=0;ch=[None]*(n+1)
+    for i in range(n-1,-1,-1):
+        best=9+cost[i+1];c=('l',)
+        for l in range(2,ML[i]+1):
+            v=17+cost[i+l]
+            if v<best:best=v;c=('m',l,MD[i])
+        cost[i]=best;ch[i]=c
+    toks=[];i=0
+    while i<n:
+        c=ch[i]
+        if c[0]=='l':toks.append(('l',data[i]));i+=1
+        else:toks.append(c);i+=c[1]
     out=bytearray()
     for k in range(0,len(toks),7):
         grp=toks[k:k+7]

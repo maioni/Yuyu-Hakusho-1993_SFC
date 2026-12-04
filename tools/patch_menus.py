@@ -25,6 +25,7 @@ PLATES={
  'key':(10,0,1,rows(92,X6,[0,2,4,6,8,10])+rows(108,X6,[12,14,32,34,36,38])+rows(124,X6,[40,42,44,46,64,66])+rows(140,X6,[68,70,72,74,76,78])+rows(156,X6,[96,98,100,102,104,106]),(26,150,92,12),{'enUS':'KEY CONFIG','ptBR':'TECLAS'},(0.8,2,1)),
  'sound':(11,0,0,rows(92,Y6,[0,2,4,6,8,10])+rows(108,Y6,[12,14,32,34,36,38])+rows(124,Y6,[40,42,44,46,64,66])+rows(140,Y6,[68,70,72,74,76,78])+rows(156,Y6,[96,98,100,102,104,106]),(138,150,92,12),{'enUS':'SOUND','ptBR':'SOM'},(0.8,2,1)),
 }
+KMAX={('story','ptBR'):14,('free','ptBR'):11,('free','enUS'):18,('key','ptBR'):20}
 EXTRA={}
 SPR_START=[(x,160,t) for x,t in zip(range(64,160,16),[68,70,72,74,76,78])]+[(x,176,t) for x,t in zip(range(64,160,16),[100,102,104,106,108,110])]
 ACC={'~':[(0,1),(1,0),(2,1),(3,0)],'´':[(0,1),(1,0)],'`':[(0,0),(1,1)],'^':[(0,1),(1,0),(2,1)]}
@@ -147,7 +148,7 @@ def main(rom_path,lang,prev=None):
         if ent not in cur:
             d=lzp.dec(bytes(rom[off:off+0x4000]));cur[ent]=[off,d,lzp.size(bytes(rom[off:off+0x8000]))]
         off,d,orig=cur[ent];best=None
-        for k in range(20,9,-1):              # maior largura de letra que ainda cabe no espaco original
+        for k in range(KMAX.get((name,lang),20),9,-1):              # maior largura de letra que ainda cabe no espaco original
             f=(k/20.0,font[1],font[2]);nd,bg,sz=edit(d,spr,tile0,strip,texts[lang],f,name in ('option','newgame','password'),(-1 if lang=='ptBR' else 0) if name=='story' else 0);enc=lzp.enc(nd)
             if len(enc)<=orig and sz[0]<=strip[2]-4:best=(nd,bg,sz,enc,k/20.0);break
         if not best:raise SystemExit('bloco %s: nao coube (%d > %d)'%(name,len(enc),orig))
@@ -157,7 +158,9 @@ def main(rom_path,lang,prev=None):
         d=lzp.dec(bytes(rom[off:off+0x8000]));nd,sz=edit_start(d,'INICIAR');info['start']=(off,sz)
         cur[2]=[off,nd,lzp.size(bytes(rom[off:off+0x8000]))]
     for ent,(off,d,orig) in cur.items():
-        enc=lzp.enc(d);rom[off:off+len(enc)]=enc;rom[off+len(enc):off+orig]=b'\xff'*(orig-len(enc))
+        enc=lzp.enc(d)
+        if len(enc)>orig:raise SystemExit('entrada %d: %d > %d'%(ent,len(enc),orig))
+        rom[off:off+len(enc)]=enc;rom[off+len(enc):off+orig]=b'\xff'*(orig-len(enc))
     open(rom_path,'wb').write(rom);return info
 if __name__=='__main__':
     print(main(sys.argv[1],sys.argv[2]))
