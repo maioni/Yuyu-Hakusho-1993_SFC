@@ -1,5 +1,8 @@
 # Release notes
 
+## enUS v0.14 / ptBR v0.9
+- TEC e MP 2 px mais abaixo (y 170 e 202).
+
 ## enUS v0.13 / ptBR v0.8
 - HUD de batalha: legenda junto das barras (TEC azul acima da barra azul, MP amarelo abaixo da barra amarela, dos dois lados); HP ja existe na barra do topo.
 - Paleta BG 7 propria aplicada por hook no NMI (so em batalha); blocos realocados em $80:EA20+.
