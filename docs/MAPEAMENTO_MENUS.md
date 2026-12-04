@@ -34,3 +34,9 @@ Capturas em `docs` (lote `telas.zip`, 71 telas, 171 a 241). Lista de traduções
 3. A chamada de carga mostra o destino: `f4 BB BB ab ab a2 LL HH a0 DD DD 22 dc a5 80` = banco, endereço de origem, endereço de VRAM.
 4. Editar os tiles, recomprimir (lzp.enc) e gravar em espaço livre do banco $80 ($80:EA20-$80:FFC0); bancos $C0+ não funcionam como origem desse descompressor.
 Os menus (telas 174-241) ainda não foram mapeados com este método.
+
+## Telas iniciais (Namco / Presented By / título) — em andamento
+- Textos já são imagens em inglês ("Produced by NAMCO LTD. 1993", "Presented By / YŪ YŪ HAKUSHO / PROJECT"); título 幽遊白書 + PRESS START + © em japonês.
+- Rotina de carga em 0x4DA0-0x4E00 (4 chamadas A5DC): $8F:EB91→VRAM $6000 (mapa, 2048 B, arquivo 0x7EB91), $8F:95E5→$0000 (tiles, 8992 B, 0x795E5), $8F:EFC6→$7000 (mapa, 2048 B, 0x7EFC6), $8F:CE44→$2000 (tiles, 4896 B, 0x7CE44).
+- Mapas: ids de tile quase todos pares (provável 4bpp/8bpp ou modo 3); o formato dos tiles (bpp, ordem) ainda não foi decifrado; renderizar como 2bpp/4bpp/8bpp simples não reproduz as telas.
+- Plano ptBR (como no Tokubetsu-hen): "Produzido por", "Apresentando o ... PROJETO"; enUS mantém.
