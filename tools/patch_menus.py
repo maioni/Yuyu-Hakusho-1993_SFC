@@ -26,6 +26,7 @@ PLATES={
  'sound':(11,0,0,rows(92,Y6,[0,2,4,6,8,10])+rows(108,Y6,[12,14,32,34,36,38])+rows(124,Y6,[40,42,44,46,64,66])+rows(140,Y6,[68,70,72,74,76,78])+rows(156,Y6,[96,98,100,102,104,106]),(138,150,92,12),{'enUS':'SOUND','ptBR':'SOM'},(0.8,2,1)),
 }
 EXTRA={}
+SPR_START=[(x,160,t) for x,t in zip(range(64,160,16),[68,70,72,74,76,78])]+[(x,176,t) for x,t in zip(range(64,160,16),[100,102,104,106,108,110])]
 ACC={'~':[(0,1),(1,0),(2,1),(3,0)],'´':[(0,1),(1,0)],'`':[(0,0),(1,1)],'^':[(0,1),(1,0),(2,1)]}
 BASE={'Ã':('A','~'),'Õ':('O','~'),'É':('E','´'),'Ê':('E','^'),'Á':('A','´'),'Â':('A','^'),'Í':('I','´'),'Ó':('O','´'),'Ô':('O','^'),'Ú':('U','´'),'À':('A','`'),'Ç':('C','ç')}
 EXTRA[id(PLATES['password'][4])]=[(218,168,6,16)]
@@ -106,6 +107,37 @@ def edit(d,spr,tile0,strip,text,font,clear_all=False,yoff=0):
     for q in pts:
         if q in m:im[m[q]]=FILL
     return put_sheet(im,len(d)//32),bg,(tw,th)
+def edit_start(d,text):
+    im=get_sheet(d);m={}
+    for (sx,sy,t) in SPR_START:
+        for dy in range(2):
+            for dx in range(2):
+                tt=t+dx+dy*16
+                for y in range(8):
+                    for x in range(8):m[(sx+dx*8+x,sy+dy*8+y)]=((tt%16)*8+x,(tt//16)*8+y)
+    for (sx,sy,t) in ((160,160,96),(176,160,98)):
+        for dy in range(2):
+            for dx in range(2):
+                tt=t+dx+dy*16
+                for y in range(8):
+                    for x in range(8):m[(sx+dx*8+x,sy+dy*8+y)]=((tt%16)*8+x,(tt//16)*8+y)
+    for (sx,sy,t) in ((160,176,102),(176,176,100)):      # espelhados (hflip)
+        for dy in range(2):
+            for dx in range(2):
+                tt=t+(1-dx)+dy*16
+                for y in range(8):
+                    for x in range(8):m[(sx+dx*8+x,sy+dy*8+y)]=((tt%16)*8+(7-x),(tt//16)*8+y)
+    for y in range(169,183):
+        for x in range(97,172):
+            if im[m[(x,y)]]==8:im[m[(x,y)]]=1
+    bf.XSCAP=0.75;bf.CAPAIR=2;bf.BRUSH2=True;bf.YS=1.3
+    P,tw=layout(text,1,2)
+    ys=[y for _,y in P];top=min(ys);th=max(ys)-top+1
+    ox=97+(63-tw)//2;oy=169+(14-th)//2-top
+    for (px,py) in P:
+        q=(ox+px,oy+py)
+        if q in m:im[m[q]]=8
+    return put_sheet(im,len(d)//32),(tw,th)
 def main(rom_path,lang,prev=None):
     rom=bytearray(open(rom_path,'rb').read());info={};cur={}
     for name,(ent,tile0,pal,spr,strip,texts,font) in PLATES.items():
@@ -120,6 +152,10 @@ def main(rom_path,lang,prev=None):
             if len(enc)<=orig and sz[0]<=strip[2]-4:best=(nd,bg,sz,enc,k/20.0);break
         if not best:raise SystemExit('bloco %s: nao coube (%d > %d)'%(name,len(enc),orig))
         nd,bg,sz,enc,xsel=best;info[name]=(off,orig,len(enc),bg,sz,xsel);cur[ent][1]=nd
+    if lang=='ptBR':
+        e=TABLE+16;g=rom[e+5:e+8];off=((g[2]&0x7f)<<15)|((g[1]<<8|g[0])&0x7fff)
+        d=lzp.dec(bytes(rom[off:off+0x8000]));nd,sz=edit_start(d,'INICIAR');info['start']=(off,sz)
+        cur[2]=[off,nd,lzp.size(bytes(rom[off:off+0x8000]))]
     for ent,(off,d,orig) in cur.items():
         enc=lzp.enc(d);rom[off:off+len(enc)]=enc;rom[off+len(enc):off+orig]=b'\xff'*(orig-len(enc))
     open(rom_path,'wb').write(rom);return info

@@ -87,3 +87,4 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - ptBR v0.20 / enUS v0.22: placas redesenhadas somente dentro da faixa interna (y150-161, x26-117); moldura branca preservada e sem restos do texto japonês.
 - ptBR v0.21 / enUS v0.23: texto da placa HISTÓRIA/STORY 1 px mais acima.
 - ptBR v0.22 / enUS v0.24: CORRECAO — o patch das placas gravava preenchimento alem do fim real dos blocos LZ (tamanho estimado por re-compressao), corrompendo a tela da NAMCOT e uma placa do menu de combate. Agora usa lzp.size() (tamanho real). STORY (enUS) 1 px abaixo.
+- ptBR v0.23: START da tela de senha -> INICIAR (placa da entrada 2 da tabela de sprites). enUS mantém START.
