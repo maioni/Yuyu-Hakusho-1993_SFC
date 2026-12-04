@@ -18,6 +18,8 @@ RIGHT=(rows(92,Y6,[0x80,0x82,0x84,0x86,0x88,0x8a])+rows(108,Y6,[0x8c,0x8e,0xa0,0
 PLATES={
  'story':(0,0x00,0,LEFT,(26,150,92,12),{'enUS':'STORY','ptBR':'HISTÓRIA'},(0.8,2,1)),
  'free': (1,0x80,1,RIGHT,(138,150,92,12),{'enUS':'FREE BATTLE','ptBR':'COMBATE LIVRE'},(0.56,1,1)),
+ 'taiman':(3,0x00,0,LEFT,(26,150,92,12),{'enUS':'ONE ON ONE','ptBR':'UM CONTRA UM'},(0.8,2,1)),
+ 'team':(4,0x00,0,LEFT,(26,150,92,12),{'enUS':'TEAM BATTLE','ptBR':'EM EQUIPE'},(0.56,1,1)),
  # placas ja em ingles no original: so o ptBR e redesenhado
  'option':(8,0,2,rows(176,X8,[0,2,4,6,8,10])+rows(192,X8,[12,14,32,34,36,38]),(90,184,76,16),{'ptBR':'OPÇÕES'},(0.8,2,1)),
  'newgame':(9,0,2,rows(160,X6,[0,2,4,6,8,10])+rows(176,X6,[12,14,32,34,36,38]),(32,168,80,16),{'ptBR':'NOVO JOGO'},(0.6,1,1)),
@@ -148,7 +150,7 @@ def main(rom_path,lang,prev=None):
         if ent not in cur:
             d=lzp.dec(bytes(rom[off:off+0x4000]));cur[ent]=[off,d,lzp.size(bytes(rom[off:off+0x8000]))]
         off,d,orig=cur[ent];best=None
-        for k in range(KMAX.get((name,lang),20),9,-1):              # maior largura de letra que ainda cabe no espaco original
+        for k in range(KMAX.get((name,lang),20),5,-1):              # maior largura de letra que ainda cabe no espaco original
             f=(k/20.0,font[1],font[2]);nd,bg,sz=edit(d,spr,tile0,strip,texts[lang],f,name in ('option','newgame','password'),(-1 if lang=='ptBR' else 0) if name=='story' else 0);enc=lzp.enc(nd)
             if len(enc)<=orig and sz[0]<=strip[2]-4:best=(nd,bg,sz,enc,k/20.0);break
         if not best:raise SystemExit('bloco %s: nao coube (%d > %d)'%(name,len(enc),orig))

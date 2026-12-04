@@ -89,3 +89,4 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - ptBR v0.22 / enUS v0.24: CORRECAO — o patch das placas gravava preenchimento alem do fim real dos blocos LZ (tamanho estimado por re-compressao), corrompendo a tela da NAMCOT e uma placa do menu de combate. Agora usa lzp.size() (tamanho real). STORY (enUS) 1 px abaixo.
 - ptBR v0.23: START da tela de senha -> INICIAR (placa da entrada 2 da tabela de sprites). enUS mantém START.
 - ptBR v0.24 / enUS v0.25: START->INICIAR sem corromper a entrada vizinha (compressor LZ agora otimo, com trava de tamanho); visual das placas inalterado.
+- ptBR v0.25 / enUS v0.26: placas dos formatos de combate: UM CONTRA UM / EM EQUIPE (ptBR), ONE ON ONE / TEAM BATTLE (enUS). '1P VS COM' e '1P VS 2P' ja eram em ingles.
