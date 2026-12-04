@@ -90,3 +90,4 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - ptBR v0.23: START da tela de senha -> INICIAR (placa da entrada 2 da tabela de sprites). enUS mantém START.
 - ptBR v0.24 / enUS v0.25: START->INICIAR sem corromper a entrada vizinha (compressor LZ agora otimo, com trava de tamanho); visual das placas inalterado.
 - ptBR v0.25 / enUS v0.26: placas dos formatos de combate: UM CONTRA UM / EM EQUIPE (ptBR), ONE ON ONE / TEAM BATTLE (enUS). '1P VS COM' e '1P VS 2P' ja eram em ingles.
+- ptBR v0.26 / enUS v0.27: frases de golpe com mais de 28 colunas (ex.: 'Kuwabara 「Espada Rebatedora!」') estouravam a caixa de texto e jogavam o 」 para o canto; textos encurtados (maximo 28 incl. nome e aspas).

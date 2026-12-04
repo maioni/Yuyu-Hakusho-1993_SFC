@@ -39,9 +39,9 @@
 38	Yusuke {L}SHOTGUN!!!{R}
 39	Yusuke {L}Já vi pior!!{R}
 40	Yusuke {L}Não vou perder!!{R}
-41	Kuwabara {L}Espada Rebatedora!{R}
+41	Kuwabara {L}Espada Batedora!{R}
 42	Kuwabara {L}Nuooooh!!!{R}
-43	Kuwabara {L}Espada Espiritual!{R}
+43	Kuwabara {L}Espada Espiritual{R}
 44	Kuwabara {L}Orya!{R}
 45	Kuwabara {L}Voa!!!{R}
 46	Kuwabara {L}Estica!!{R}
@@ -68,10 +68,10 @@
 67	Mimosa {L}Matar matar....!!{R}
 68	Hiei {L}Haa!{R}
 69	Hiei {L}Toma essa!!{R}
-70	Hiei {L}Espada das Chamas Negras Mortais!{R}
+70	Hiei {L}Espada Chama Negra!{R}
 71	Hiei {L}Morra..{R}
-72	Hiei {L}Chamas Negras Mortais!!{R}
-73	Hiei {L}Chamas Mortais do Purgatório!!{R}
+72	Hiei {L}Onda Dragão Negro!!{R}
+73	Hiei {L}Chama do Purgatório!!{R}
 74	Hiei {L}Imagem residual..{R}
 75	Hiei {L}Tema meu Jagan!!{R}
 76	Hiei {L}..Yukina..{R}
@@ -90,8 +90,8 @@
 89	Genkai {L}Kou!{R}
 90	Genkai {L}KATSU!!!{R}
 91	Genkai {L}Não é meu gosto{R}
-92	Genkai {L}Luz! Purificação! Julgamento!!{R}
-93	Genkai {L}Reflexo da Onda Espiritual!!{R}
+92	Genkai {L}Luz Purificadora!!{R}
+93	Genkai {L}Onda Refletida!!{R}
 94	Genkai {L}Hmph!{R}
 95	Suzaku {L}Arte Negra Secreta{R}
 96	Suzaku {L}Raio Negro!!{R}
@@ -160,7 +160,7 @@
 159	Touya {L}Formação Gélida!!{R}
 160	Touya {L}Onda de Gelo!!{R}
 161	Touya {L}Muro de Cristal!!{R}
-162	Touya {L}Sopro de Flauta Mágica!{R}
+162	Touya {L}Tiro Flauta Mágica!{R}
 163	Touya {L}Espada de Gelo!!{R}
 164	Touya {L}Esfrie.. eu ajudo{R}
 165	Touya {L}Hmph!{R}
@@ -210,7 +210,7 @@
 209	Shishi {L}Absurdo!!{R}
 210	Shishi {L}Hmph!{R}
 211	<<Aura da morte envolve!!>>
-212	Suzuki {L}Veja! Corpo de Ferro!{R}
+212	Suzuki {L}Corpo de Ferro!{R}
 213	{S}Manto da Morte
 214	Suzuki {L}Ilusão das Coroas!{R}
 215	{S}Espada Mortal
