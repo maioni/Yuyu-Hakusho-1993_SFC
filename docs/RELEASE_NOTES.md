@@ -121,3 +121,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## ptBR v0.35 / enUS v0.36
 - Título: mapa BG3 realocado para o banco $E0 (sem o limite de 1013 B); PRESSIONE START com a mesma altura do original (fonte serifada condensada), créditos completos (Fuji TV/Studio Pierrot) e legenda ptBR "YU YU HAKUSHO - RELATORIO DO MUNDO ESPIRITUAL".
+
+## ptBR v0.36 / enUS v0.37
+- PRESSIONE START montado com as letras originais do "PRESS START" (P R E S T A) e I/O/N desenhados no mesmo estilo; tiles e mapa do título realocados (bancos $E2/$E0).

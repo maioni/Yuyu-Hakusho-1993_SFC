@@ -36,9 +36,65 @@ def settile(d,t,rows,ink):  # rows: 8x8 de 0/1
 def scale(P,sx,sy):
     W=max(a for a,_ in P)+1;H=max(b for _,b in P)+1
     return {(X,Y) for X in range(int(W*sx)+1) for Y in range(int(H*sy)+1) if (int(X/sx),int(Y/sy)) in P}
+ORIG={}
+def grab_orig(d,m):
+    P=set()
+    for r in (28,29):
+        for c in range(32):
+            t=struct.unpack_from('<H',m,(r*32+c)*2)[0]&0x3ff
+            if not t:continue
+            for y in range(8):
+                for x in range(8):
+                    v=sum((((d[t*32+y*2+o]>>(7-x))&1)<<pl) for pl,o in enumerate((0,1,16,17)))
+                    if v:P.add((c*8+x,(r-28)*8+y))
+    ORIG['P']=P
+NEWG={
+'I':["########","########","  ####  ","   ##   ","   ##   ","   ##   ","   ##   ","   ##   ","   ##   ","   ##   ","   ##   ","   ##   ","   ##   ","########","########"],
+'O':["  #######  "," ######### ","###     ###","##       ##","##       ##","##       ##","##       ##","##       ##","##       ##","##       ##","##       ##","##       ##","###     ###"," ######### ","  #######  "],
+'N':["#####    ####","######   ####"," ###     ## ##"," ###      ### "," ###  #    ## "," ###  ##   ## "," ###  ###  ## "," ###   ###  # "," ###    ###  # "[:13],"","","","","",""],
+}
+def glyphs_orig():
+    P=ORIG['P']
+    def cut(a,b):return {(x-a,y) for x,y in P if a<=x<=b}
+    g={'P':cut(57,67),'R':{(x-173,y) for x,y in P if 173<=x<=187 and not (x==173 and y>=12)},'E':cut(84,94),'S':cut(98,107),'T':cut(147,158),'A':{(x-159,y) for x,y in P if 159<=x<=173 and not (x==173 and y<12)}}
+    return g
+def bmp(rows):return {(x,y) for y,r in enumerate(rows) for x,c in enumerate(r) if c=='#'}
+def fontOrig():
+    g=glyphs_orig()
+    I=bmp(NEWG['I'])
+    O=bmp(NEWG['O'])
+    N=set()
+    for y in range(15):
+        for x in range(13):
+            stemL=1<=x<=2 and 2<=y<=12;stemR=9<=x<=10 and 2<=y<=12
+            dx=3+(y-2)*0.55
+            diag=dx-0.5<=x<=dx+1.9 and 2<=y<=12
+            top=y<=1 and (x<=4 or x>=8);bot=y>=13 and (x<=4 or x>=7)
+            if stemL or stemR or diag or top or bot:N.add((x,y))
+    g['I']=I;g['O']=O;g['N']=N
+    out=set();x=0
+    for ch in 'PRESSIONE START':
+        if ch==' ':x+=8;continue
+        G=g[ch];x0=min(a for a,_ in G)
+        out|={(x+a-x0,b) for a,b in G};x+=max(a for a,_ in G)-x0+1+2
+    return out,x-2
+def fontImg(H=14):
+    from PIL import Image
+    im=Image.open(os.path.join(HERE,'..','en','pressione_start_ref.png')).convert('RGB')
+    px=im.load();Wi,Hi=im.size
+    Y={(x,yy) for x in range(Wi) for yy in range(Hi) if px[x,yy][0]>200 and px[x,yy][1]>180 and px[x,yy][2]<110}
+    x0=min(x for x,_ in Y);x1=max(x for x,_ in Y);y0=min(v for _,v in Y);y1=max(v for _,v in Y)
+    w=x1-x0+1;h=y1-y0+1
+    y=Image.new('L',(w,h),0)
+    for (x,v) in Y:y.putpixel((x-x0,v-y0),255)
+    W=round(w*H/h)
+    m=y.resize((W,H),Image.BOX).point(lambda v:255 if v>100 else 0)
+    P={(x,yy) for x in range(W) for yy in range(H) if m.getpixel((x,yy))}
+    return P,W
 def fontP(text,size=int(os.environ.get('PSZ',20)),xs=float(os.environ.get('PXS',0.85)),thick=int(os.environ.get('PTH',0))):
     from PIL import Image,ImageDraw,ImageFont
     f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Bold.ttf',size)
+    if text=='PRESSIONE START':return fontOrig()
     P=set();x=0
     for ch in text:
         if ch==' ':x+=9;continue
@@ -73,9 +129,10 @@ def build(text,ink,bold,nrows_y,DX=0,DY=0):
 def main():
     rom=bytearray(open(sys.argv[1],'rb').read());lang=sys.argv[2]
     d=bytearray(lzp.dec(bytes(rom[TIL:])));m=bytearray(lzp.dec(bytes(rom[MAP:])))
+    grab_orig(d,m)
     tsz=lzp.size(bytes(rom[TIL:]));msz=lzp.size(bytes(rom[MAP:]))
     pool=list(range(0x105,0x14d))+(list(range(0x178,0x19a)) if lang in PS else [])
-    EXT=24
+    EXT=90
     d+=bytes(32*EXT)
     pool+=list(range(len(d)//32-EXT,len(d)//32))
     def setmap_(m_,row,col,t):
@@ -143,9 +200,11 @@ def main():
     for t in fpool:d[t*32:t*32+32]=bytes(32)
     # tiles nao usados: limpa
     for t in pool:d[t*32:t*32+32]=bytes(32)
-    e=lzp.enc(bytes(d));print('tiles',len(e),'/',tsz)
-    if len(e)>tsz:raise SystemExit('TITLE: tiles maior')
-    rom[TIL:TIL+tsz]=lzp.pad(e,tsz)
+    e=lzp.enc(bytes(d));print('tiles',len(e),'(realocado)')
+    if len(rom)<0x310000+len(e):rom.extend(b'\xff'*(0x310000+len(e)-len(rom)))
+    rom[0x310000:0x310000+len(e)]=e
+    assert rom[0x4f4c:0x4f51]==bytes([0xa9,0x90,0xa0,0xbc,0xc6]),rom[0x4f48:0x4f54].hex()
+    rom[0x4f4d]=0xe2;rom[0x4f4f]=0x00;rom[0x4f50]=0x80
     # mapa BG3 realocado para o banco $E0 (arquivo 0x300000): o limite do bloco original era 1013 B
     e=lzp.enc(bytes(m));print('mapa',len(e),'(realocado)')
     if len(rom)<0x300000+len(e):rom.extend(b'\xff'*(0x300000+len(e)-len(rom)))
