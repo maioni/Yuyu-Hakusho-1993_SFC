@@ -118,3 +118,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 ## ptBR v0.34 / enUS v0.35
 - Título: créditos com nome completo (© Yoshihiro Togashi/Shueisha, © Fuji TV/Pierrot); PRESSIONE START em fonte serifada reta como o original; legenda acima do logo (EN: Ghost Files; PT: Relatório do Mundo Espiritual).
 - Telas de teclas: rótulos TEC/MP/JUMP(PULO); nomes de rodada e vencedores traduzidos; "Defense UP!" corrigido; cores do orbe de HP.
+
+## ptBR v0.35 / enUS v0.36
+- Título: mapa BG3 realocado para o banco $E0 (sem o limite de 1013 B); PRESSIONE START com a mesma altura do original (fonte serifada condensada), créditos completos (Fuji TV/Studio Pierrot) e legenda ptBR "YU YU HAKUSHO - RELATORIO DO MUNDO ESPIRITUAL".

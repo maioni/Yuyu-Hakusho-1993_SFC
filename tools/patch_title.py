@@ -12,9 +12,9 @@ import importlib.util
 spec=importlib.util.spec_from_file_location('ph',os.path.join(HERE,'patch_headers.py'));ph=importlib.util.module_from_spec(spec);spec.loader.exec_module(ph)
 glyph=ph.glyph
 L1={'enUS':'© Yoshihiro Togashi/Shueisha','ptBR':'© Yoshihiro Togashi/Shueisha'}
-L2={'enUS':'© Fuji TV/Pierrot','ptBR':'© Fuji TV/Pierrot'}
+L2={'enUS':'© Fuji TV/Studio Pierrot','ptBR':'© Fuji TV/Studio Pierrot'}
 PS={'ptBR':'PRESSIONE START'}
-SUB={'enUS':'YU YU HAKUSHO - GHOST FILES','ptBR':'RELATORIO DO MUNDO ESPIRITUAL'}
+SUB={'enUS':'YU YU HAKUSHO - GHOST FILES','ptBR':'YU YU HAKUSHO - RELATORIO DO MUNDO ESPIRITUAL'}
 COPY=['..ggggg..','.g.....g.','g..ggg..g','g.g.....g','g.g.....g','g.g.....g','g..ggg..g','.g.....g.','..ggggg..']
 def copy_glyph():
     return {(x,y+3) for y,r in enumerate(COPY) for x,c in enumerate(r) if c=='g'},9
@@ -36,19 +36,21 @@ def settile(d,t,rows,ink):  # rows: 8x8 de 0/1
 def scale(P,sx,sy):
     W=max(a for a,_ in P)+1;H=max(b for _,b in P)+1
     return {(X,Y) for X in range(int(W*sx)+1) for Y in range(int(H*sy)+1) if (int(X/sx),int(Y/sy)) in P}
-def fontP(text,size=13):
+def fontP(text,size=int(os.environ.get('PSZ',20)),xs=float(os.environ.get('PXS',0.85)),thick=int(os.environ.get('PTH',0))):
     from PIL import Image,ImageDraw,ImageFont
-    f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',size)
+    f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Bold.ttf',size)
     P=set();x=0
     for ch in text:
         if ch==' ':x+=9;continue
-        im=Image.new('1',(30,30),0);ImageDraw.Draw(im).text((2,0),ch,font=f,fill=1)
-        pts={(a,b) for a in range(30) for b in range(30) if im.getpixel((a,b))}
+        im=Image.new('L',(40,30),0);ImageDraw.Draw(im).text((2,0),ch,font=f,fill=255)
+        if xs!=1:im=im.resize((int(40*xs),30),Image.LANCZOS)
+        im=im.point(lambda v:255 if v>110 else 0).convert('1')
+        pts={(a,b) for a in range(im.size[0]) for b in range(30) if im.getpixel((a,b))}
         x0=min(a for a,_ in pts);x1=max(a for a,_ in pts)
         P|={(x+a-x0,b) for a,b in pts};x+=x1-x0+3
     y0=min(b for _,b in P);P={(a,b-y0) for a,b in P}
     h=max(b for _,b in P)
-    P|={(a+1,b) for a,b in P}   # traco mais grosso
+    if thick:P|={(a+1,b) for a,b in P}   # traco mais grosso
     return P,max(a for a,_ in P)+1
 def build(text,ink,bold,nrows_y,DX=0,DY=0):
     P,w=layout(text,bold)
@@ -141,9 +143,14 @@ def main():
     for t in fpool:d[t*32:t*32+32]=bytes(32)
     # tiles nao usados: limpa
     for t in pool:d[t*32:t*32+32]=bytes(32)
-    for nm,off,data,osz in (('tiles',TIL,d,tsz),('mapa',MAP,m,msz)):
-        e=lzp.enc(bytes(data));print(nm,len(e),'/',osz)
-        if len(e)>osz:raise SystemExit('TITLE: %s maior (%d > %d)'%(nm,len(e),osz))
-        rom[off:off+osz]=lzp.pad(e,osz)
+    e=lzp.enc(bytes(d));print('tiles',len(e),'/',tsz)
+    if len(e)>tsz:raise SystemExit('TITLE: tiles maior')
+    rom[TIL:TIL+tsz]=lzp.pad(e,tsz)
+    # mapa BG3 realocado para o banco $E0 (arquivo 0x300000): o limite do bloco original era 1013 B
+    e=lzp.enc(bytes(m));print('mapa',len(e),'(realocado)')
+    if len(rom)<0x300000+len(e):rom.extend(b'\xff'*(0x300000+len(e)-len(rom)))
+    rom[0x300000:0x300000+len(e)]=e
+    assert rom[0x4f3b:0x4f3f]==bytes([0xa9,0x9e,0xa0,0x11]) and rom[0x4f3f]==0xf9,rom[0x4f38:0x4f44].hex()
+    rom[0x4f3c]=0xe0;rom[0x4f3e]=0x00;rom[0x4f3f]=0x80
     open(sys.argv[1],'wb').write(rom)
 main()
