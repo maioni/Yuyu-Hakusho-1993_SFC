@@ -114,3 +114,7 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - Medalhão vermelho central do HUD (orb de HP): fundo/glifo trocados (fundo vinho, letras claras como no original).
 - Rótulo do modo na seleção (UM A UM / ONE ON ONE): texto branco com contorno escuro, índices do original.
 - Modo história: a duração de cada página traduzida nunca é menor que a do japonês (esperas + digitação), mantendo a sincronia com as imagens.
+
+## ptBR v0.34 / enUS v0.35
+- Título: créditos com nome completo (© Yoshihiro Togashi/Shueisha, © Fuji TV/Pierrot); PRESSIONE START em fonte serifada reta como o original; legenda acima do logo (EN: Ghost Files; PT: Relatório do Mundo Espiritual).
+- Telas de teclas: rótulos TEC/MP/JUMP(PULO); nomes de rodada e vencedores traduzidos; "Defense UP!" corrigido; cores do orbe de HP.

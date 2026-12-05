@@ -57,6 +57,10 @@ LABELS=[
  (KEY,[[0x4e]],14,3,{'enUS':('HVYv',),'ptBR':('FORv',)},'h1'),
  (KEY,[[0x44,0x46]],14,3,{'enUS':('LGT^','FIST'),'ptBR':('FRA^','SOCO')},'h2'),
  (KEY,[[0x48]],14,3,{'enUS':('LGTv',),'ptBR':('FRAv',)},'h1'),
+ # rotulos de tecnica / espirito / pulo (2 sprites: palavra + numero)
+ (KEY,[[0x22]],8,3,{'enUS':'TEC','ptBR':'TEC'},'h'),
+ (KEY,[[0x2a]],11,3,{'enUS':'MP','ptBR':'MP'},'h'),
+ (KEY,[[0x0e,0x20]],8,3,{'enUS':'JUMP','ptBR':'PULO'},'h'),
  # botoes redondos (1P/2P usam os mesmos sprites)
  (KEY,[[0x68]],5,1,{'enUS':'T','ptBR':'T'},'c'),
  (KEY,[[0x6a]],5,1,{'enUS':'G','ptBR':'D'},'c'),
@@ -120,7 +124,7 @@ def main():
                         for a in range(3):
                             if TINY[ch][b][a]:pts.add((6+a,y0+i*(ch_h+gap)+b))
             for (x,y),(tt,px,py) in loc.items():
-                if x==0 or y==0 or x==Wd-1 or y==H-1:continue
+                if x==0 or y==0 or (x==Wd-1 and not (blk==KEY and grid[0][0] in (0x22,0x2a))) or y==H-1:continue
                 o=getpx(d,tt,px,py)
                 if mode=='c':
                     cb,ch_=CIRC[grid[0][0]]

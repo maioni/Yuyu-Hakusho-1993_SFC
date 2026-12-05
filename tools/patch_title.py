@@ -11,9 +11,10 @@ TIL=0x846bc;MAP=0xf7911
 import importlib.util
 spec=importlib.util.spec_from_file_location('ph',os.path.join(HERE,'patch_headers.py'));ph=importlib.util.module_from_spec(spec);spec.loader.exec_module(ph)
 glyph=ph.glyph
-L1={'enUS':'© Y. Togashi/Shueisha','ptBR':'© Y. Togashi/Shueisha'}
-L2={'enUS':'© Fuji TV/Studio Pierrot','ptBR':'© Fuji TV/Studio Pierrot'}
+L1={'enUS':'© Yoshihiro Togashi/Shueisha','ptBR':'© Yoshihiro Togashi/Shueisha'}
+L2={'enUS':'© Fuji TV/Pierrot','ptBR':'© Fuji TV/Pierrot'}
 PS={'ptBR':'PRESSIONE START'}
+SUB={'enUS':'YU YU HAKUSHO - GHOST FILES','ptBR':'RELATORIO DO MUNDO ESPIRITUAL'}
 COPY=['..ggggg..','.g.....g.','g..ggg..g','g.g.....g','g.g.....g','g.g.....g','g..ggg..g','.g.....g.','..ggggg..']
 def copy_glyph():
     return {(x,y+3) for y,r in enumerate(COPY) for x,c in enumerate(r) if c=='g'},9
@@ -35,10 +36,24 @@ def settile(d,t,rows,ink):  # rows: 8x8 de 0/1
 def scale(P,sx,sy):
     W=max(a for a,_ in P)+1;H=max(b for _,b in P)+1
     return {(X,Y) for X in range(int(W*sx)+1) for Y in range(int(H*sy)+1) if (int(X/sx),int(Y/sy)) in P}
+def fontP(text,size=13):
+    from PIL import Image,ImageDraw,ImageFont
+    f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',size)
+    P=set();x=0
+    for ch in text:
+        if ch==' ':x+=9;continue
+        im=Image.new('1',(30,30),0);ImageDraw.Draw(im).text((2,0),ch,font=f,fill=1)
+        pts={(a,b) for a in range(30) for b in range(30) if im.getpixel((a,b))}
+        x0=min(a for a,_ in pts);x1=max(a for a,_ in pts)
+        P|={(x+a-x0,b) for a,b in pts};x+=x1-x0+3
+    y0=min(b for _,b in P);P={(a,b-y0) for a,b in P}
+    h=max(b for _,b in P)
+    P|={(a+1,b) for a,b in P}   # traco mais grosso
+    return P,max(a for a,_ in P)+1
 def build(text,ink,bold,nrows_y,DX=0,DY=0):
     P,w=layout(text,bold)
     if bold:
-        P=scale(P,1.2,1.25);P=P|{(a+1,b) for a,b in P};w=max(a for a,_ in P)+1
+        P,w=fontP(text)
         nrows_y=15-max(b for _,b in P)
     else:
         nrows_y=min(0,15-max(b for _,b in P))+DY
@@ -58,41 +73,62 @@ def main():
     d=bytearray(lzp.dec(bytes(rom[TIL:])));m=bytearray(lzp.dec(bytes(rom[MAP:])))
     tsz=lzp.size(bytes(rom[TIL:]));msz=lzp.size(bytes(rom[MAP:]))
     pool=list(range(0x105,0x14d))+(list(range(0x178,0x19a)) if lang in PS else [])
-    seen={}
-    def alloc(rows,ink):
-        key=(tuple(map(tuple,rows)),ink)
-        if not any(any(r) for r in rows):return 0
-        if key in seen:return seen[key]
-        t=pool.pop(0);settile(d,t,rows,ink);seen[key]=t;return t
-    def setmap(row,col,t):
-        struct.pack_into('<H',m,(row*32+col)*2,(0x800|t) if t else 0x800)
+    EXT=24
+    d+=bytes(32*EXT)
+    pool+=list(range(len(d)//32-EXT,len(d)//32))
+    def setmap_(m_,row,col,t):
+        struct.pack_into('<H',m_,(row*32+col)*2,(0x800|t) if t else 0x800)
     jobs=[(19,L1[lang],1,False,1),(21,L2[lang],6,False,1)]
     if lang in PS:jobs.append((28,PS[lang],6,True,1))
-    # limpa as linhas (mapa) dos textos redesenhados
+    if lang in PS:
+        old={struct.unpack_from('<H',m,(r_*32+c_)*2)[0]&0x3ff for r_ in (28,29) for c_ in range(32)}-{0}
+        pool+=sorted(t_ for t_ in old if t_ not in pool);print('pool extra',len(old))
     for row0,*_ in jobs:
         for rr in range(2):
-            for c in range(32):setmap(row0+rr,c,0)
+            for c in range(32):setmap_(m,row0+rr,c,0)
+    cands=[]
     for row0,text,ink,bold,yo in jobs:
-        best=None
-        for DX,DY in [(a,b2) for a in range(-14,15) for b2 in ((0,-1,-2) if not bold else (0,))]:
+        L=[]
+        for DX,DY in [(a_,b2) for a_ in range(-14,15) for b2 in ((0,-1,-2) if not bold else (0,))]:
             c0,nc,tl=build(text,ink,bold,yo,DX,DY)
             n=len({tuple(map(tuple,r)) for r in tl.values() if any(any(x) for x in r)})
-            if best is None or n<best[0]:best=(n,c0,nc,tl)
-        _,col0,ncol,tiles=best
-        print(lang,text,'cols',col0,ncol)
-        for (r,c),rows in tiles.items():setmap(row0+r,col0+c,alloc(rows,ink))
+            L.append((n,c0,nc,tl))
+        L.sort(key=lambda z:z[0]);best=L[0][0]
+        cands.append([z for z in L if z[0]<=best+1][:6])
+    import itertools
+    def place(choice):
+        m2=bytearray(m);d2=bytearray(d);pl=list(pool);seen={}
+        def alloc(rows,ink):
+            key=(tuple(map(tuple,rows)),ink)
+            if not any(any(r) for r in rows):return 0
+            if key in seen:return seen[key]
+            t=pl.pop(0);settile(d2,t,rows,ink);seen[key]=t;return t
+        for (row0,text,ink,bold,yo),(n,col0,ncol,tiles) in zip(jobs,choice):
+            for (r,c),rows in sorted(tiles.items()):setmap_(m2,row0+r,col0+c,alloc(rows,ink))
+        return m2,d2,pl
+    bestc=None
+    for ch in itertools.product(*cands):
+        try:m2,d2,pl=place(ch)
+        except IndexError:continue
+        sz=len(lzp.enc(bytes(m2)))
+        if bestc is None or sz<bestc[0]:bestc=(sz,m2,d2,pl,ch)
+    if bestc is None:raise SystemExit('TITLE: tiles insuficientes')
+    print('mapa sem furigana',bestc[0])
+    _,m,d,pool,ch=bestc
+    for (row0,text,*_),(n,c0,nc,tl) in zip(jobs,ch):print(lang,text,'cols',c0,nc)
+    setmap=lambda row,col,t:setmap_(m,row,col,t)
     # furigana branca acima do logo (ゆうゆうはくしょ) -> YU YU HAKUSHO (fonte 3x5 de ruby), linha de tiles 3
     import json
     rf=json.load(open(os.path.join(HERE,'..','en','ruby_font3x5.json')))
     P=set();x=0
-    for ch in 'YU YU HAKUSHO':
+    for ch in SUB[lang]:
         if ch==' ':x+=3;continue
         for yy,rw in enumerate(rf[ch]):
             for xx,c in enumerate(rw):
                 if c=='1':P.add((x+xx,yy))
         x+=4
     w=x-1;x0=128-w//2
-    for c in range(12,20):
+    for c in range(0,32):
         setmap(2,c,0);setmap(3,c,0)
     fpool=list(range(1,12))
     for c in range(x0//8,(x0+w+7)//8):
@@ -101,12 +137,13 @@ def main():
             X=a+x0-c*8
             if 0<=X<8:rows[b][X]=1
         if any(any(r) for r in rows):
-            t=fpool.pop(0);settile(d,t,rows,1);setmap(3,c,t)
+            t=fpool.pop(0) if fpool else pool.pop(0);settile(d,t,rows,1);setmap(3,c,t)
     for t in fpool:d[t*32:t*32+32]=bytes(32)
     # tiles nao usados: limpa
     for t in pool:d[t*32:t*32+32]=bytes(32)
     for nm,off,data,osz in (('tiles',TIL,d,tsz),('mapa',MAP,m,msz)):
-        e=lzp.enc(bytes(data));print(nm,len(e),'/',osz);assert len(e)<=osz
+        e=lzp.enc(bytes(data));print(nm,len(e),'/',osz)
+        if len(e)>osz:raise SystemExit('TITLE: %s maior (%d > %d)'%(nm,len(e),osz))
         rom[off:off+osz]=lzp.pad(e,osz)
     open(sys.argv[1],'wb').write(rom)
 main()

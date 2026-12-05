@@ -45,6 +45,18 @@ for off,d,sz in ((TILES,T,tsz),(MAP,M,msz)):
     e=lzp.enc(bytes(d));print(len(e),'/',sz)
     if len(e)>sz:raise SystemExit('bloco maior')
     rom[off:off+sz]=lzp.pad(e,sz)
+# nomes dos vencedores (bloco 0x7C176: 18 conjuntos de 14 tiles = 7 colunas x 2 linhas)
+WN=0x7c176;WB=bytearray(lzp.dec(bytes(rom[WN:])));wsz=lzp.size(bytes(rom[WN:]))
+FN=["Yusuke","Kuwabara","Kurama","Hiei","Genkai","Suzaku","Rinku","Zeru","Chu","Touya","Jin","Risho","Shishi","Suzuki","Karasu","Bui","Toguro 1","Toguro 2"]
+for k,nm in enumerate(FN):
+    P,w=ph.layout(nm,-1);assert w<=56,(nm,w);ox=(56-w)//2
+    for j in range(14):
+        t=k*14+j
+        for y in range(8):
+            WB[t*16+y*2]=sum(1<<(7-x) for x in range(8) if ((j%7)*8+x-ox,(j//7)*8+y) in P);WB[t*16+y*2+1]=0
+e=lzp.enc(bytes(WB));print('vencedores',len(e),'/',wsz)
+if len(e)>wsz:raise SystemExit('vencedores maior')
+rom[WN:WN+wsz]=lzp.pad(e,wsz)
 # nomes de rodada (bloco 0x7EE81: 5 grupos de 8 tiles = 32x16 px)
 RN=0x7ee81;NB=bytearray(lzp.dec(bytes(rom[RN:])));nsz=lzp.size(bytes(rom[RN:]))
 names=["1st","2nd","3rd","4th","CAP"] if en else ["1","2","3","4","CAP"]
