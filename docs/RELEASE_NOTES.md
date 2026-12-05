@@ -101,3 +101,10 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 ## ptBR v0.31 / enUS v0.32
 - Título: © traduzidos ("© Y. Togashi/Shueisha", "© Fuji TV/Studio Pierrot"); ptBR com "PRESSIONE START" (enUS mantém PRESS START).
 - Ordem da equipe: plaquinhas 一二三四大将 viram 1 2 3 4 e CAP.
+
+## ptBR v0.32 / enUS v0.33
+- VS: contorno branco e visual itálico laranja-avermelhado; telas de som/teclas com fundos e cores por opção como no original (VOLTAR legível).
+- Título: "g" do Togashi corrigido, PRESSIONE START maior, furigana "YU YU HAKUSHO".
+- Ordem da equipe: caixas azuis 先鋒/次鋒/... viram 1/2/3/4/CAP.
+- Telas de resultado: "venceu!/wins!", "Time X vence!/Team X wins!" e "começa!/starts!" (tools/patch_result.py). Nomes de rodada (先鋒 etc.) ainda em kanji.
+- "Mad Door" mantido como nome do golpe do Risho.

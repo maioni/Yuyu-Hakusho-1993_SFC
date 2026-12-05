@@ -10,7 +10,7 @@ TILE0=[0,2,4,6,8,10]            # tile inicial de cada sprite (3x2): dentro do b
 def mask():
     best=None
     for fs in range(40,18,-1):
-        f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',fs)
+        f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-BoldItalic.ttf',fs)
         im=Image.new('1',(120,64),0);d=ImageDraw.Draw(im);d.text((2,0),'VS',font=f,fill=1)
         bb=im.getbbox()
         if bb and bb[2]-bb[0]<=42 and bb[3]-bb[1]<=26:
@@ -30,7 +30,7 @@ def main():
     for (x,y) in fat:
         for dy in range(-2,3):
             for dx in range(-2,3):
-                if dx*dx+dy*dy<=5:out.add((x+dx,y+dy))
+                if dx*dx+dy*dy<=4:out.add((x+dx,y+dy))
     def setpx(t,x,y,v):
         for pl in range(4):
             o=t*32+y*2+(pl//2)*16+(pl%2)
@@ -44,7 +44,7 @@ def main():
                 for y in range(8):
                     for x in range(8):
                         P=(sx+dx*8+x,sy+dy*8+y)
-                        v=6 if P in fat else (4 if P in out else 0)
+                        v=6 if P in fat else (2 if P in out else 0)
                         setpx(t,x,y,v)
     e=lzp.enc(bytes(d));print('vs',len(e),'/',osz)
     if len(e)>osz:raise SystemExit('bloco VS maior que o original')

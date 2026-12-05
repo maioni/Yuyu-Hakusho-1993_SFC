@@ -45,4 +45,41 @@ def main():
     e=lzp.enc(bytes(d));print('order',len(e),'/',sz);assert len(e)<=sz
     rom[OFF:OFF+sz]=lzp.pad(e,sz)
     open(sys.argv[1],'wb').write(rom)
-main()
+
+# ---- caixas azuis do centro (tela "Ordem definida!"/"Resultado final!"): bloco LZ 0x7E1B7 = 8 sprites 16x16
+#      k0 先, k1 鋒, k2 次, k3 中, k4 堅, k5 副, k6 将, k7 大 ; caixas: 先鋒=k0+k1, 次鋒=k2+k1, 中堅=k3+k4, 副将=k5+k6, 大将=k7+k6
+#      (k1 e k6 sao compartilhados -> ficam em branco; o texto vai na metade esquerda)
+def boxes(rom):
+    import json
+    OFFB=0x7e1b7
+    d=bytearray(lzp.dec(bytes(rom[OFFB:])));sz=lzp.size(bytes(rom[OFFB:]))
+    def sprpx(k,x,y):return getpx(d,2*k+(x//8)+(y//8)*16,x%8,y%8)
+    def sprset(k,x,y,v):setpx(d,2*k+(x//8)+(y//8)*16,x%8,y%8,v)
+    TINY={c:[[int(q) for q in r] for r in v] for c,v in json.load(open(os.path.join(HERE,'..','en','ruby_font3x5.json'))).items()}
+    for k in range(8):
+        for y in range(16):
+            for x in range(16):
+                if 1<=y<=14 and (x>=1 if k not in (1,4,6) else x<=14):sprset(k,x,y,7)
+    def text(k,t):
+        if t=='CAP':
+            P=set()
+            for i,ch in enumerate(t):
+                for b in range(5):
+                    for a in range(3):
+                        if TINY[ch][b][a]:P.add((i*4+a,b))
+            w=11;h=5
+        else:
+            P,w=ph.glyph(t);ys=[b for _,b in P];y0=min(ys);P={(a,b-y0) for a,b in P};h=max(b for _,b in P)+1
+        ox=14-w if k!=7 else 14-w;oy=(16-h)//2
+        for a,b in P:sprset(k,ox+a+1,oy+b+1,3)
+        for a,b in P:sprset(k,ox+a,oy+b,2)
+    for k,t in ((0,'1'),(2,'2'),(3,'3'),(5,'4'),(7,'CAP')):text(k,t)
+    e=lzp.enc(bytes(d));print('boxes',len(e),'/',sz);assert len(e)<=sz
+    rom[OFFB:OFFB+sz]=lzp.pad(e,sz)
+main_orig=main
+def main2():
+    rom=bytearray(open(sys.argv[1],'rb').read())
+    open(sys.argv[1],'wb').write(rom)
+    main_orig()
+    rom=bytearray(open(sys.argv[1],'rb').read());boxes(rom);open(sys.argv[1],'wb').write(rom)
+main2()

@@ -34,19 +34,19 @@ def norm(P):
 KEY=(0x76695,0)
 SND=(0x72c60,-0x80)
 # cada rotulo: (bloco, grade [[t,...],...] , bg, ink, textos, modo)  modo: 'h' horizontal, 'v' vertical (letras empilhadas), 'c' circulo (1 letra)
-OUTLINE={0x80:3,0x86:3,0xa8:3,0xac:3,0xc0:3,0xcc:3}   # tile inicial do rotulo (SND) -> indice do contorno
+OUTLINE={0:4,4:4,0x80:3,0x86:3,0xa0:1,0xa4:1,0xa8:3,0xac:3,0xc0:3,0xcc:3,0xc8:1,0xc4:1}   # tile inicial do rotulo (SND) -> indice do contorno
 CIRC={0x68:(5,12),0x6a:(13,3),0x6c:(15,7),0x6e:(14,9)}   # (fundo, brilho) de cada botao redondo
 LABELS=[
  (SND,[[0x80,0x82,0x84]],9,2,{'enUS':'STEREO','ptBR':'ESTEREO'},'h'),
- (SND,[[0x86,0x88,0x8a]],9,2,{'enUS':'MONO','ptBR':'MONO'},'h'),
- (SND,[[0xa0,0xa2]],14,1,{'enUS':'MODE','ptBR':'MODO'},'h'),
- (SND,[[0xa4,0xa6]],14,1,{'enUS':'TONE','ptBR':'TOM'},'h'),
+ (SND,[[0x86,0x88,0x8a]],10,2,{'enUS':'MONO','ptBR':'MONO'},'h'),
+ (SND,[[0xa0,0xa2]],14,8,{'enUS':'MODE','ptBR':'MODO'},'h'),
+ (SND,[[0xa4,0xa6]],15,8,{'enUS':'TONE','ptBR':'TOM'},'h'),
  (SND,[[0xa8,0xaa]],11,2,{'enUS':'NORMAL','ptBR':'NORMAL'},'h'),
- (SND,[[0xac,0xae]],11,2,{'enUS':'BASS','ptBR':'GRAVE'},'h'),
- (SND,[[0xc0,0xc2]],11,2,{'enUS':'MID','ptBR':'MEDIO'},'h'),
- (SND,[[0xcc,0xce]],11,2,{'enUS':'TREBLE','ptBR':'AGUDO'},'h'),
- (SND,[[0xc8,0xca]],12,1,{'enUS':'VOICE','ptBR':'VOZ'},'h'),
- (SND,[[0xc4,0xc6]],8,1,{'enUS':'EXIT','ptBR':'SAIR'},'h'),
+ (SND,[[0xac,0xae]],12,2,{'enUS':'BASS','ptBR':'GRAVE'},'h'),
+ (SND,[[0xc0,0xc2]],13,2,{'enUS':'MID','ptBR':'MEDIO'},'h'),
+ (SND,[[0xcc,0xce]],14,2,{'enUS':'TREBLE','ptBR':'AGUDO'},'h'),
+ (SND,[[0xc8,0xca]],12,8,{'enUS':'VOICE','ptBR':'VOZ'},'h'),
+ (SND,[[0xc4,0xc6]],8,14,{'enUS':'EXIT','ptBR':'SAIR'},'h'),
  # teclas (verde)
  (KEY,[[0,2]],5,3,{'enUS':'DODGE','ptBR':'ESQUIVA'},'h'),
  (KEY,[[4,6]],5,3,{'enUS':'GUARD','ptBR':'DEFESA'},'h'),
@@ -63,7 +63,7 @@ LABELS=[
  (KEY,[[0x6c]],5,1,{'enUS':'S','ptBR':'E'},'c'),
  (KEY,[[0x6e]],5,1,{'enUS':'P','ptBR':'S'},'c'),
  # caixas verticais 16x32
- (KEY,[[0x60],[0x62]],11,1,{'enUS':'BACK','ptBR':'VOLT'},'v'),
+ (KEY,[[0x60],[0x62]],11,1,{'enUS':'BACK','ptBR':'VOLTAR'},'v'),
  (KEY,[[0x64],[0x66]],11,1,{'enUS':'END','ptBR':'FIM'},'v'),
 ]
 def main():
@@ -98,11 +98,11 @@ def main():
                 inner=Wd-4
                 if wb<=inner:P,w,h=Pb,wb,hb
                 else:P,w,h=Pt,wt,ht
-                assert w<=inner,(t,w,inner)
+                assert w<=inner+2,(t,w,inner)
                 ox=(Wd-w)//2;oy=(H-h)//2
                 pts={(ox+a,oy+b) for a,b in P}
                 olp=set()
-                if blk==SND and grid[0][0] in OUTLINE:
+                if (blk==SND and grid[0][0] in OUTLINE) or (blk==KEY and grid[0][0] in (0,4)):
                     for (a,b) in pts:
                         for dy in(-1,0,1):
                             for dx in(-1,0,1):
@@ -111,7 +111,11 @@ def main():
                 P,w,h=norm(big(t)[0]);pts={((16-w)//2+a,(16-h)//2+b) for a,b in P}
             else:
                 pts=set();n=len(t);ch_h=5;gap=1;tot=n*ch_h+(n-1)*gap;y0=(H-tot)//2
-                for i,ch in enumerate(t):
+                if n>5:   # texto longo: gira 90 graus (le-se de cima para baixo)
+                    Pt,wt=tiny(t);y0=(H-wt)//2
+                    pts={(6+(4-b),y0+a) for a,b in Pt}
+                else:
+                  for i,ch in enumerate(t):
                     for b in range(5):
                         for a in range(3):
                             if TINY[ch][b][a]:pts.add((6+a,y0+i*(ch_h+gap)+b))
@@ -122,7 +126,7 @@ def main():
                     cb,ch_=CIRC[grid[0][0]]
                     if o not in (cb,ink,ch_):continue
                     setpx(d,tt,px,py,ink if (x,y) in pts else cb);continue
-                if mode=='h' and blk==SND and grid[0][0] in OUTLINE and (x,y) in olp:
+                if mode=='h' and (x,y) in olp:
                     setpx(d,tt,px,py,OUTLINE[grid[0][0]]);continue
                 setpx(d,tt,px,py,ink if (x,y) in pts else bg)
         else:

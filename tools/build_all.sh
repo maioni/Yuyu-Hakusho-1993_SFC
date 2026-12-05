@@ -30,3 +30,5 @@ python3 tools/patch_title.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_title.py "$OUT/ptBR.sfc" ptBR
 python3 tools/patch_order.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_order.py "$OUT/ptBR.sfc" ptBR
+python3 tools/patch_result.py "$OUT/enUS.sfc" enUS
+python3 tools/patch_result.py "$OUT/ptBR.sfc" ptBR
