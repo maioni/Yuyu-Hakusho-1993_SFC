@@ -108,3 +108,9 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - Ordem da equipe: caixas azuis 先鋒/次鋒/... viram 1/2/3/4/CAP.
 - Telas de resultado: "venceu!/wins!", "Time X vence!/Team X wins!" e "começa!/starts!" (tools/patch_result.py). Nomes de rodada (先鋒 etc.) ainda em kanji.
 - "Mad Door" mantido como nome do golpe do Risho.
+
+## ptBR v0.33 / enUS v0.34
+- Nomes de rodada nos cabeçalhos (先鋒 etc.) viram 1/2/3/4/CAP (bloco 0x7EE81); frase "fight!/luta!".
+- Medalhão vermelho central do HUD (orb de HP): fundo/glifo trocados (fundo vinho, letras claras como no original).
+- Rótulo do modo na seleção (UM A UM / ONE ON ONE): texto branco com contorno escuro, índices do original.
+- Modo história: a duração de cada página traduzida nunca é menor que a do japonês (esperas + digitação), mantendo a sincronia com as imagens.

@@ -74,7 +74,7 @@ MINI={ # fonte pequena
 'M':["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"],
 }
 # (nome, tiles [a,b,c,d], indice do fundo, indice do glifo)
-ORBS=[('red_sq',(8,9,24,25),2,1),('red_rd',(10,11,26,27),1,9),
+ORBS=[('red_sq',(8,9,24,25),2,1),('red_rd',(10,11,26,27),9,1),
       ('blue_sq',(12,13,28,29),2,1),('blue_rd',(14,15,30,31),'f',1),
       ('yel_sq',(32,33,48,49),2,1),('yel_rd',(34,35,50,51),'c',1)]
 def orb_text(d,name,ids,bg,gl,text):

@@ -42,7 +42,7 @@ def main():
         for y in range(1,15):
             for x in range(1,79):
                 v=9
-                if (x,y) in pts:v=4
+                if (x,y) in pts:v=2
                 else:
                     for dy in(-1,0,1):
                         for dx in(-1,0,1):

@@ -149,8 +149,8 @@ def wrap(text,indent):
                 lines.append(cur[:wd]);cur=cur[wd:]
     lines.append(cur)
     return lines
-def delay_bytes(nchars):
-    frames=30+3*nchars
+def delay_bytes(nchars,floor=0):
+    frames=max(30+3*nchars,floor)
     out=bytearray()
     while frames>0:
         d=min(frames,255);out+=bytes([6,d]);frames-=d
@@ -197,6 +197,16 @@ def encode_page(i,n,pg,text,state):
     m=SPEAKER.match(text)
     indent=1 if m else 0
     lines=wrap(text,indent)
+    # duracao da pagina original (esperas + digitacao): a traducao nunca fica mais rapida que o japones
+    spd0=4;njp=0;wjp=0
+    for u in us:
+        if u[0]=='T':njp+=sum(1 for k in u[1] if k[0]=='G')
+        elif u[0]=='C':
+            c=u[1]
+            if c[0]==6:wjp+=c[1]
+            elif c[0]==0xf and c[1]==1:spd0=c[2]
+    spd1=speed[2] if speed else max(2,spd0//2)
+    floor=wjp+njp*spd0-sum(len(l) for l in lines)*spd1
     # divide em telas de 4 linhas
     chunks=[lines[k:k+4] for k in range(0,len(lines),4)]
     out=bytearray()
@@ -214,7 +224,7 @@ def encode_page(i,n,pg,text,state):
             out+=delay_bytes(nch)+bytes([1]);state['lines']=0
             stats['multi']+=1
         else:
-            out+=delay_bytes(nch)
+            out+=delay_bytes(nch,floor)
             for c in others:out+=c
             out+=term
             if term[0]==1:state['lines']=0

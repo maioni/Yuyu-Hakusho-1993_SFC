@@ -11,7 +11,7 @@ rom=bytearray(open(sys.argv[1],'rb').read())
 T=bytearray(lzp.dec(bytes(rom[TILES:])));tsz=lzp.size(bytes(rom[TILES:]))
 M=bytearray(lzp.dec(bytes(rom[MAP:])));msz=lzp.size(bytes(rom[MAP:]))
 # (linha de mapa topo, coluna inicial, n colunas, texto)
-JOBS=[(4,7,9,"wins!" if en else "venceu!"),(6,0,4,"Team" if en else "Time"),(6,11,5,"wins!" if en else "vence!"),(8,4,12,"starts!" if en else "começa!")]
+JOBS=[(4,7,9,"wins!" if en else "venceu!"),(6,0,4,"Team" if en else "Time"),(6,11,5,"wins!" if en else "vence!"),(8,4,12,"fight!" if en else "luta!")]
 cells={};pix={}
 for r0,c0,n,txt in JOBS:
     P,w=ph.layout(txt,-1);assert w<=n*8-2,(txt,w);ox=(n*8-w)//2
@@ -45,4 +45,16 @@ for off,d,sz in ((TILES,T,tsz),(MAP,M,msz)):
     e=lzp.enc(bytes(d));print(len(e),'/',sz)
     if len(e)>sz:raise SystemExit('bloco maior')
     rom[off:off+sz]=lzp.pad(e,sz)
+# nomes de rodada (bloco 0x7EE81: 5 grupos de 8 tiles = 32x16 px)
+RN=0x7ee81;NB=bytearray(lzp.dec(bytes(rom[RN:])));nsz=lzp.size(bytes(rom[RN:]))
+names=["1st","2nd","3rd","4th","CAP"] if en else ["1","2","3","4","CAP"]
+for g,nm in enumerate(names):
+    P,w=ph.layout(nm,-1);assert w<=30,(nm,w);ox=(32-w)//2
+    for j in range(8):
+        t=g*8+j
+        for y in range(8):
+            NB[t*16+y*2]=sum(1<<(7-x) for x in range(8) if ((j%4)*8+x-ox,(j//4)*8+y) in P);NB[t*16+y*2+1]=0
+e=lzp.enc(bytes(NB));print('rodadas',len(e),'/',nsz)
+if len(e)>nsz:raise SystemExit('rodadas maior')
+rom[RN:RN+nsz]=lzp.pad(e,nsz)
 open(sys.argv[1],'wb').write(rom)
