@@ -178,6 +178,8 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 ## v0.52
 - Genkai (Kou Jou Sai) em 3 falas: PT "Luz!" / "Purifica e Julga!!" / "Onda Refletora!!"; EN "Light!" / "Purify and Judge!!" / "Spirit Reflection!!" (3ª fala = nome do golpe, como na revisão do usuário).
 - EN: "Rise, Mud Doll!!" (a fala do Risho estourava a caixa). Varredura: nenhuma outra fala de batalha passa de 28 caracteres em PT/EN.
+
+## v0.53
 - Intro: "Kurama" passa a ser citado enquanto o retrato dele está na tela (EN/PT); a fala do Koenma ("Gather your spirit energy…") termina de digitar antes do flash branco (digitação automática mais rápida quando o texto traduzido é mais longo que o japonês).
 - História (todos os capítulos): páginas que continuam na mesma linha agora têm espaço entre elas (ex.: "two! I'll take care of them!!") e a quebra de linha considera a coluna atual; textos que deixavam uma tela quase vazia (órfã) foram encurtados (Yusuke/Kurama 4.28, Koto 13.1, Chu 17.5, Kurama 20.5, Toguro 32.26, Juri 41.9).
 - Encerramento: o til "~" (que aparecia como aspas) foi removido dos textos (Yukina-chan!!, Grr, ...).
