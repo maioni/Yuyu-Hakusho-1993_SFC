@@ -35,6 +35,10 @@ def gbits(ch):
 def glyph(ch):
     """devolve (pixels {(x,y)}, largura de avanco) com a tinta alinhada em x=0"""
     acc=None
+    if ch in 'ºª':
+        d1=[(x,y) for y in range(16) for x in range(8) if (G['1'][y]>>(7-x))&1];top=min(y for _,y in d1)
+        R=['.#.','#.#','.#.','###'] if ch=='º' else ['.#.','#.#','.##','###']
+        return {(a,top+b) for b,r in enumerate(R) for a,c in enumerate(r) if c=='#'},3
     if ch in ACCB:ch,acc=ACCB[ch]
     rows=gbits(ch)
     P={(x,y) for y in range(16) for x in range(8) if rows[y][x]}

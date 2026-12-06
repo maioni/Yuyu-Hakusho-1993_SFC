@@ -59,7 +59,7 @@ if len(e)>wsz:raise SystemExit('vencedores maior')
 rom[WN:WN+wsz]=lzp.pad(e,wsz)
 # nomes de rodada (bloco 0x7EE81: 5 grupos de 8 tiles = 32x16 px)
 RN=0x7ee81;NB=bytearray(lzp.dec(bytes(rom[RN:])));nsz=lzp.size(bytes(rom[RN:]))
-names=["1st","2nd","3rd","4th","CAP"] if en else ["1","2","3","4","CAP"]
+names=["1st","2nd","3rd","4th","CAP"] if en else ["1ª","2ª","3ª","4ª","CAP"]
 for g,nm in enumerate(names):
     P,w=ph.layout(nm,-1);assert w<=30,(nm,w);ox=(32-w)//2
     for j in range(8):

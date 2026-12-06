@@ -9,7 +9,7 @@ OFF=0x78000
 # (tiles TL,TR,BL,BR de cada sprite 16x16) -> plaquinhas
 SP=[(12,13,28,29),(14,15,30,31),(32,33,48,49),(34,35,50,51),(36,37,52,53),(38,39,54,55)]
 FILL=['f','e','d','c','5','5']
-TXT={'enUS':['1','2','3','4','CAP'],'ptBR':['1','2','3','4','CAP']}
+TXT={'enUS':['1','2','3','4','CAP'],'ptBR':['1º','2º','3º','4º','CAP']}
 def getpx(d,t,x,y):
     b=d[t*32:t*32+32];return sum((((b[y*2+o]>>(7-x))&1)<<pl) for pl,o in enumerate((0,1,16,17)))
 def setpx(d,t,x,y,v):
@@ -33,7 +33,7 @@ def main():
         P=set();x=0
         for ch in txt[gi]:
             p,w=ph.glyph(ch)
-            if gi<4:p=p|{(a+1,b) for a,b in p};w+=1
+            if gi<4 and ch not in 'ºª':p=p|{(a+1,b) for a,b in p};w+=1
             P|={(x+a,b) for a,b in p};x+=w+1
         w=x-1
         ys=[b for _,b in P];h=max(ys)-min(ys)+1
@@ -69,11 +69,12 @@ def boxes(rom):
                         if TINY[ch][b][a]:P.add((i*4+a,b))
             w=11;h=5
         else:
-            P,w=ph.glyph(t);ys=[b for _,b in P];y0=min(ys);P={(a,b-y0) for a,b in P};h=max(b for _,b in P)+1
+            P,w=ph.layout(t);ys=[b for _,b in P];y0=min(ys);P={(a,b-y0) for a,b in P};h=max(b for _,b in P)+1
         ox=14-w if k!=7 else 14-w;oy=(16-h)//2
         for a,b in P:sprset(k,ox+a+1,oy+b+1,3)
         for a,b in P:sprset(k,ox+a,oy+b,2)
-    for k,t in ((0,'1'),(2,'2'),(3,'3'),(5,'4'),(7,'CAP')):text(k,t)
+    O=['1º','2º','3º','4º'] if sys.argv[2]=='ptBR' else ['1','2','3','4']
+    for k,t in ((0,O[0]),(2,O[1]),(3,O[2]),(5,O[3]),(7,'CAP')):text(k,t)
     e=lzp.enc(bytes(d));print('boxes',len(e),'/',sz);assert len(e)<=sz
     rom[OFFB:OFFB+sz]=lzp.pad(e,sz)
 main_orig=main

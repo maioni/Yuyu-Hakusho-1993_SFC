@@ -18,16 +18,17 @@ def big(t):
         x0=min(a for a,_ in pts);x1=max(a for a,_ in pts)
         P|={(x+a-x0,b) for a,b in pts};x+=x1-x0+2
     return P,x-1
-def bigs(t,sc):
-    if sc>=1:return big(t)
+def bigs(t,sc,sy=None):
+    if sc>=1 and sy is None:return big(t)
+    sy=sc if sy is None else sy
     from PIL import Image
     P=set();x=0
     for ch in t:
         if ch==' ':x+=3;continue
         rows=[[255 if (r>>(7-i))&1 else 0 for i in range(8)] for r in G[ch]]
         im=Image.new('L',(8,16));im.putdata([v for r in rows for v in r])
-        w2=max(2,round(8*sc));h2=max(5,round(16*sc))
-        im=im.resize((w2,h2),Image.BOX).point(lambda v:255 if v>=110 else 0)
+        w2=max(2,round(8*sc));h2=max(5,round(16*sy))
+        im=im.resize((w2,h2),Image.LANCZOS).point(lambda v:255 if v>=110 else 0)
         pts={(a,b) for a in range(w2) for b in range(h2) if im.getpixel((a,b))}
         if not pts:continue
         x0=min(a for a,_ in pts);x1=max(a for a,_ in pts)
@@ -52,14 +53,14 @@ SND=(0x72c60,-0x80)
 OUTLINE={0:4,4:4,0x80:3,0x86:3,0xa0:1,0xa4:1,0xa8:3,0xac:3,0xc0:3,0xcc:3,0xc8:1,0xc4:1}   # tile inicial do rotulo (SND) -> indice do contorno
 CIRC={0x68:(5,12),0x6a:(13,3),0x6c:(15,7),0x6e:(14,9)}   # (fundo, brilho) de cada botao redondo
 LABELS=[
- (SND,[[0x80,0x82,0x84]],9,2,{'enUS':'STEREO','ptBR':'ESTEREO'},'h'),
+ (SND,[[0x80,0x82,0x84]],9,2,{'enUS':'STEREO','ptBR':'STEREO'},'h'),
  (SND,[[0x86,0x88,0x8a]],10,2,{'enUS':'MONO','ptBR':'MONO'},'h'),
  (SND,[[0xa0,0xa2]],14,8,{'enUS':'MODE','ptBR':'MODO'},'h'),
  (SND,[[0xa4,0xa6]],15,8,{'enUS':'TONE','ptBR':'TOM'},'h'),
  (SND,[[0xa8,0xaa]],11,2,{'enUS':'NORM','ptBR':'NORM'},'h'),
- (SND,[[0xac,0xae]],12,2,{'enUS':'BASS','ptBR':'GRAVE'},'h'),
- (SND,[[0xc0,0xc2]],13,2,{'enUS':'MID','ptBR':'MEDIO'},'h'),
- (SND,[[0xcc,0xce]],14,2,{'enUS':'TREB','ptBR':'AGUDO'},'h'),
+ (SND,[[0xac,0xae]],12,2,{'enUS':'BASS','ptBR':'GRAV'},'h'),
+ (SND,[[0xc0,0xc2]],13,2,{'enUS':'MID','ptBR':'MED'},'h'),
+ (SND,[[0xcc,0xce]],14,2,{'enUS':'TREB','ptBR':'AGUD'},'h'),
  (SND,[[0xc8,0xca]],12,8,{'enUS':'VOICE','ptBR':'VOZ'},'h'),
  (SND,[[0xc4,0xc6]],8,14,{'enUS':'EXIT','ptBR':'SAIR'},'h'),
  # teclas (verde)
@@ -155,7 +156,7 @@ def main():
                 Pb,wb,hb=norm(big(t)[0]);Pt,wt,ht=norm(tiny(t)[0])
                 inner=15 if (blk==KEY and grid[0][0] in (0x22,0x2a)) else Wd-4
                 P,w,h=Pt,wt,ht
-                GS={'enUS':{'tone':0.9,'ster':1},'ptBR':{'tone':0.85,'ster':0.9}}[lang]
+                GS={'enUS':{'tone':1,'ster':1},'ptBR':{'tone':1,'ster':1}}[lang]
                 grp='tone' if grid[0][0] in (0xa8,0xac,0xc0,0xcc) else ('ster' if grid[0][0] in (0x80,0x86) else None)
                 for sc in ((GS[grp],) if (blk==SND and grp) else ()):
                     Pb,wb,hb=norm(bigs(t,sc)[0]);P,w,h=Pb,wb,hb

@@ -143,3 +143,7 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## ptBR v0.41 / enUS v0.41
 - Teclas: setas viraram triangulos (nao mais cruzes), TEC/MP maiores, margens no rotulo NORM/NORMAL.
+
+## ptBR v0.42 / enUS v0.42
+- Tela de som: rotulos de tom/modo com a mesma altura de fonte e sem estourar a caixa (NORM/BASS/MID/TREB; NORM/GRAV/MED/AGUD; STEREO/MONO).
+- ptBR: ordinais 1º 2º 3º 4º nas caixas azuis e nas plaquinhas de ordem; 1ª 2ª 3ª 4ª no cabecalho "Xª luta!" da tela de VS.
