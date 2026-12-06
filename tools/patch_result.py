@@ -59,9 +59,13 @@ if len(e)>wsz:raise SystemExit('vencedores maior')
 rom[WN:WN+wsz]=lzp.pad(e,wsz)
 # nomes de rodada (bloco 0x7EE81: 5 grupos de 8 tiles = 32x16 px)
 RN=0x7ee81;NB=bytearray(lzp.dec(bytes(rom[RN:])));nsz=lzp.size(bytes(rom[RN:]))
-names=["1st","2nd","3rd","4th","CAP"] if en else ["1ª","2ª","3ª","4ª","CAP"]
+names=["1st","2nd","3rd","4th","CAPTAIN"] if en else ["1ª","2ª","3ª","4ª","CAPITÃO"]
 for g,nm in enumerate(names):
-    P,w=ph.layout(nm,-1);assert w<=30,(nm,w);ox=(32-w)//2
+    if g==4:
+        sp2=importlib.util.spec_from_file_location('po',os.path.join(HERE,'patch_order_tiny.py'));po=importlib.util.module_from_spec(sp2);sp2.loader.exec_module(po)
+        P,w,h=po.tiny(nm);P={(a,b+(16-h)//2) for a,b in P};ox=(32-w)//2
+    else:
+        P,w=ph.layout(nm,-1);assert w<=30,(nm,w);ox=(32-w)//2
     for j in range(8):
         t=g*8+j
         for y in range(8):

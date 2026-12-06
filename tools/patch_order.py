@@ -10,6 +10,28 @@ OFF=0x78000
 SP=[(12,13,28,29),(14,15,30,31),(32,33,48,49),(34,35,50,51),(36,37,52,53),(38,39,54,55)]
 FILL=['f','e','d','c','5','5']
 TXT={'enUS':['1','2','3','4','CAP'],'ptBR':['1º','2º','3º','4º','CAP']}
+TXT['enUS'][4]='CAPTAIN';TXT['ptBR'][4]='CAPITÃO'
+
+TT=None
+def tiny(text,narrow_i=False):
+    """texto 3x5: devolve (pixels,w,h); 'Ã' ganha til na linha de cima"""
+    global TT
+    if TT is None:
+        import json
+        TT={c:[[int(q) for q in r] for r in v] for c,v in json.load(open(os.path.join(HERE,'..','en','ruby_font3x5.json'))).items()}
+    P=set();x=0;til=('Ã' in text)
+    for ch in text:
+        b=ch if ch!='Ã' else 'A'
+        if b=='I' and narrow_i:
+            for r in range(5):P.add((x,r+(1 if til else 0)));
+            x+=2;continue
+        for r in range(5):
+            for a in range(3):
+                if TT[b][r][a]:P.add((x+a,r+(1 if til else 0)))
+        if ch=='Ã':P|={(x+1,0),(x+2,0)}
+        x+=4
+    return P,x-1,(6 if til else 5)
+CAPW={'enUS':'CAPTAIN','ptBR':'CAPITÃO'}
 def getpx(d,t,x,y):
     b=d[t*32:t*32+32];return sum((((b[y*2+o]>>(7-x))&1)<<pl) for pl,o in enumerate((0,1,16,17)))
 def setpx(d,t,x,y,v):
@@ -31,6 +53,12 @@ def main():
                         t=SP[s][(Y//8)*2+X//8];setpx(d,t,X%8,Y%8,int(FILL[s],16))
         # texto
         P=set();x=0
+        if gi==4:
+            P,w,_h=tiny(txt[gi])
+            ys=[b for _,b in P];h=max(ys)-min(ys)+1;ox=(W-w)//2;oy=1+(14-h)//2-min(ys)
+            for a,b in P:
+                X=a+ox;Y=b+oy;g_=g[X//16];t=SP[g_][(Y//8)*2+(X%16)//8];setpx(d,t,X%8,Y%8,2)
+            continue
         for ch in txt[gi]:
             p,w=ph.glyph(ch)
             if gi<4 and ch not in 'ºª':p=p|{(a+1,b) for a,b in p};w+=1
@@ -62,12 +90,14 @@ def boxes(rom):
                 if 1<=y<=14 and (x>=1 if k not in (1,4,6) else x<=14):sprset(k,x,y,7)
     def text(k,t):
         if t=='CAP':
-            P=set()
-            for i,ch in enumerate(t):
-                for b in range(5):
-                    for a in range(3):
-                        if TINY[ch][b][a]:P.add((i*4+a,b))
-            w=11;h=5
+            lang=sys.argv[2];l1,l2=('CAP','TAIN') if lang=='enUS' else ('CAPI','TÃO')
+            A,w1,_=tiny(l1,True);B,w2,hb=tiny(l2,True)
+            P={(a+(14-w1)//2,b) for a,b in A}|{(a+(14-w2)//2,b+6) for a,b in B}
+            w=14;h=max(b for _,b in P)+1
+            ox=0;oy=(16-h)//2
+            for a,b in P:sprset(k,ox+a+1,oy+b+1,3)
+            for a,b in P:sprset(k,ox+a,oy+b,2)
+            return
         else:
             P,w=ph.layout(t);ys=[b for _,b in P];y0=min(ys);P={(a,b-y0) for a,b in P};h=max(b for _,b in P)+1
         ox=14-w if k!=7 else 14-w;oy=(16-h)//2
