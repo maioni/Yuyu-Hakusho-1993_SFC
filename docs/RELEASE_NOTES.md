@@ -171,3 +171,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.50
 - Revertido o bloco extra de sprites (v0.48/0.49 corrompia rostos/telas: a VRAM 0x20-0x3f não é livre). Mantido só o gancho de OAM (caixa do 4º com metade direita em branco) e CAPTAIN/CAPITÃO em linha única; PT: número no sprite esquerdo e º no direito.
+
+## v0.51
+- PT: falas longas encurtadas (Risho "Boneco de Barro!!", Genkai "Purifica e Julga!!") — estouravam a caixa (limite ~28 caracteres). Busca do gancho de OAM limitada às 10 primeiras entradas (menos custo no NMI).
