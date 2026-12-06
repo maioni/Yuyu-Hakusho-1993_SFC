@@ -156,3 +156,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.45
 - EN: ordinais 1st/2nd/3rd/4th (placas e caixas azuis); texto centralizado nas caixas (EN e PT), CAPTAIN/CAPITÃO centralizados.
+
+## v0.46
+- PT: na tela de ordem o T de time vem antes do nome ("T Zeru"): nomes deslocados 2 colunas e T movido (patch no codigo da tela, tools/patch_tpos.py).
