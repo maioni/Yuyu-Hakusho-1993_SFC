@@ -128,3 +128,7 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 ## ptBR v0.37 / enUS v0.38
 - Risho: "Mad Door" era erro de romanização de マッドドール (Mud Doll) -> "Mud Doll" / "Boneco de Barro"; "Armadura de Argila".
 - Genkai: 光! 浄!! 裁!!! (Kōjōsai) agora fiel aos três gritos: "Light! Purify! Judge!!!" / "Luz! Purifica! Julga!!!".
+
+## ptBR v0.38 / enUS v0.39
+- Telas de som/teclas: letras com contorno escuro como no original; texto maior (escala automatica) em ESTEREO/MONO/NORMAL/GRAVE/MEDIO/AGUDO.
+- Teclas ptBR em duas linhas: DEFESA ALTA / DEFESA BAIXA, SOCO FORTE / SOCO FRACO (FORT/FRAC/BAIX abreviados por falta de espaco); mapeamento forte/fraco corrigido (topo=forte, esquerda=fraco).

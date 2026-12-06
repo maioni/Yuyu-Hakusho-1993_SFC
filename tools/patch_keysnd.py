@@ -18,6 +18,21 @@ def big(t):
         x0=min(a for a,_ in pts);x1=max(a for a,_ in pts)
         P|={(x+a-x0,b) for a,b in pts};x+=x1-x0+2
     return P,x-1
+def bigs(t,sc):
+    if sc>=1:return big(t)
+    from PIL import Image
+    P=set();x=0
+    for ch in t:
+        if ch==' ':x+=3;continue
+        rows=[[255 if (r>>(7-i))&1 else 0 for i in range(8)] for r in G[ch]]
+        im=Image.new('L',(8,16));im.putdata([v for r in rows for v in r])
+        w2=max(2,round(8*sc));h2=max(5,round(16*sc))
+        im=im.resize((w2,h2),Image.BOX).point(lambda v:255 if v>=110 else 0)
+        pts={(a,b) for a in range(w2) for b in range(h2) if im.getpixel((a,b))}
+        if not pts:continue
+        x0=min(a for a,_ in pts);x1=max(a for a,_ in pts)
+        P|={(x+a-x0,b) for a,b in pts};x+=x1-x0+2
+    return P,x-1
 def tiny(t):
     P=set();x=0
     for ch in t:
@@ -53,10 +68,10 @@ LABELS=[
  (KEY,[[8,10]],5,3,{'enUS':('HIGH','BLK'),'ptBR':('ALTA','DEF')},'h2'),
  (KEY,[[12]],5,3,{'enUS':('LOW',),'ptBR':('BAIX',)},'h1'),
  # teclas (rosa)
- (KEY,[[0x4a,0x4c]],14,3,{'enUS':('HVY^','FIST'),'ptBR':('FOR^','SOCO')},'h2'),
- (KEY,[[0x4e]],14,3,{'enUS':('HVYv',),'ptBR':('FORv',)},'h1'),
- (KEY,[[0x44,0x46]],14,3,{'enUS':('LGT^','FIST'),'ptBR':('FRA^','SOCO')},'h2'),
- (KEY,[[0x48]],14,3,{'enUS':('LGTv',),'ptBR':('FRAv',)},'h1'),
+ (KEY,[[0x4a,0x4c]],14,3,{'enUS':('HVYv','FIST'),'ptBR':('FORv','SOCO')},'h2'),
+ (KEY,[[0x4e]],14,3,{'enUS':('LGTv',),'ptBR':('FRAv',)},'h1'),
+ (KEY,[[0x44,0x46]],14,3,{'enUS':('HVY^','FIST'),'ptBR':('FOR^','SOCO')},'h2'),
+ (KEY,[[0x48]],14,3,{'enUS':('LGT^',),'ptBR':('FRA^',)},'h1'),
  # rotulos de tecnica / espirito / pulo (2 sprites: palavra + numero)
  (KEY,[[0x22]],8,3,{'enUS':'TEC','ptBR':'TEC'},'h'),
  (KEY,[[0x2a]],11,3,{'enUS':'MP','ptBR':'MP'},'h'),
@@ -70,6 +85,16 @@ LABELS=[
  (KEY,[[0x60],[0x62]],11,1,{'enUS':'BACK','ptBR':'VOLTAR'},'v'),
  (KEY,[[0x64],[0x66]],11,1,{'enUS':'END','ptBR':'FIM'},'v'),
 ]
+# PT: ordem natural (substantivo + adjetivo) em duas linhas; a 1a linha e comum e atravessa as duas metades (a direita e compartilhada)
+PT2={8:('DEFESA','ALTA',''),12:('DEFESA','BAIX',''),0x44:('SOCO','FORT','^'),0x48:('SOCO','FRAC','^'),0x4a:('SOCO','FORT','v'),0x4e:('SOCO','FRAC','v')}
+def line_pts(t,x0,y0):
+    P=set();x=x0
+    for ch in t:
+        for b in range(5):
+            for a in range(3):
+                if TINY[ch][b][a]:P.add((x+a,y0+b))
+        x+=4
+    return P
 def main():
     rom=bytearray(open(sys.argv[1],'rb').read());lang=sys.argv[2]
     blocks={}
@@ -94,19 +119,40 @@ def main():
                     for dx in range(2):
                         for y in range(8):
                             for x in range(8):loc[(gx*16+dx*8+x,gy*16+dy*8+y)]=(k+dx+dy*16,x,y)
+        from collections import Counter
+        cnt=Counter(getpx(d,tt,px,py) for (x,y),(tt,px,py) in loc.items() if 0<x<Wd-1 and 0<y<H-1)
+        for v in (bg,ink):cnt.pop(v,None)
+        OL=cnt.most_common(1)[0][0] if cnt else None
+        if blk==SND and grid[0][0] in OUTLINE:OL=OUTLINE[grid[0][0]]
+        def with_ol(pts):
+            if OL is None:return set()
+            return {(a+dx,b+dy) for (a,b) in pts for dx in(-1,0,1) for dy in(-1,0,1)}-pts
         t=txt[lang]
+        if lang=='ptBR' and blk==KEY and grid[0][0] in PT2:
+            l1,l2,ar=PT2[grid[0][0]]
+            nsp=len(grid[0])
+            pts=line_pts(l1,5 if ar else 1,3)|line_pts(l2,1,9)|(line_pts(ar,1,3) if ar else set())
+            ol2=with_ol(pts)
+            for (x,y),(tt,px,py) in loc.items():
+                if x==0 or y==0 or y==H-1 or (nsp==2 and x==31):continue
+                setpx(d,tt,px,py,ink if (x,y) in pts else (OL if (x,y) in ol2 else bg))
+            continue
         if mode in ('h','c','v'):
             if mode=='h':
                 P,w,h=big(t) if False else (None,0,0)
                 Pb,wb,hb=norm(big(t)[0]);Pt,wt,ht=norm(tiny(t)[0])
                 inner=Wd-4
-                if wb<=inner:P,w,h=Pb,wb,hb
-                else:P,w,h=Pt,wt,ht
+                P,w,h=Pt,wt,ht
+                for sc in (1,0.9,0.8,0.72,0.65,0.6,0.55,0.5):
+                    Pb,wb,hb=norm(bigs(t,sc)[0])
+                    if wb<=inner:P,w,h=Pb,wb,hb;break
                 assert w<=inner+2,(t,w,inner)
                 ox=(Wd-w)//2;oy=(H-h)//2
                 pts={(ox+a,oy+b) for a,b in P}
                 olp=set()
-                if (blk==SND and grid[0][0] in OUTLINE) or (blk==KEY and grid[0][0] in (0,4)):
+                if OL is not None:
+                    olp=with_ol(pts)
+                if False:
                     for (a,b) in pts:
                         for dy in(-1,0,1):
                             for dx in(-1,0,1):
@@ -123,6 +169,7 @@ def main():
                     for b in range(5):
                         for a in range(3):
                             if TINY[ch][b][a]:pts.add((6+a,y0+i*(ch_h+gap)+b))
+                olp=with_ol(pts)
             for (x,y),(tt,px,py) in loc.items():
                 if x==0 or y==0 or (x==Wd-1 and not (blk==KEY and grid[0][0] in (0x22,0x2a))) or y==H-1:continue
                 o=getpx(d,tt,px,py)
@@ -130,8 +177,8 @@ def main():
                     cb,ch_=CIRC[grid[0][0]]
                     if o not in (cb,ink,ch_):continue
                     setpx(d,tt,px,py,ink if (x,y) in pts else cb);continue
-                if mode=='h' and (x,y) in olp:
-                    setpx(d,tt,px,py,OUTLINE[grid[0][0]]);continue
+                if mode in ('h','v') and (x,y) in olp and (x,y) not in pts:
+                    setpx(d,tt,px,py,OL);continue
                 setpx(d,tt,px,py,ink if (x,y) in pts else bg)
         else:
             # h2: duas metades (esq: 16 px com o anel esq.; dir: 16 px com o anel dir.); h1: so a metade esquerda (a direita e compartilhada)
@@ -139,13 +186,13 @@ def main():
             for pi,s in enumerate(parts):
                 P,w,h=norm(tiny(s)[0]);assert w<=15,(s,w)
                 ox=pi*16+max((16-w)//2,1 if pi==0 else 0);oy=(H-h)//2
-                pts={(ox+a,oy+b) for a,b in P}
+                pts={(ox+a,oy+b) for a,b in P};olh=with_ol(pts)
                 for x in range(pi*16,pi*16+16):
                     for y in range(16):
                         if (x,y) not in loc:continue
                         if y==0 or y==15 or (pi==0 and x==0) or (mode=='h2' and pi==1 and x==31):continue
                         tt,px,py=loc[(x,y)]
-                        setpx(d,tt,px,py,ink if (x,y) in pts else bg)
+                        setpx(d,tt,px,py,ink if (x,y) in pts else (OL if (x,y) in olh else bg))
     for off,(d,osz) in blocks.items():
         e=lzp.enc(bytes(d));print(hex(off),len(e),'/',osz)
         if len(e)>osz:raise SystemExit('bloco %x maior'%off)
