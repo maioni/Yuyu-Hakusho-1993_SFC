@@ -209,8 +209,8 @@ def encode_page(i,n,pg,text,state):
     spd1=speed[2] if speed else state.get('enspd') or max(2,spd0//2)
     # a digitacao nao pode demorar mais que a do japones (a cena tem tempo fixo): acelera se preciso
     nall=sum(len(l) for l in lines)
-    if nall*spd1>njp*spd0 and njp:
-        spd1=max(1,(njp*spd0)//nall);speed=bytes([0xf,1,spd1])
+    if nall*spd1*2>njp*spd0 and njp:
+        spd1=max(1,(njp*spd0)//(2*nall));speed=bytes([0xf,1,spd1])
     state['enspd']=spd1
     floor=wjp+njp*spd0-nall*spd1
     # divide em telas de 4 linhas
