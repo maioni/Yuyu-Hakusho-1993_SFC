@@ -133,19 +133,20 @@ for ch in need:
 # ---------- codificacao
 def enc_chars(s):
     return bytes(cmap[c] for c in s)
-def wrap(text,indent):
+def wrap(text,indent,startcol=0):
     """quebra por palavras; devolve lista de linhas (str). indent: colunas de recuo nas linhas seguintes"""
     words=text.split(' ')
+    if text.startswith(' '):words=[' '+text[1:].split(' ')[0]]+text[1:].split(' ')[1:]
     lines=[];cur=''
     for w in words:
-        width=COLS if not lines else COLS-indent
+        width=COLS-startcol if not lines else COLS-indent
         cand=w if not cur else cur+' '+w
         if len(cand)<=width:cur=cand
         else:
             if cur:lines.append(cur)
             cur=w
-            while len(cur)>(COLS if not lines else COLS-indent):
-                wd=COLS if not lines else COLS-indent
+            while len(cur)>(COLS-startcol if not lines else COLS-indent):
+                wd=COLS-startcol if not lines else COLS-indent
                 lines.append(cur[:wd]);cur=cur[wd:]
     lines.append(cur)
     return lines
@@ -199,7 +200,8 @@ def encode_page(i,n,pg,text,state):
     if state.get('midline') and state['lines']>0 and not m and text[:1] not in ' "' and state.get('last')!=' ':
         text=' '+text  # continuacao na mesma linha: separa da pagina anterior
     state['last']=text[-1:]
-    lines=wrap(text,indent)
+    sc=state.get('col',0) if (state.get('midline') and state['lines']>0 and not m) else 0
+    lines=wrap(text,indent,sc)
     # duracao da pagina original (esperas + digitacao): a traducao nunca fica mais rapida que o japones
     spd0=state.get('jpspd',4);njp=0;wjp=0
     for u in us:
@@ -236,6 +238,7 @@ def encode_page(i,n,pg,text,state):
             out+=delay_bytes(nch,floor)
             for c in others:out+=c
             out+=term
+            state['col']=len(ch[-1])+(indent if len(ch)>1 and ci==0 else 0)+(state.get('col',0) if (len(ch)==1 and ci==0 and sc) else 0)
             state['midline']=(term[0]!=1 and not any(c[0]==4 for c in others))
             if term[0]==1:state['lines']=0
             else:state['lines']+=len(ch)
