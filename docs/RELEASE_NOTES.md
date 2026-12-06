@@ -136,3 +136,7 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 ## ptBR v0.39
 - Rotulo SENHA da tela de senha: 7 px de altura, largura e centro como o PASSWORD original, com sombra vermelha.
 - Teclas: primeira linha dos rotulos de duas linhas centralizada.
+
+## ptBR v0.40 / enUS v0.40
+- enUS teclas em duas linhas: HIGH/GUARD, LOW/GUARD, HVY^/PUNCH, LGT^/PUNCH (botao da direita agora BLOCK).
+- Tela de som: rotulos de tom (NORM/BASS/MID/TREB; NORM/GRAVE/MEDIO/AGUDO) e MODO com a mesma altura de fonte.
