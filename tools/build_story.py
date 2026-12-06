@@ -196,6 +196,9 @@ def encode_page(i,n,pg,text,state):
     others=[b'\x04']*nl+others
     m=SPEAKER.match(text)
     indent=1 if m else 0
+    if state.get('midline') and state['lines']>0 and not m and text[:1] not in ' "' and state.get('last')!=' ':
+        text=' '+text  # continuacao na mesma linha: separa da pagina anterior
+    state['last']=text[-1:]
     lines=wrap(text,indent)
     # duracao da pagina original (esperas + digitacao): a traducao nunca fica mais rapida que o japones
     spd0=state.get('jpspd',4);njp=0;wjp=0
@@ -233,6 +236,7 @@ def encode_page(i,n,pg,text,state):
             out+=delay_bytes(nch,floor)
             for c in others:out+=c
             out+=term
+            state['midline']=(term[0]!=1 and not any(c[0]==4 for c in others))
             if term[0]==1:state['lines']=0
             else:state['lines']+=len(ch)
     stats['pages']+=1
