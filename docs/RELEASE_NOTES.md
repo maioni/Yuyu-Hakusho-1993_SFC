@@ -153,3 +153,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.44
 - PT: "Espada das Chamas Negras" (nome longo estourava a caixa no golpe do Hiei).
+
+## v0.45
+- EN: ordinais 1st/2nd/3rd/4th (placas e caixas azuis); texto centralizado nas caixas (EN e PT), CAPTAIN/CAPITÃO centralizados.

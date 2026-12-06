@@ -31,6 +31,19 @@ def tiny(text,narrow_i=False):
         if ch=='Ã':P|={(x+1,0),(x+2,0)}
         x+=4
     return P,x-1,(6 if til else 5)
+
+SUP={'s':['.##','.#.','##.'],'t':['.#.','###','.#.','.##'],'n':['##.','#.#','#.#'],'d':['..#','.##','#.#','.##'],'r':['.##','#..','#..'],'h':['#..','##.','#.#','#.#']}
+def ordEN(k):
+    """k=1..4: digito grande + sufixo (st nd rd th) sobrescrito em fonte 3x4"""
+    P,w=ph.glyph(str(k))
+    ys=[b for _,b in P];top=min(ys);x=w+1
+    for ch in ('st','nd','rd','th')[k-1]:
+        rows=SUP[ch]
+        for b,r in enumerate(rows):
+            for a,c in enumerate(r):
+                if c=='#':P.add((x+a,top+b+(4-len(rows)) if len(rows)<4 else top+b))
+        x+=4
+    return P,x-1
 CAPW={'enUS':'CAPTAIN','ptBR':'CAPITÃO'}
 def getpx(d,t,x,y):
     b=d[t*32:t*32+32];return sum((((b[y*2+o]>>(7-x))&1)<<pl) for pl,o in enumerate((0,1,16,17)))
@@ -59,7 +72,10 @@ def main():
             for a,b in P:
                 X=a+ox;Y=b+oy;g_=g[X//16];t=SP[g_][(Y//8)*2+(X%16)//8];setpx(d,t,X%8,Y%8,2)
             continue
-        for ch in txt[gi]:
+        if lang=='enUS' and gi<4:
+            P,w=ordEN(gi+1);x=w+1
+        else:
+          for ch in txt[gi]:
             p,w=ph.glyph(ch)
             if gi<4 and ch not in 'ºª':p=p|{(a+1,b) for a,b in p};w+=1
             P|={(x+a,b) for a,b in p};x+=w+1
@@ -92,18 +108,20 @@ def boxes(rom):
         if t=='CAP':
             lang=sys.argv[2];l1,l2=('CAP','TAIN') if lang=='enUS' else ('CAPI','TÃO')
             A,w1,_=tiny(l1,True);B,w2,hb=tiny(l2,True)
-            P={(a+(14-w1)//2,b) for a,b in A}|{(a+(14-w2)//2,b+6) for a,b in B}
+            P={(a+(14-w1)//2+(1 if w1%2==0 else 0),b) for a,b in A}|{(a+(14-w2)//2+(1 if w2%2==0 else 0),b+6) for a,b in B}
             w=14;h=max(b for _,b in P)+1
             ox=0;oy=(16-h)//2
             for a,b in P:sprset(k,ox+a+1,oy+b+1,3)
             for a,b in P:sprset(k,ox+a,oy+b,2)
             return
         else:
-            P,w=ph.layout(t);ys=[b for _,b in P];y0=min(ys);P={(a,b-y0) for a,b in P};h=max(b for _,b in P)+1
-        ox=14-w if k!=7 else 14-w;oy=(16-h)//2
+            if t in('1st','2nd','3rd','4th'):P,w=ordEN(int(t[0]))
+            else:P,w=ph.layout(t)
+            ys=[b for _,b in P];y0=min(ys);P={(a,b-y0) for a,b in P};h=max(b for _,b in P)+1
+        ox=1+(15-(w+1))//2;oy=(16-h)//2
         for a,b in P:sprset(k,ox+a+1,oy+b+1,3)
         for a,b in P:sprset(k,ox+a,oy+b,2)
-    O=['1º','2º','3º','4º'] if sys.argv[2]=='ptBR' else ['1','2','3','4']
+    O=['1º','2º','3º','4º'] if sys.argv[2]=='ptBR' else ['1st','2nd','3rd','4th']
     for k,t in ((0,O[0]),(2,O[1]),(3,O[2]),(5,O[3]),(7,'CAP')):text(k,t)
     e=lzp.enc(bytes(d));print('boxes',len(e),'/',sz);assert len(e)<=sz
     rom[OFFB:OFFB+sz]=lzp.pad(e,sz)
