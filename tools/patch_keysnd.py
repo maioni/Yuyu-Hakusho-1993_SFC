@@ -88,6 +88,9 @@ LABELS=[
 # PT: ordem natural (substantivo + adjetivo) em duas linhas; a 1a linha e comum e atravessa as duas metades (a direita e compartilhada)
 PT2={8:('DEFESA','ALTA',''),12:('DEFESA','BAIX',''),0x44:('SOCO','FORT','^'),0x48:('SOCO','FRAC','^'),0x4a:('SOCO','FORT','v'),0x4e:('SOCO','FRAC','v')}
 EN2={8:('HIGH','GUARD',''),12:('LOW','GUARD',''),0x44:('HVY','PUNCH','^'),0x48:('LGT','PUNCH','^'),0x4a:('HVY','PUNCH','v'),0x4e:('LGT','PUNCH','v')}
+def tri(ar,x,y):
+    R=['..#..','.###.','#####'] if ar=='^' else ['#####','.###.','..#..']
+    return {(x+a,y+b) for b,r in enumerate(R) for a,c in enumerate(r) if c=='#'}
 def line_pts(t,x0,y0):
     P=set();x=x0
     for ch in t:
@@ -133,14 +136,14 @@ def main():
             nsp=len(grid[0])
             if lang=='ptBR':
                 l1,l2,ar=PT2[grid[0][0]]
-                w1=len(l1)*4-1+(4 if ar else 0);x1=max((32-w1)//2,1)
+                w1=len(l1)*4-1+(6 if ar else 0);x1=max((32-w1)//2,1)
                 w2=len(l2)*4-1;x2=max((16-w2)//2,1)
-                pts=line_pts(l1,x1+(4 if ar else 0),3)|line_pts(l2,x2,9)|(line_pts(ar,x1,3) if ar else set())
+                pts=line_pts(l1,x1+(6 if ar else 0),3)|line_pts(l2,x2,9)|(tri(ar,x1,4) if ar else set())
             else:
                 var,com,ar=EN2[grid[0][0]]
-                wv=len(var)*4-1+(4 if ar else 0);xv=max((16-wv)//2,1)
+                wv=len(var)*4-1;xv=max((16-wv)//2,1)
                 wc=len(com)*4-1;xc=max((32-wc)//2,1)
-                pts=line_pts(var,xv,3)|(line_pts(ar,xv+len(var)*4,3) if ar else set())|line_pts(com,xc,9)
+                pts=line_pts(var,xv,3)|(tri(ar,18,4) if ar else set())|line_pts(com,xc,9)
             ol2=with_ol(pts)
             for (x,y),(tt,px,py) in loc.items():
                 if x==0 or y==0 or y==H-1 or (nsp==2 and x==31):continue
@@ -150,13 +153,13 @@ def main():
             if mode=='h':
                 P,w,h=big(t) if False else (None,0,0)
                 Pb,wb,hb=norm(big(t)[0]);Pt,wt,ht=norm(tiny(t)[0])
-                inner=Wd-4
+                inner=15 if (blk==KEY and grid[0][0] in (0x22,0x2a)) else Wd-4
                 P,w,h=Pt,wt,ht
-                GS={'enUS':{'tone':1,'ster':1},'ptBR':{'tone':0.9,'ster':0.9}}[lang]
+                GS={'enUS':{'tone':0.9,'ster':1},'ptBR':{'tone':0.85,'ster':0.9}}[lang]
                 grp='tone' if grid[0][0] in (0xa8,0xac,0xc0,0xcc) else ('ster' if grid[0][0] in (0x80,0x86) else None)
                 for sc in ((GS[grp],) if (blk==SND and grp) else ()):
                     Pb,wb,hb=norm(bigs(t,sc)[0]);P,w,h=Pb,wb,hb
-                for sc in () if (blk==SND and grp) else (1,0.9,0.8,0.72,0.65,0.6,0.55,0.5):
+                for sc in () if (blk==SND and grp) else (1,0.9,0.85,0.8,0.75,0.7,0.65,0.6,0.55,0.5):
                     Pb,wb,hb=norm(bigs(t,sc)[0])
                     if wb<=inner:P,w,h=Pb,wb,hb;break
                 assert w<=inner+2,(t,w,inner)
