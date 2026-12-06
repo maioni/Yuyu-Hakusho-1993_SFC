@@ -174,3 +174,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.51
 - PT: falas longas encurtadas (Risho "Boneco de Barro!!", Genkai "Purifica e Julga!!") — estouravam a caixa (limite ~28 caracteres). Busca do gancho de OAM limitada às 10 primeiras entradas (menos custo no NMI).
+
+## v0.52
+- PT Genkai (Kou Jou Sai): cântico progressivo restaurado: "Luz!" / "Luz! Pureza!!" / "Luz! Pureza! Juízo!" (cabe na caixa).
