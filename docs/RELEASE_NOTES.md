@@ -165,3 +165,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.48
 - Caixas azuis da ordem: texto centralizado nas DUAS metades (1º…4º / 1st…4th e CAPTAIN/CAPITÃO). Bloco extra de 8 sprites (VRAM 0x20-0x3f) + gancho de OAM que detecta a tela só pelos tiles (o Y da caixa do capitão varia entre telas).
+
+## v0.49
+- Gancho de OAM agora PROCURA a sequência de tiles das caixas no buffer (o índice de OAM varia: na tela "Ordem definida" não há marcadores O/X, então as caixas começam antes).
