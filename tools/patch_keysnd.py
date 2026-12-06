@@ -131,7 +131,10 @@ def main():
         if lang=='ptBR' and blk==KEY and grid[0][0] in PT2:
             l1,l2,ar=PT2[grid[0][0]]
             nsp=len(grid[0])
-            pts=line_pts(l1,5 if ar else 1,3)|line_pts(l2,1,9)|(line_pts(ar,1,3) if ar else set())
+            w1=len(l1)*4-1+(4 if ar else 0);x1=(32-w1)//2
+            x1=max(x1,1)
+            w2=len(l2)*4-1;x2=max((16-w2)//2,1)
+            pts=line_pts(l1,x1+(4 if ar else 0),3)|line_pts(l2,x2,9)|(line_pts(ar,x1,3) if ar else set())
             ol2=with_ol(pts)
             for (x,y),(tt,px,py) in loc.items():
                 if x==0 or y==0 or y==H-1 or (nsp==2 and x==31):continue

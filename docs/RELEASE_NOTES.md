@@ -132,3 +132,7 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 ## ptBR v0.38 / enUS v0.39
 - Telas de som/teclas: letras com contorno escuro como no original; texto maior (escala automatica) em ESTEREO/MONO/NORMAL/GRAVE/MEDIO/AGUDO.
 - Teclas ptBR em duas linhas: DEFESA ALTA / DEFESA BAIXA, SOCO FORTE / SOCO FRACO (FORT/FRAC/BAIX abreviados por falta de espaco); mapeamento forte/fraco corrigido (topo=forte, esquerda=fraco).
+
+## ptBR v0.39
+- Rotulo SENHA da tela de senha: 7 px de altura, largura e centro como o PASSWORD original, com sombra vermelha.
+- Teclas: primeira linha dos rotulos de duas linhas centralizada.

@@ -34,9 +34,13 @@ def build(d,text):
         bgv=max(cand,key=cand.get)
         for x in range(C0,C1+1):
             if (x,y) in G and G[(x,y)] in LET:G[(x,y)]=bgv
-    bf.XSCAP=0.8;bf.CAPAIR=2;bf.BRUSH2=True;bf.YS=0.82
+    bf.XSCAP=float(os.environ.get('PWXS',1.0));bf.CAPAIR=2;bf.BRUSH2=True;bf.YS=float(os.environ.get('PWYS',0.64))
     P,tw=layout(text,1,2)
-    ys=[y for _,y in P];top=min(ys);ox=(C0+C1-tw)//2-1;oy=R0-top
+    ys=[y for _,y in P];top=min(ys);ox=35-tw//2;oy=R0-top
+    PS_={(ox+px,oy+py) for px,py in P}
+    for (qx,qy) in PS_:
+        for q in ((qx,qy+1),(qx+1,qy+1)):
+            if q in G and q not in PS_:G[q]=5
     for (px,py) in P:
         q=(ox+px,oy+py)
         if q in G:G[q]=10 if py-top in (3,4) else 9
