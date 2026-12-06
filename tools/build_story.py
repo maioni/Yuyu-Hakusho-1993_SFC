@@ -151,7 +151,7 @@ def wrap(text,indent,startcol=0):
     lines.append(cur)
     return lines
 def delay_bytes(nchars,floor=0):
-    frames=max(30+3*nchars,floor)
+    frames=max(30+3*nchars,floor) if not os.environ.get('EXACT') else max(floor,1)
     out=bytearray()
     while frames>0:
         d=min(frames,255);out+=bytes([6,d]);frames-=d
@@ -281,7 +281,7 @@ for i in range(NSC):
         POFF[(i,n)]=len(b)
         if i==57 and n>=71:
             b+=story.serialize([('C',u[1]) if u[0]=='C' else None for u in pg]) if False else b''
-        if (i,n) in spec:b+=encode_page(i,n,pg,spec[(i,n)],state)
+        if (i,n) in spec and str(i) not in os.environ.get('SKIP','').split(','):b+=encode_page(i,n,pg,spec[(i,n)],state)
         elif (i,n) in credit:b+=encode_credit(i,n,pg,credit[(i,n)])
         else:
             for u in pg:
