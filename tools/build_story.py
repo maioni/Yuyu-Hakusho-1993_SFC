@@ -198,15 +198,21 @@ def encode_page(i,n,pg,text,state):
     indent=1 if m else 0
     lines=wrap(text,indent)
     # duracao da pagina original (esperas + digitacao): a traducao nunca fica mais rapida que o japones
-    spd0=4;njp=0;wjp=0
+    spd0=state.get('jpspd',4);njp=0;wjp=0
     for u in us:
         if u[0]=='T':njp+=sum(1 for k in u[1] if k[0]=='G')
         elif u[0]=='C':
             c=u[1]
             if c[0]==6:wjp+=c[1]
             elif c[0]==0xf and c[1]==1:spd0=c[2]
-    spd1=speed[2] if speed else max(2,spd0//2)
-    floor=wjp+njp*spd0-sum(len(l) for l in lines)*spd1
+    state['jpspd']=spd0
+    spd1=speed[2] if speed else state.get('enspd') or max(2,spd0//2)
+    # a digitacao nao pode demorar mais que a do japones (a cena tem tempo fixo): acelera se preciso
+    nall=sum(len(l) for l in lines)
+    if nall*spd1>njp*spd0 and njp:
+        spd1=max(1,(njp*spd0)//nall);speed=bytes([0xf,1,spd1])
+    state['enspd']=spd1
+    floor=wjp+njp*spd0-nall*spd1
     # divide em telas de 4 linhas
     chunks=[lines[k:k+4] for k in range(0,len(lines),4)]
     out=bytearray()
