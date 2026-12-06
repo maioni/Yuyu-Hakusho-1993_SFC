@@ -1,5 +1,10 @@
 # Release notes
 
+## v0.55
+- Corrigido: a cena do mar/ilha do capitulo 4 (senha YYXXABYA) podia ficar presa/lenta dependendo do tamanho do texto (observado no PT-BR v0.54). Causa: leituras acidentais do motor na area espelhada do banco $C1, onde o roteiro estava. Agora o roteiro fica no banco $FE (fim da ROM) e o banco $C1 espelha os dados originais do JP. Varredura de todos os capitulos (JP/EN/PT) conferida.
+- Quando o mesmo personagem continua falando na mesma linha, o nome nao se repete mais (ex.: Yusuke: "Voces..." "Certo, conto com voces!!").
+- Creditos: Shuichi Sakurazaki, Beautiful Technician Gabu, Ooosugi, Koujimaro.
+
 ## v0.54
 - Encerramento: nomes do elenco longos (Toshiyuki Morikawa, Kappei Yamaguchi etc.) nao quebram mais a linha (recuo ajustado).
 - Equipe: nomes em kanji romanizados (Shuichi Sakurazaki, Pierre Naka-3, Pierre Naka (Elder Bro), Beautiful Technician Gabu, Koujimaro, Seion Studio). Nomes ja em letras latinas do original mantidos.

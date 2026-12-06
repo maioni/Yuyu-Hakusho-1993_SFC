@@ -12,6 +12,8 @@ BASE=0x60000
 SCRIPT_END=0x65664            # depois disso vem codigo do motor: nao mexer
 FREE2=(0x677C4,0x68000)       # area livre no fim do banco
 NB=0x200000
+SB=0x3E8000                 # roteiro no banco $FE: arquivo SB+ptr (ptr>=0x8000 -> 0x3F0000...)
+BANK_SCRIPT=0xFE
 FONT_ROM=NB+0x6000            # fonte do modo historia ($C0:E000)
 COLS=27
 LANG=sys.argv[3] if len(sys.argv)>3 else 'en'
@@ -196,6 +198,11 @@ def encode_page(i,n,pg,text,state):
     while nl<len(tk) and tk[-1-nl][0]=='NL':nl+=1
     others=[b'\x04']*nl+others
     m=SPEAKER.match(text)
+    if m:
+        # mesmo falante continuando na mesma linha (pagina anterior nao limpou a janela): nao repete o nome
+        if state.get('midline') and state['lines']>0 and m.group(1)==state.get('spk'):
+            text=' '+text[m.end():];m=None
+        else:state['spk']=m.group(1)
     indent=1 if m else 0
     if state.get('midline') and state['lines']>0 and not m and text[:1] not in ' "' and state.get('last')!=' ':
         text=' '+text  # continuacao na mesma linha: separa da pagina anterior
@@ -306,17 +313,21 @@ for a_ in SITES:
     k=rom[a_+1]
     if k not in tramp:
         tramp[k]=t
-        rom[t:t+5]=bytes([0xBF,k,0x00,0xC1,0x60]);t+=5   # LDA $C10000+k,X ; RTS
+        rom[t:t+5]=bytes([0xBF,k,0x00,BANK_SCRIPT,0x60]);t+=5   # LDA $FE0000+k,X ; RTS
     ad=tramp[k]-BASE+0x8000
     rom[a_:a_+3]=bytes([0x20,ad&255,ad>>8])               # JSR tramp
 LIM=0x10000
 pos=0x8000;ptrs=[]
 for i,b in enumerate(new):
     assert pos+len(b)<=LIM,'sem espaco para a cena %d (%d B, faltam %d)'%(i,len(b),pos+len(b)-LIM)
-    rom[0x200000+pos:0x200000+pos+len(b)]=b
+    rom[SB+pos:SB+pos+len(b)]=b
     ptrs.append(pos);pos+=len(b)
 json.dump({'%d.%d'%k:v for k,v in POFF.items()},open('/tmp/y93/poff_%s.json'%LANG,'w'))
-print('roteiro: %d B de %d B no banco $C1'%(pos-0x8000,LIM-0x8000),file=sys.stderr)
+# o banco $C1 volta a espelhar os dados do JP (a ROM original de 2 MB espelha o banco $01 ali); o motor tem leituras
+# acidentais nessa area (cena do mar/ilha) e com texto la o jogo trava dependendo do tamanho do roteiro
+for off in range(0x8000,0x10000):
+    if rom[0x200000+off]==0:rom[0x200000+off]=JP[off]
+print('roteiro: %d B de %d B no banco $FE'%(pos-0x8000,LIM-0x8000),file=sys.stderr)
 for i,pv in enumerate(ptrs):
     rom[story.TAB+2*i:story.TAB+2*i+2]=pv.to_bytes(2,'little')
 # ---------- saltos fixos do motor para a cena 57 (CAST/creditos): imediatos 16 bits LDA #xxxx ; STA $0D0E
