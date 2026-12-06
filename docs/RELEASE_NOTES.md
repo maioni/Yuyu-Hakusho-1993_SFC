@@ -177,3 +177,4 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.52
 - Genkai (Kou Jou Sai) em 3 falas: PT "Luz!" / "Purifica e Julga!!" / "Onda Refletora!!"; EN "Light!" / "Purify and Judge!!" / "Spirit Reflection!!" (3ª fala = nome do golpe, como na revisão do usuário).
+- EN: "Rise, Mud Doll!!" (a fala do Risho estourava a caixa). Varredura: nenhuma outra fala de batalha passa de 28 caracteres em PT/EN.
