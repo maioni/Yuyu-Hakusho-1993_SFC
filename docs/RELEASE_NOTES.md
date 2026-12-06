@@ -162,3 +162,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.47
 - CAPTAIN/CAPITÃO em UMA linha na caixa azul do capitão (usa as duas metades k7+k6). Gancho no NMI ($00:83C8 -> $FF:8000) troca o tile direito da caixa do 4º para o tile em branco, já que k6 era compartilhado (tools/patch_cap.py).
+
+## v0.48
+- Caixas azuis da ordem: texto centralizado nas DUAS metades (1º…4º / 1st…4th e CAPTAIN/CAPITÃO). Bloco extra de 8 sprites (VRAM 0x20-0x3f) + gancho de OAM que detecta a tela só pelos tiles (o Y da caixa do capitão varia entre telas).
