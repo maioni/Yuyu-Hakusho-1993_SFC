@@ -222,7 +222,7 @@ def encode_page(i,n,pg,text,state):
     chunks=[lines[k:k+4] for k in range(0,len(lines),4)]
     out=bytearray()
     # janela: se estoura 4 linhas, limpa antes
-    if state['lines'] and state['lines']+len(chunks[0])>4:
+    if state['lines'] and state['lines']+len(chunks[0])-(1 if sc else 0)>4:
         out+=bytes([1]);state['lines']=0
     for c in pre:out+=c
     if speed:out+=speed
