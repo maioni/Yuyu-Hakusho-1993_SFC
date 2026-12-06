@@ -2,7 +2,7 @@
 
 ## v0.54
 - Encerramento: nomes do elenco longos (Toshiyuki Morikawa, Kappei Yamaguchi etc.) nao quebram mais a linha (recuo ajustado).
-- Equipe: nomes em kanji romanizados (Shuichi Sakurazaki, Pierre Naka-3, Pierre Naka (Elder Bro), Beautiful Technician Gabu, Kojimaro, Seion Studio). Nomes ja em letras latinas do original mantidos.
+- Equipe: nomes em kanji romanizados (Shuichi Sakurazaki, Pierre Naka-3, Pierre Naka (Elder Bro), Beautiful Technician Gabu, Koujimaro, Seion Studio). Nomes ja em letras latinas do original mantidos.
 
 ## enUS v0.19 / ptBR v0.17
 - Tela de modo: placas ストーリー e フリー対戦 redesenhadas (HISTÓRIA / COMBATE LIVRE; STORY / FREE BATTLE) com a fonte pixel do Tokubetsu-hen (tools/patch_menus.py). OPTION ja estava em ingles. Barra do topo (texto) pendente.
