@@ -159,3 +159,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.46
 - PT: na tela de ordem o T de time vem antes do nome ("T Zeru"): nomes deslocados 2 colunas e T movido (patch no codigo da tela, tools/patch_tpos.py).
+
+## v0.47
+- CAPTAIN/CAPITÃO em UMA linha na caixa azul do capitão (usa as duas metades k7+k6). Gancho no NMI ($00:83C8 -> $FF:8000) troca o tile direito da caixa do 4º para o tile em branco, já que k6 era compartilhado (tools/patch_cap.py).

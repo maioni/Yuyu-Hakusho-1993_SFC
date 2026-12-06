@@ -106,13 +106,13 @@ def boxes(rom):
                 if 1<=y<=14 and (x>=1 if k not in (1,4,6) else x<=14):sprset(k,x,y,7)
     def text(k,t):
         if t=='CAP':
-            lang=sys.argv[2];l1,l2=('CAP','TAIN') if lang=='enUS' else ('CAPI','TÃO')
-            A,w1,_=tiny(l1,True);B,w2,hb=tiny(l2,True)
-            P={(a+(14-w1)//2+(1 if w1%2==0 else 0),b) for a,b in A}|{(a+(14-w2)//2+(1 if w2%2==0 else 0),b+6) for a,b in B}
-            w=14;h=max(b for _,b in P)+1
-            ox=0;oy=(16-h)//2
-            for a,b in P:sprset(k,ox+a+1,oy+b+1,3)
-            for a,b in P:sprset(k,ox+a,oy+b,2)
+            P,w,h=tiny(CAPW[sys.argv[2]])
+            ox=2;oy=(16-h)//2
+            for dx,dy,v in ((1,1,3),(0,0,2)):
+                for a,b in P:
+                    X=a+ox+dx;Y=oy+b+dy
+                    if X<16:sprset(7,X,Y,v)
+                    else:sprset(6,X-16,Y,v)
             return
         else:
             if t in('1st','2nd','3rd','4th'):P,w=ordEN(int(t[0]))
