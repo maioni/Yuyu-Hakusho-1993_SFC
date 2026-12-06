@@ -319,6 +319,23 @@ json.dump({'%d.%d'%k:v for k,v in POFF.items()},open('/tmp/y93/poff_%s.json'%LAN
 print('roteiro: %d B de %d B no banco $C1'%(pos-0x8000,LIM-0x8000),file=sys.stderr)
 for i,pv in enumerate(ptrs):
     rom[story.TAB+2*i:story.TAB+2*i+2]=pv.to_bytes(2,'little')
+# ---------- saltos fixos do motor para a cena 57 (CAST/creditos): imediatos 16 bits LDA #xxxx ; STA $0D0E
+def jp_page_at(i,joff):
+    o=0
+    for n,pg in enumerate(PAGES[i]):
+        if o==joff:return n
+        for u in pg:o+=len(u[1]) if u[0]=='C' else len(story.serialize(u[1]))
+    raise SystemExit('salto sem pagina: %d+%x'%(i,joff))
+JP57=jp_ptr57=None
+for jt,jj in ((0xCD37,0xCD37-0xCC40),(0xD50C,0xD50C-0xCC40)):
+    n57=jp_page_at(57,jj)
+    newv=ptrs[57]+POFF[(57,n57)]
+    pat=bytes([0xA9,jt&255,jt>>8,0x8D,0x0E,0x0D])
+    at=bytes(rom[0xF000:0x10000]).find(pat)
+    assert at>=0,hex(jt)
+    at+=0xF000
+    rom[at+1]=newv&255;rom[at+2]=newv>>8
+    print('salto cena 57: %04X -> %04X (pagina %d)'%(jt,newv,n57),file=sys.stderr)
 # ---------- fonte
 enc=lzp.enc(bytes(font))
 assert len(enc)<=0x2000
