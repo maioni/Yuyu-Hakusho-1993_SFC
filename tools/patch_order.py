@@ -125,27 +125,26 @@ def boxes(rom):
         for a,b in P:sprset(k,ox+a,oy+b,2)
     O=['1º','2º','3º','4º'] if sys.argv[2]=='ptBR' else ['1st','2nd','3rd','4th']
     for k,t in ((0,O[0]),(2,O[1]),(3,O[2]),(5,O[3]),(7,'CAP')):text(k,t)
+    if sys.argv[2]=='ptBR':
+        # esquerda: so o numero, encostado no meio da caixa; direita (k1,k4 compartilhados): o simbolo ordinal
+        for k,t in ((0,O[0]),(2,O[1]),(3,O[2]),(5,O[3])):
+            for y in range(16):
+                for x in range(16):
+                    if 1<=y<=14 and x>=1:sprset(k,x,y,7)
+            Pd,wd=ph.layout(t[0]);ys=[b for _,b in Pd];y0=min(ys);Pd={(a,b-y0) for a,b in Pd};h=max(b for _,b in Pd)+1
+            oy=(16-h)//2;ox=14-wd
+            for dx,dy,v in ((1,1,3),(0,0,2)):
+                for a,b in Pd:sprset(k,ox+a+dx,oy+b+dy,v)
+        Po,wo=ph.glyph('º');ytop=min(b for _,b in ph.layout('1')[0])
+        dh=max(b for _,b in ph.layout('1')[0])-ytop+1;oy=(16-dh)//2
+        for k in (1,4):
+            for y in range(16):
+                for x in range(16):
+                    if 1<=y<=14 and x<=14:sprset(k,x,y,7)
+            for dx,dy,v in ((1,1,3),(0,0,2)):
+                for a,b in Po:sprset(k,2+a+dx,oy+b+dy,v)
     e=lzp.enc(bytes(d));print('boxes',len(e),'/',sz);assert len(e)<=sz
     rom[OFFB:OFFB+sz]=lzp.pad(e,sz)
-    # ---- bloco extra (8 sprites E0..E7 -> tiles 0x20..0x3f): caixas 1..4 com texto centralizado nas DUAS metades
-    E=bytearray(1024)
-    def eset(k,x,y,v):setpx(E,2*k+(x//8)+(y//8)*16,x%8,y%8,v)
-    for i,t in enumerate(O):
-        kl,kr=2*i,2*i+1
-        for y in range(16):
-            for x in range(16):
-                eset(kl,x,y,baseL[y][x]);eset(kr,x,y,baseR[y][x])
-        if sys.argv[2]=='enUS':P,w=ordEN(i+1)
-        else:P,w=ph.layout(t)
-        ys=[b for _,b in P];y0=min(ys);P={(a,b-y0) for a,b in P};h=max(b for _,b in P)+1
-        ox=1+(30-(w+1))//2;oy=(16-h)//2
-        for dx,dy,v in ((1,1,3),(0,0,2)):
-            for a,b in P:
-                X=a+ox+dx;Y=oy+b+dy
-                eset(kl if X<16 else kr,X%16,Y,v)
-    ee=lzp.enc(bytes(E));print('extra',len(ee))
-    EXO=0x3f9000;assert not any(rom[EXO:EXO+len(ee)+8])
-    rom[EXO:EXO+len(ee)]=ee
 main_orig=main
 def main2():
     rom=bytearray(open(sys.argv[1],'rb').read())
