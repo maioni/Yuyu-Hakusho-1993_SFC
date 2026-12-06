@@ -150,3 +150,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## v0.43
 - "CAP" agora é CAPTAIN (EN) / CAPITÃO (PT) nas placas de ordem, caixas azuis e cabeçalhos de rodada (fonte 3x5; nas caixas em duas linhas).
+
+## v0.44
+- PT: "Espada das Chamas Negras" (nome longo estourava a caixa no golpe do Hiei).
