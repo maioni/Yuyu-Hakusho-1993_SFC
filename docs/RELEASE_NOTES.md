@@ -1,5 +1,8 @@
 # Release notes
 
+## v0.56
+- Corrigido: no encerramento, o Reigun de Yusuke no mar (gelo se espalhando) e o arco-iris nao apareciam nas versoes traduzidas. Causa: o leitor de sprites do motor ($8C:88F7) tinha sido desviado junto com o roteiro para o banco $FE e perdia os dados fixos do banco $0C. Agora so o interpretador de texto le o banco $FE.
+
 ## v0.55
 - Corrigido: a cena do mar/ilha do capitulo 4 (senha YYXXABYA) podia ficar presa/lenta dependendo do tamanho do texto (observado no PT-BR v0.54). Causa: leituras acidentais do motor na area espelhada do banco $C1, onde o roteiro estava. Agora o roteiro fica no banco $FE (fim da ROM) e o banco $C1 espelha os dados originais do JP. Varredura de todos os capitulos (JP/EN/PT) conferida.
 - Quando o mesmo personagem continua falando na mesma linha, o nome nao se repete mais (ex.: Yusuke: "Voces..." "Certo, conto com voces!!").
