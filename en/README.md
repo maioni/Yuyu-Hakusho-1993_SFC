@@ -1,4 +1,11 @@
-# Yū Yū Hakusho (SFC 1993) — enUS v0.4
+# Yū Yū Hakusho (SFC 1993) — enUS
+
+**English:** English patch folder. Current patch: `patch/YuYuHakusho1993_enUS_v1.0.ips` — apply it to the headerless Japanese ROM (MD5 7c1b4a78dca0a2cd3acd23b419213601). Rebuild with `sh tools/build_all.sh rom_jp.sfc out_dir`. Battle text is in `battle_en.tsv` (`{L}`/`{R}` = 「 」, `<<`/`>>` = 『 』, `{S}` = move label); the speech box fits about 28 fixed-width 8 px characters. See the root README and `docs/RELEASE_NOTES.md`.
+
+**Português:** pasta do patch em inglês. Patch atual: `patch/YuYuHakusho1993_enUS_v1.0.ips`, aplicado na ROM japonesa sem header. Abaixo, as notas técnicas originais (v0.4).
+
+---
+
 
 Primeira inserção de texto: mensagens de batalha (falas e nomes de golpes) em inglês, 291 das 291 strings.
 Aplique `patch/YuYuHakusho1993_enUS_v0.4.ips` na ROM JP original (MD5 7c1b4a78dca0a2cd3acd23b419213601, 2 MB, sem header).

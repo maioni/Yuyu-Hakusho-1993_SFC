@@ -35,18 +35,18 @@
 34	Yusuke {L}Take this!{R}
 35	Yusuke {L}Spirit Wave!!{R}
 36	Yusuke {L}Urah!{R}
-37	Yusuke {L}SPIRIT GUN!!!{R}
+37	Yusuke {L}Rei Gan!!!{R}
 38	Yusuke {L}SHOTGUN!!!{R}
 39	Yusuke {L}Seen worse!!{R}
 40	Yusuke {L}I won't lose!!{R}
-41	Kuwabara {L}Leadoff Sword!{R}
+41	{L}Batting Champ Sword!{R}
 42	Kuwabara {L}Nuooooh!!!{R}
 43	Kuwabara {L}Spirit Sword!{R}
 44	Kuwabara {L}Orya!{R}
 45	Kuwabara {L}Fly!!!{R}
 46	Kuwabara {L}Stretch!!{R}
 47	Kuwabara {L}Bend~!!{R}
-48	Kuwabara {L}Dual Blades!!{R}
+48	Kuwabara {L}Two-Sword Style!!{R}
 49	Kuwabara {L}Dooryaa!!{R}
 50	Kuwabara {L}I'm tough!!{R}
 51	Kuwabara {L}Sword, rise!{R}
@@ -54,7 +54,7 @@
 53	<<Love restores HP~!!>>
 54	<<Man-eater summoned!>>
 55	Kurama {L}Rose Whip!!{R}
-56	Kurama {L}Flower Dance!!{R}
+56	{L}Flower Dance in the Wind!!{R}
 57	<<Summoned a Mimosa!!>>
 58	Kurama {L}Rose has thorns{R}
 59	<<Shimaneki sprouts!>>
@@ -62,16 +62,16 @@
 61	Kurama {L}Heh..{R}
 62	Kurama {L}Haaa!!{R}
 63	Kurama {L}Hah!!{R}
-64	{S}Pollen of Dreams
+64	{S}Dream Flower Pollen
 65	{S}Rose Fragrance
-66	{S}Shimaneki Seed
+66	{S}Shimaneki Grass Seed
 67	Mimosa {L}Kill kill....!!{R}
 68	Hiei {L}Haa!{R}
 69	Hiei {L}Take this!!{R}
-70	Hiei {L}Jaou Flame Sword!{R}
+70	{L}Evil Flame Slaying Sword!{R}
 71	Hiei {L}Die..{R}
 72	Hiei {L}Black Dragon Wave!!{R}
-73	Hiei {L}Rengoku Flame!!{R}
+73	Hiei {L}Purgatory Scorch!!{R}
 74	Hiei {L}Afterimage..{R}
 75	Hiei {L}Fear my Jagan!!{R}
 76	Hiei {L}..Yukina..{R}
@@ -80,18 +80,18 @@
 79	Hiei {L}Hmph!{R}
 80	Hiei {L}Haaaah!{R}
 81	Hiei {L}Heh..{R}
-82	{S}Sword of the Darkness Flame
-83	<<16-hit slash!!!>>
+82	{S}Demon Sword
+83	<<16-Slash Combo!!!>>
 84	Hiei {L}Darkness Flame..{R}
 85	Genkai {L}Spirit Wave!!{R}
 86	Genkai {L}Haaaah!{R}
-87	Genkai {L}Mirror Reflect!{R}
+87	{L}Spirit Mirror Reflection!{R}
 88	Genkai {L}Spirit Gun!!{R}
 89	Genkai {L}Light!{R}
 90	Genkai {L}KATSU!!!{R}
 91	Genkai {L}Not to my taste{R}
-92	Genkai {L}Purify and Judge!!{R}
-93	Genkai {L}Spirit Reflection!!{R}
+92	Genkai {L}Light! Purify!!{R}
+93	{L}Light! Purify!! Judgment!{R}
 94	Genkai {L}Hmph!{R}
 95	Suzaku {L}Dark Secret Art!!{R}
 96	Suzaku {L}Dark Lightning!!{R}
@@ -114,10 +114,10 @@
 113	Rinku {L}Walkies~!{R}
 114	Rinku {L}Here goes!{R}
 115	Rinku {L}Shield Yo-Yo!!{R}
-116	Rinku {L}Big Wheel!!!{R}
-117	Rinku {L}Devil Yo-Yo!!{R}
+116	Rinku {L}Great Wheel!!!{R}
+117	Rinku {L}Demon Yo-Yo!!{R}
 118	Rinku {L}Take that!!!{R}
-119	Rinku {L}Double Yo-Yo!!!{R}
+119	Rinku {L}Twin Yo-Yo!!!{R}
 120	Rinku {L}Where ya aiming?{R}
 121	Rinku {L}Taa!!{R}
 122	Rinku {L}Heh heh!{R}
@@ -155,25 +155,25 @@
 154	{S}Booze Body Wrap
 155	Touya {L}Haaaa!{R}
 156	Touya {L}Die!!{R}
-157	Touya {L}Ice Body Freeze!!{R}
+157	{L}Cursed Ice: Frozen Body!!{R}
 158	Touya {L}Take this!!{R}
-159	Touya {L}Freeze Formation!!{R}
-160	Touya {L}Ice Wave!!{R}
-161	Touya {L}Ice Crystal Wall!!{R}
-162	Touya {L}Magic Flute Shot!!{R}
-163	Touya {L}Ice Sword!!{R}
+159	{L}Cursed Ice Formation!!{R}
+160	{L}Cursed Ice: Swift Wave!!{R}
+161	{L}Cursed Ice: Crystal Wall!!{R}
+162	{L}Demon Flute: Mist Shot!!{R}
+163	Touya {L}Cursed Ice Sword!!{R}
 164	Touya {L}Cool off.. I'll help{R}
 165	Touya {L}Hmph!{R}
 166	<<Icy aura spreads!!>>
 167	<<Floating on the wind!>>
 168	Jin {L}Mun!!{R}
-169	Jin {L}Blast Barrier!!{R}
+169	{L}Explosive Wind Barrier!!{R}
 170	Jin {L}Here I come~!{R}
-171	Jin {L}Shura Whirlwind!!{R}
+171	Jin {L}Shura Whirlwind Fist!!{R}
 172	Jin {L}Shura Whirlwind!!{R}
-173	Jin {L}Double Whirlwind!!!{R}
-174	Jin {L}Shura Gust Strike!!{R}
-175	Jin {L}Shura Gale Slash!!{R}
+173	{L}Double Whirlwind Fist!!!{R}
+174	{L}Shura Thrust Gale Strike!!{R}
+175	{L}Shura Raging Wind Slash!!{R}
 176	Jin {L}Haaaa!{R}
 177	Jin {L}I'm getting pumped!{R}
 178	Jin {L}Nice breeze, huh!{R}
@@ -197,12 +197,12 @@
 196	Risho {L}Finisher time!!{R}
 197	Shishi {L}Try this!!{R}
 198	Shishi {L}Take it!{R}
-199	Shishi {L}Grudge Barrier!!{R}
+199	{L}Grudge Binding Wall!!{R}
 200	{S}Feather Robe of Death
-201	Shishi {L}Demon Wail Chorus!!{R}
+201	Shishi {L}Hell Requiem!!{R}
 202	Shishi {L}Wailing Sword!{R}
-203	Shishi {L}Skull Burst Burial!{R}
-204	Shishi {L}Grudge Burst Curse!{R}
+203	Shishi {L}Skull Burial!{R}
+204	Shishi {L}Curse of Grudge!{R}
 205	Shishi {L}Taaah!{R}
 206	Shishi {L}I'll kill you!{R}
 207	Shishi {L}Here I come!!{R}
@@ -231,7 +231,7 @@
 230	{S}Hand Grenade
 231	{S}Flash Bomb
 232	{S}Underground Bomb
-233	{S}Tracking Bomb
+233	{S}Chaser Bomb
 234	Mine {L}Caught you..{R}
 235	Karasu {L}Heh..{R}
 236	Karasu {L}Koooooh!!{R}
@@ -250,15 +250,15 @@
 249	Bui {L}Hmph!!{R}
 250	Bui {L}Mun!!{R}
 251	Bui {L}Demon Battle Axe!!!{R}
-252	Bui {L}Demon Fist Slash!!!{R}
-253	Bui {L}Flying Axe Slash!!!{R}
+252	Bui {L}Demon Slicing Palm!!!{R}
+253	{L}Demon Flying Battle Axe!!!{R}
 254	Bui {L}Haaaaah!!{R}
 255	Bui {L}Show true power!!!{R}
 256	Bui {L}Taah!!!{R}
 257	Bui {L}Haah!!{R}
-258	{S}Angry Roar
+258	{S}Roar of Fury
 259	{S}Battle Aura
-260	{S}Protect Aura
+260	{S}Guard Aura
 261	Toguro {L}Kukuku..{R}
 262	Toguro {L}Kukukuku..{R}
 263	Toguro {L}Hyahyahyah!!{R}
@@ -270,13 +270,13 @@
 269	Toguro {L}Kukuku.. a decoy.{R}
 270	Toguro {L}Muhyo!!{R}
 271	Toguro {L}I'll regenerate!{R}
-272	{S}Mimicry
-273	{S}Guard Stance
+272	{S}False Form
+273	{S}Guard Form
 274	<<Absorbed demon aura!!>>
 275	<<Released demon aura!!>>
-276	{S}Iron Muscle Body
+276	{S}Explosive Steel Body
 277	{S}Angry Roar
-278	{S}Empty Fist
+278	{S}Void Fist
 279	{S}Finger Bullet
 280	Toguro {L}100%..!!!{R}
 281	Toguro {L}100% of 100%!!!{R}

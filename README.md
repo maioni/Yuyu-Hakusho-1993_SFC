@@ -1,19 +1,39 @@
-# Yū Yū Hakusho (SFC, Namco, 1993) — análise e tradução
+# Yū Yū Hakusho (SFC, Namco, 1993) — English & Brazilian Portuguese translation
 
-Projeto de análise e tradução (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 12/12/1993). Trabalho em andamento, irmão do projeto [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto).
+🇬🇧 English | 🇧🇷 [Português](#português)
 
-**Estado:** análise. Ainda não há patch. A ROM japonesa **não** está neste repositório; use a sua (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+## English
 
-## O que já foi feito
-- Descompressor LZ e rotina de texto de batalha localizados (`$80:A5DC`, `$81:E187`); 57 recursos gráficos extraídos (`tools/assets.py`).
-- Tabela de 291 strings de batalha em `$87:CDDB`; decodificação para texto japonês por alinhamento com o Tokubetsu-hen (`tools/th_map.py`, `align.py`, `sheet93.py`): 125 códigos de kana e 158 de kanji (136 por alinhamento + 22 por leitura/contexto).
-- `data/s93_decoded.txt` (texto japonês legível, `[kXX]` = kanji ainda não identificado) e `data/s93_translation.csv` (rascunho EN/PT reaproveitando as linhas do Tokubetsu-hen; revisar os casamentos `fuzzy`).
+Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 12/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-## Próximos passos
-1. Identificar os kanji restantes (98 strings ainda têm `[kXX]`) com as capturas de tela do original.
-2. Portar o motor de fonte de largura variável (VWF) do Tokubetsu-hen para `$81:E187` e expandir a ROM.
-3. Regerar furigana/fonte latina e inserir as primeiras falas para teste.
-4. Menus, modo História e gráficos com texto.
+**Current version: v1.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
-## Notas
-Veja `docs/` (análise por etapas, roteiro transcrito do modo História, tabela parcial de caracteres). Os scripts em `tools/` usam caminhos `/tmp/...`; ajuste antes de rodar.
+### Patches
+- English: `en/patch/YuYuHakusho1993_enUS_v1.0.ips`
+- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v1.0.ips`
+
+Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched ROM is 4 MB. Older patches are kept in the same folders.
+
+### What is translated
+Battle text (speech and move names), Story mode script, menus, headers, HUD labels, title/intro screens, ending credits, password screen labels. Details per version in `docs/RELEASE_NOTES.md`.
+
+### Building
+`sh tools/build_all.sh <jp_rom.sfc> <out_dir>` produces `enUS.sfc` and `ptBR.sfc` (Python 3, Pillow). Text lives in `en/battle_en.tsv`, `pt/battle_pt.tsv` and `story/`. Analysis notes are in `docs/`.
+
+## Português
+
+Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 12/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
+
+**Versão atual: v1.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+
+### Patches
+- Inglês: `en/patch/YuYuHakusho1993_enUS_v1.0.ips`
+- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v1.0.ips`
+
+Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam nas mesmas pastas.
+
+### O que está traduzido
+Textos de batalha (falas e golpes), roteiro do modo História, menus, cabeçalhos, rótulos do HUD, telas de título/abertura, créditos do encerramento e rótulos da tela de senha. Detalhes por versão em `docs/RELEASE_NOTES.md`.
+
+### Compilar
+`sh tools/build_all.sh <rom_jp.sfc> <pasta_saida>` gera `enUS.sfc` e `ptBR.sfc` (Python 3, Pillow). Os textos ficam em `en/battle_en.tsv`, `pt/battle_pt.tsv` e `story/`. Notas de análise em `docs/`.

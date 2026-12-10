@@ -33,28 +33,28 @@
 32	<<Poder enche o corpo!!!>>
 33	<<Absorveu Rei inimigo!!>>
 34	Yusuke {L}Toma essa!{R}
-35	Yusuke {L}Onda Espírito!!{R}
+35	Yusuke {L}Onda Espiritual!!{R}
 36	Yusuke {L}Urah!{R}
-37	Yusuke {L}REI GAN!!!{R}
+37	Yusuke {L}Rei Gan!!!{R}
 38	Yusuke {L}SHOTGUN!!!{R}
 39	Yusuke {L}Já vi pior!!{R}
 40	Yusuke {L}Não vou perder!!{R}
-41	Kuwabara {L}Espada Batedora!{R}
+41	{L}Espada Campeã Rebatida!{R}
 42	Kuwabara {L}Nuooooh!!!{R}
 43	Kuwabara {L}Espada Espiritual{R}
 44	Kuwabara {L}Orya!{R}
 45	Kuwabara {L}Voa!!!{R}
 46	Kuwabara {L}Estica!!{R}
 47	Kuwabara {L}Dobra~!!{R}
-48	Kuwabara {L}Duas Lâminas!!{R}
+48	{L}Estilo Duas Espadas!!{R}
 49	Kuwabara {L}Dooryaa!!{R}
 50	Kuwabara {L}Sou durão!!{R}
 51	Kuwabara {L}Espada, surja!{R}
 52	Kuwabara {L}Yukina-saaan!!{R}
 53	<<O amor restaura HP~!!>>
 54	<<Devoradora invocada!>>
-55	Kurama {L}Chicote de Rosa!!{R}
-56	Kurama {L}Dança das Flores!!{R}
+55	Kurama {L}Chicote de Rosas!!{R}
+56	{L}Dança das Flores ao Vento!{R}
 57	<<Invocou uma Mimosa!!>>
 58	Kurama {L}Rosa tem espinhos{R}
 59	<<Shimaneki brotou!>>
@@ -62,16 +62,16 @@
 61	Kurama {L}Heh..{R}
 62	Kurama {L}Haaa!!{R}
 63	Kurama {L}Hah!!{R}
-64	{S}Pólen dos Sonhos
+64	{S}Pólen da Flor Onírica
 65	{S}Perfume de Rosa
-66	{S}Semente Shima
+66	{S}Semente da Erva Shimaneki
 67	Mimosa {L}Matar matar....!!{R}
 68	Hiei {L}Haa!{R}
 69	Hiei {L}Toma essa!!{R}
-70	Hiei {L}Espada Chama Negra!{R}
+70	{L}Espada das Chamas Mortais!{R}
 71	Hiei {L}Morra..{R}
-72	Hiei {L}Onda Dragão Negro!!{R}
-73	Hiei {L}Chama do Purgatório!!{R}
+72	{L}Dragão Negro das Chamas!{R}
+73	{L}Purgatório das Chamas!!{R}
 74	Hiei {L}Imagem residual..{R}
 75	Hiei {L}Tema meu Jagan!!{R}
 76	Hiei {L}..Yukina..{R}
@@ -80,18 +80,18 @@
 79	Hiei {L}Hmph!{R}
 80	Hiei {L}Haaaah!{R}
 81	Hiei {L}Heh..{R}
-82	{S}Espada das Chamas Negras
-83	<<16 cortes!!!>>
+82	{S}Espada Demoníaca
+83	<<16 Cortes!!!>>
 84	Hiei {L}Chamas mortais..{R}
 85	Genkai {L}Onda Espírito!!{R}
 86	Genkai {L}Haaaah!{R}
-87	Genkai {L}Espelho Refletor!{R}
+87	{L}Espelho de Luz Espiritual!{R}
 88	Genkai {L}Rei Gan!!{R}
 89	Genkai {L}Luz!{R}
 90	Genkai {L}KATSU!!!{R}
 91	Genkai {L}Não é meu gosto{R}
-92	Genkai {L}Purifica e Julga!!{R}
-93	Genkai {L}Onda Refletora!!{R}
+92	Genkai {L}Luz! Pureza!!{R}
+93	{L}Luz! Pureza!! Juízo!!!{R}
 94	Genkai {L}Hmph!{R}
 95	Suzaku {L}Arte Negra Secreta{R}
 96	Suzaku {L}Raio Negro!!{R}
@@ -114,8 +114,8 @@
 113	Rinku {L}Passeando~!{R}
 114	Rinku {L}Lá vai!{R}
 115	Rinku {L}Ioiô Escudo!!{R}
-116	Rinku {L}Roda Gigante!!!{R}
-117	Rinku {L}Ioiô Diabo!!{R}
+116	Rinku {L}Grande Roda!!!{R}
+117	Rinku {L}Ioiô Demoníaco!!{R}
 118	Rinku {L}Toma essa!!!{R}
 119	Rinku {L}Ioiô Duplo!!!{R}
 120	Rinku {L}Pra onde mira?{R}
@@ -155,25 +155,25 @@
 154	{S}Abraço Embriagado
 155	Touya {L}Haaaa!{R}
 156	Touya {L}Morra!!{R}
-157	Touya {L}Corpo de Gelo!!{R}
+157	Touya {L}Corpo Congelado!!{R}
 158	Touya {L}Toma essa!!{R}
 159	Touya {L}Formação Gélida!!{R}
-160	Touya {L}Onda de Gelo!!{R}
+160	{L}Gelo Maldito: Onda Veloz!!{R}
 161	Touya {L}Muro de Cristal!!{R}
-162	Touya {L}Tiro Flauta Mágica!{R}
-163	Touya {L}Espada de Gelo!!{R}
+162	{L}Flauta Demoníaca: Névoa!{R}
+163	{L}Espada de Gelo Maldito!!{R}
 164	Touya {L}Esfrie.. eu ajudo{R}
 165	Touya {L}Hmph!{R}
 166	<<Aura gélida surge!!>>
 167	<<Flutuando no vento!>>
 168	Jin {L}Mun!!{R}
-169	Jin {L}Barreira Vento!!{R}
+169	Jin {L}Barreira de Vento!!{R}
 170	Jin {L}Lá vou eu~!{R}
-171	Jin {L}Redemoinho Shura!!{R}
+171	{L}Punho do Furacão Shura!!{R}
 172	Jin {L}Redemoinho Shura!!{R}
-173	Jin {L}Redemoinho Duplo!!!{R}
-174	Jin {L}Golpe Rajada Shura!!{R}
-175	Jin {L}Corte Vendaval Shura{R}
+173	{L}Punho do Furacão Duplo!!!{R}
+174	{L}Golpe da Rajada Shura!!{R}
+175	{L}Corte do Vendaval Shura{R}
 176	Jin {L}Haaaa!{R}
 177	Jin {L}Estou animado!{R}
 178	Jin {L}Brisa boa, né!{R}
@@ -197,12 +197,12 @@
 196	Risho {L}Hora do final!!{R}
 197	Shishi {L}Experimente!!{R}
 198	Shishi {L}Tome!{R}
-199	Shishi {L}Barreira Rancor!!{R}
+199	Shishi {L}Muralha do Rancor!!{R}
 200	{S}Manto da Morte
-201	Shishi {L}Coro do Demônio!!{R}
-202	Shishi {L}Espada Lamentosa!{R}
-203	Shishi {L}Enterro Crânio!{R}
-204	Shishi {L}Praga do Rancor!{R}
+201	{L}Réquiem do Inferno!!{R}
+202	Shishi {L}Espada do Lamento!{R}
+203	Shishi {L}Funeral da Caveira!{R}
+204	Shishi {L}Maldição do Rancor!{R}
 205	Shishi {L}Taaah!{R}
 206	Shishi {L}Vou te matar!{R}
 207	Shishi {L}Lá vou eu!!{R}
@@ -226,12 +226,12 @@
 225	<<Maldição: Poder Menor>>
 226	Suzuki {L}Foguete Bomba!!{R}
 227	Suzuki {L}Sou musculoso!!!!!{R}
-228	{S}Mina Soberana
+228	{S}Mina do Dominador
 229	Karasu {L}Vai!{R}
 230	{S}Granada de Mão
 231	{S}Bomba de Luz
 232	{S}Bomba Subterrânea
-233	{S}Bomba Rastreadora
+233	{S}Bomba Perseguidora
 234	Mine {L}Te peguei..{R}
 235	Karasu {L}Heh..{R}
 236	Karasu {L}Koooooh!!{R}
@@ -250,15 +250,15 @@
 249	Bui {L}Hmph!!{R}
 250	Bui {L}Mun!!{R}
 251	Bui {L}Machado Demoníaco!!!{R}
-252	Bui {L}Corte Punho Demônio!!{R}
-253	Bui {L}Machado Voador!!!{R}
+252	{L}Palma Cortante Demoníaca!!{R}
+253	{L}Machado Voador Demoníaco!{R}
 254	Bui {L}Haaaaah!!{R}
 255	Bui {L}Mostre o poder!!!{R}
 256	Bui {L}Taah!!!{R}
 257	Bui {L}Haah!!{R}
-258	{S}Fúria
-259	{S}Batalha
-260	{S}Proteção
+258	{S}Rugido de Fúria
+259	{S}Aura de Combate
+260	{S}Aura de Defesa
 261	Toguro {L}Kukuku..{R}
 262	Toguro {L}Kukukuku..{R}
 263	Toguro {L}Hyahyahyah!!{R}
@@ -270,14 +270,14 @@
 269	Toguro {L}Kukuku.. uma isca.{R}
 270	Toguro {L}Muhyo!!{R}
 271	Toguro {L}Vou me regenerar!{R}
-272	{S}Mimetismo
-273	{S}Guarda
+272	{S}Forma Falsa
+273	{S}Forma Defensiva
 274	<<Absorveu aura demônio!!>>
 275	<<Soltou aura demônio!!>>
-276	{S}Corpo de Ferro
+276	{S}Corpo de Aço Explosivo
 277	{S}Fúria
 278	{S}Punho Vazio
-279	{S}Bala de Dedo
+279	{S}Disparo de Dedo
 280	Toguro {L}100%..!!!{R}
 281	Toguro {L}100% dos 100%!!!{R}
 282	Toguro {L}Nuooh!!{R}

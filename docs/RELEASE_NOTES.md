@@ -1,5 +1,12 @@
 # Release notes
 
+## v1.0 (enUS / ptBR)
+- Move names unified with the 1994 *Tokubetsu-hen* translation (v2.0): same names in both games (e.g. Spirit Wave/Onda Espiritual, Evil Flame ... / Chamas Mortais, Cursed Ice / Gelo Maldito, Shura Whirlwind Fist / Punho do Furacao Shura, Great Wheel / Grande Roda, Demon Yo-Yo / Ioio Demoniaco).
+- Genkai's three-step chant fixed (it was shifted by one line): "Light! Purify!! Judgment!!!" / "Luz! Pureza!! Juizo!!!".
+- The battle speech box shows only ~28 characters (speaker name included). Lines that did not fit drop the speaker name; the few that were still too long use a short form (e.g. "Purgatory Scorch", "Corpo Congelado"). Full names stay on the {S} labels.
+- README is now bilingual (EN + PT).
+- Patches: `en/patch/YuYuHakusho1993_enUS_v1.0.ips`, `pt/patch/YuYuHakusho1993_ptBR_v1.0.ips` (apply to the headerless JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).
+
 ## v0.56
 - Corrigido: no encerramento, o Reigun de Yusuke no mar (gelo se espalhando) e o arco-iris nao apareciam nas versoes traduzidas. Causa: o leitor de sprites do motor ($8C:88F7) tinha sido desviado junto com o roteiro para o banco $FE e perdia os dados fixos do banco $0C. Agora so o interpretador de texto le o banco $FE.
 
