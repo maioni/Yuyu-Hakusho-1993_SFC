@@ -14,7 +14,7 @@ glyph=ph.glyph
 L1={'enUS':'© Yoshihiro Togashi/Shueisha','ptBR':'© Yoshihiro Togashi/Shueisha'}
 L2={'enUS':'© Fuji TV/Studio Pierrot','ptBR':'© Fuji TV/Studio Pierrot'}
 PS={'ptBR':'PRESSIONE START'}
-SUB={'enUS':'YU YU HAKUSHO - GHOST FILES','ptBR':'YU YU HAKUSHO - RELATORIO DO MUNDO ESPIRITUAL'}
+SUB={'enUS':'YU YU HAKUSHO - GHOST FILES','ptBR':'YU YU HAKUSHO - RELATÓRIO DO MUNDO ESPIRITUAL'}
 COPY=['..ggggg..','.g.....g.','g..ggg..g','g.g.....g','g.g.....g','g.g.....g','g..ggg..g','.g.....g.','..ggggg..']
 def copy_glyph():
     return {(x,y+3) for y,r in enumerate(COPY) for x,c in enumerate(r) if c=='g'},9
@@ -182,9 +182,11 @@ def main():
     P=set();x=0
     for ch in SUB[lang]:
         if ch==' ':x+=3;continue
+        yo=2 if lang=='ptBR' else 0   # ptBR desce 2 px para caber o acento
+        if ch=='Ó':P.add((x+1,0));ch='O'
         for yy,rw in enumerate(rf[ch]):
             for xx,c in enumerate(rw):
-                if c=='1':P.add((x+xx,yy))
+                if c=='1':P.add((x+xx,yy+yo))
         x+=4
     w=x-1;x0=128-w//2
     for c in range(0,32):
