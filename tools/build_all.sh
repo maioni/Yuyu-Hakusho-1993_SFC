@@ -35,3 +35,6 @@ python3 tools/patch_cap.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_cap.py "$OUT/ptBR.sfc" ptBR
 python3 tools/patch_result.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_result.py "$OUT/ptBR.sfc" ptBR
+# 1P/2P -> 1J/2J (etiquetas de personagem/luta e teclas) - so ptBR
+python3 tools/patch_jogador.py "$OUT/ptBR.sfc"
+python3 tools/patch_cursor.py "$OUT/ptBR.sfc"   # banners 1P/2P/COM do cursor -> 1J/2J/CPU (so ptBR)

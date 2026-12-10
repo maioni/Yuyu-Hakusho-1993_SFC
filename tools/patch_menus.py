@@ -28,6 +28,9 @@ PLATES={
  'sound':(11,0,0,rows(92,Y6,[0,2,4,6,8,10])+rows(108,Y6,[12,14,32,34,36,38])+rows(124,Y6,[40,42,44,46,64,66])+rows(140,Y6,[68,70,72,74,76,78])+rows(156,Y6,[96,98,100,102,104,106]),(138,150,92,12),{'enUS':'SOUND','ptBR':'SOM'},(0.8,2,1)),
 }
 KMAX={('story','ptBR'):14,('free','ptBR'):11,('free','enUS'):18,('key','ptBR'):20}
+ # placas 1P VS COM / 1P VS 2P (em ingles no original): ptBR troca so o 'P' por 'J' (Jogador); retoque minimo p/ o bloco LZ nao crescer
+VSJ={'vscom':(5,0x80,1,rows(140,[24,40,56,72,88,104],[128,130,132,134,136,138])+rows(156,[24,40,56,72,88,104],[140,142,160,162,164,166])+rows(172,[24,40,56,72,88,104],[168,170,172,174,192,194])+rows(188,[24,40,56,72,88,104],[196,198,200,202,204,206])+rows(204,[24,40,56,72,88,104],[224,226,228,230,232,234]),(24,128)),
+'vs2p':(7,0,2,rows(140,[136,152,168,184,200,216],[0,2,4,6,8,10])+rows(156,[136,152,168,184,200,216],[12,14,32,34,36,38])+rows(172,[136,152,168,184,200,216],[40,42,44,46,64,66])+rows(188,[136,152,168,184,200,216],[68,70,72,74,76,78])+rows(204,[136,152,168,184,200,216],[96,98,100,102,104,106]),(136,128)),}
 EXTRA={}
 SPR_START=[(x,160,t) for x,t in zip(range(64,160,16),[68,70,72,74,76,78])]+[(x,176,t) for x,t in zip(range(64,160,16),[100,102,104,106,108,110])]
 ACC={'~':[(0,1),(1,0),(2,1),(3,0)],'´':[(0,1),(1,0)],'`':[(0,0),(1,1)],'^':[(0,1),(1,0),(2,1)]}
@@ -141,6 +144,50 @@ def edit_start(d,text):
         q=(ox+px,oy+py)
         if q in m:im[m[q]]=8
     return put_sheet(im,len(d)//32),(tw,th)
+
+JMASK=["...xxxxxxxx",".....xxxx..",".......xx..",".......xx..",".......xx..",".......xx..",".......xx..",".......xx..","x......xx..","xx....xxx..",".xxxxxxx..."]   # J de 11 linhas (altura do "1"), perna longa
+JM=[(r,21+c) for r,row in enumerate(JMASK) for c,ch in enumerate(row) if ch=='x']
+def vsj(cur,rom):
+    for name,(ent,tile0,pal,spr,_) in VSJ.items():
+        e=TABLE+8*ent;g=rom[e+5:e+8];off=((g[2]&0x7f)<<15)|((g[1]<<8|g[0])&0x7fff)
+        key=[k for k,v in cur.items() if v[0]==off]
+        k=key[0] if key else ent
+        if k not in cur:cur[k]=[off,lzp.dec(bytes(rom[off:off+0x4000])),lzp.size(bytes(rom[off:off+0x8000]))]
+        d=cur[k][1];im=get_sheet(d);m={}
+        for (sx,sy,t) in spr:
+            t-=tile0
+            for dy in range(2):
+                for dx in range(2):
+                    tt=t+dx+dy*16
+                    for y in range(8):
+                        for x in range(8):m[(sx+dx*8+x,sy+dy*8+y)]=((tt%16)*8+x,(tt//16)*8+y)
+        x0=spr[0][0];bg=im[m[(x0+14,199)]]
+        for off2 in ((0,) if name=='vscom' else (0,58)):      # vs2p: 1P e 2P
+            for y in range(198,210):
+                for x in range(x0+18+off2,x0+33+off2):
+                    if im[m[(x,y)]] in (1,2):im[m[(x,y)]]=bg
+            body={(x0+c+off2,199+r) for r,c in JM}
+            for q in body:im[m[q]]=2
+            for (x,y) in body:
+                for dx in(-1,0,1):
+                    for dy in(-1,0,1):
+                        q=(x+dx,y+dy)
+                        if q not in body and im[m[q]]==bg:im[m[q]]=1
+        if name=='vscom':      # COM -> CPU
+            for y in range(198,210):
+                for x in range(x0+57,x0+95):
+                    if im[m[(x,y)]] in (1,2):im[m[(x,y)]]=bg
+            L={'C':[".xxxxxxx.","xxxxxxxxx","xx.....xx"]+["xx......."]*4+["xx.....xx","xxxxxxxxx",".xxxxxxx."],
+               'P':["xxxxxxxx.","xxxxxxxxx"]+["xx.....xx"]*2+["xxxxxxxxx","xxxxxxxx."]+["xx......."]*4,
+               'U':["xx.....xx"]*8+["xxxxxxxxx",".xxxxxxx."]}
+            body={(x0+59+i*12+c,199+r) for i,ch in enumerate('CPU') for r,row in enumerate(L[ch]) for c,v in enumerate(row) if v=='x'}
+            for q in body:im[m[q]]=2
+            for (x,y) in body:
+                for dx in(-1,0,1):
+                    for dy in(-1,0,1):
+                        q=(x+dx,y+dy)
+                        if q not in body and q in m and im[m[q]]==bg:im[m[q]]=1
+        cur[k][1]=put_sheet(im,len(d)//32)
 def main(rom_path,lang,prev=None):
     rom=bytearray(open(rom_path,'rb').read());info={};cur={}
     for name,(ent,tile0,pal,spr,strip,texts,font) in PLATES.items():
@@ -156,6 +203,7 @@ def main(rom_path,lang,prev=None):
         if not best:raise SystemExit('bloco %s: nao coube (%d > %d)'%(name,len(enc),orig))
         nd,bg,sz,enc,xsel=best;info[name]=(off,orig,len(enc),bg,sz,xsel);cur[ent][1]=nd
     if lang=='ptBR':
+        vsj(cur,rom)
         e=TABLE+16;g=rom[e+5:e+8];off=((g[2]&0x7f)<<15)|((g[1]<<8|g[0])&0x7fff)
         d=lzp.dec(bytes(rom[off:off+0x8000]));nd,sz=edit_start(d,'INICIAR');info['start']=(off,sz)
         cur[2]=[off,nd,lzp.size(bytes(rom[off:off+0x8000]))]

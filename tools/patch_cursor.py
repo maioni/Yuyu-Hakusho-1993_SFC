@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""ptBR: bandeiras do cursor na selecao de personagens (2bpp, 8 tiles = 32x16, blocos LZ no ROM original):
+'1P' (0x7f5de) -> '1J', '2P' (0x7f3f1) -> '2J', 'COM' (0x77f89) -> 'CPU'. Cores 2bpp: o=corpo(1) x=sombra(2) #=fundo(3).
+uso: patch_cursor.py <rom.sfc>"""
+import sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import lzp
+J={2:range(5,14)}
+for r in range(3,10):J[r]=range(9,12)
+J[10]=[2,3,9,10,11];J[11]=range(2,12);J[12]=range(3,11);J[13]=range(4,10)
+CPU={'C':[".xxxxxx.","xxxxxxxx","xx....xx"]+["xx......"]*6+["xx....xx","xxxxxxxx",".xxxxxx."],
+     'P':["xxxxxxx.","xxxxxxxx"]+["xx....xx"]*3+["xxxxxxxx","xxxxxxx."]+["xx......"]*5,
+     'U':["xx....xx"]*10+["xxxxxxxx",".xxxxxx."]}
+def px(d):
+    g=[[0]*32 for _ in range(16)]
+    for y in range(16):
+        for x in range(32):
+            t=(y//8)*4+x//8;b=d[t*16:t*16+16];yy=y%8;s=7-x%8
+            g[y][x]=((b[2*yy]>>s)&1)|(((b[2*yy+1]>>s)&1)<<1)
+    return g
+def pack(g):
+    d=bytearray(128)
+    for y in range(16):
+        for x in range(32):
+            t=(y//8)*4+x//8;yy=y%8;s=7-x%8;v=g[y][x]
+            d[t*16+2*yy]|=(v&1)<<s;d[t*16+2*yy+1]|=(v>>1)<<s
+    return bytes(d)
+def shade(g,body):
+    for (x,y) in body:g[y][x]=1
+    for (x,y) in body:
+        if (x+1,y) not in body and g[y][x+1]==3:g[y][x+1]=2
+def edit(rom,off,fn):
+    sz=lzp.size(rom[off:off+0x400]);g=px(lzp.dec(rom[off:off+0x400]));fn(g)
+    e=lzp.enc(pack(g));assert len(e)<=sz,(hex(off),len(e),sz)
+    rom[off:off+sz]=lzp.pad(e,sz)
+def jota(x0):
+    def f(g):
+        for y in range(2,14):
+            for x in range(x0,31):g[y][x]=3
+        shade(g,{(x0+c,r) for r,cs in J.items() for c in cs})
+    return f
+def cpu(g):
+    for y in range(2,14):
+        for x in range(1,31):g[y][x]=3
+    shade(g,{(2+i*10+c,2+r) for i,ch in enumerate('CPU') for r,row in enumerate(CPU[ch]) for c,v in enumerate(row) if v=='x'})
+if __name__=='__main__':
+    rom=bytearray(open(sys.argv[1],'rb').read())
+    edit(rom,0x7f5de,jota(15));edit(rom,0x7f3f1,jota(15));edit(rom,0x77f89,cpu)
+    open(sys.argv[1],'wb').write(rom)

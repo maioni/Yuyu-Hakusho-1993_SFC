@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.1 (ptBR only; enUS stays v1.0)
+- "1P/2P" -> "1J/2J" (Jogador) and "COM" -> "CPU" in every image: player tags on character select / fight, key-config labels, the "1J VS CPU / 1J VS 2J" plates, and the cursor banners over the portraits. The new J has the same height as the original "1" with a long leg.
+- Patch: `pt/patch/YuYuHakusho1993_ptBR_v1.1.ips` (JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).
+
 ## v1.0 (enUS / ptBR)
 - Move names unified with the 1994 *Tokubetsu-hen* translation (v2.0): same names in both games (e.g. Spirit Wave/Onda Espiritual, Evil Flame ... / Chamas Mortais, Cursed Ice / Gelo Maldito, Shura Whirlwind Fist / Punho do Furacao Shura, Great Wheel / Grande Roda, Demon Yo-Yo / Ioio Demoniaco).
 - Genkai's three-step chant fixed (it was shifted by one line): "Light! Purify!! Judgment!!!" / "Luz! Pureza!! Juizo!!!".
