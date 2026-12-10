@@ -200,6 +200,23 @@ def main():
         if any(any(r) for r in rows):
             t=fpool.pop(0) if fpool else pool.pop(0);settile(d,t,rows,1);setmap(3,c,t)
     for t in fpool:d[t*32:t*32+32]=bytes(32)
+    # credito do tradutor embaixo, mesma fonte 3x5 branca do subtitulo (linha de tiles 26)
+    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI';P=set();x=0
+    for ch in T:
+        if ch==' ':x+=3;continue
+        for yy,rw in enumerate(rf[ch]):
+            for xx,c in enumerate(rw):
+                if c=='1':P.add((x+xx,yy+1))
+        x+=4
+    w=x-1;x0=128-w//2
+    for c in range(32):setmap(26,c,0)
+    for c in range(x0//8,(x0+w+7)//8):
+        rows=[[0]*8 for _ in range(8)]
+        for a,b in P:
+            X=a+x0-c*8
+            if 0<=X<8:rows[b][X]=1
+        if any(any(r) for r in rows):
+            t=pool.pop(0);settile(d,t,rows,1);setmap(26,c,t)
     # tiles nao usados: limpa
     for t in pool:d[t*32:t*32+32]=bytes(32)
     e=lzp.enc(bytes(d));print('tiles',len(e),'(realocado)')
