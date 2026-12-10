@@ -108,8 +108,20 @@ def fontP(text,size=int(os.environ.get('PSZ',20)),xs=float(os.environ.get('PXS',
     h=max(b for _,b in P)
     if thick:P|={(a+1,b) for a,b in P}   # traco mais grosso
     return P,max(a for a,_ in P)+1
+def big(text):  # linhas de copyright: altura/traco proximos dos kanji do JP (13 px, traco 2 px); o © nao engrossa
+    P=set();C=set();x=0;cx=0
+    for ch in text:
+        if ch==' ':x+=5;continue
+        if ch=='©':
+            cx=x;x+=14;continue
+        p,w=glyph(ch);P|={(x+a,b) for a,b in p};x+=w+2
+    P|={(a+1,b) for a,b in P};P=scale(P,1,1.35)
+    CC=["...#####...",".##.....##.",".#.......#.","#...###...#","#..#......#","#..#......#","#..#......#","#...###...#",".#.......#.",".##.....##.","...#####..."]
+    yc=(min(b for _,b in P)+max(b for _,b in P))//2   # (c) redondo 11x11 como no JP
+    P|={(cx+dx,yc-5+dy) for dy,r in enumerate(CC) for dx,c in enumerate(r) if c=='#'}
+    return P,max(a for a,_ in P)+1
 def build(text,ink,bold,nrows_y,DX=0,DY=0):
-    P,w=layout(text,bold)
+    P,w=layout(text,bold) if bold or ink not in(1,6) else big(text)
     if bold:
         P,w=fontP(text)
         nrows_y=15-max(b for _,b in P)
@@ -148,7 +160,7 @@ def main():
     cands=[]
     for row0,text,ink,bold,yo in jobs:
         L=[]
-        for DX,DY in [(a_,b2) for a_ in range(-14,15) for b2 in ((0,-1,-2) if not bold else (0,))]:
+        for DX,DY in [(a_,b2) for a_ in {19:range(-1,2),21:range(1,4)}.get(row0,range(-14,15)) for b2 in ((0,) if ink in (1,6) else (0,-1,-2) if not bold else (0,))]:
             c0,nc,tl=build(text,ink,bold,yo,DX,DY)
             n=len({tuple(map(tuple,r)) for r in tl.values() if any(any(x) for x in r)})
             L.append((n,c0,nc,tl))

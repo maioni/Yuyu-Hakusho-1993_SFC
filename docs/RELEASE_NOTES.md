@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.5 (ptBR) / v1.2 (enUS)
+- Title screen: the white and yellow copyright lines are centered like the Japanese original, drawn at the original's height and stroke, with a round © of the original size.
+- Patches: `pt/patch/YuYuHakusho1993_ptBR_v1.5.ips`, `en/patch/YuYuHakusho1993_enUS_v1.2.ips` (JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).
+
 ## v1.4 (ptBR) / v1.1 (enUS)
 - Title screen: translator credit line at the bottom ("PT-BR MAIONI" / "EN-US MAIONI") in the same white 3x5 font as the subtitle.
 - Patches: `pt/patch/YuYuHakusho1993_ptBR_v1.4.ips`, `en/patch/YuYuHakusho1993_enUS_v1.1.ips` (JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).
