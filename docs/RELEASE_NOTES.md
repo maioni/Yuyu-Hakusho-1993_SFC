@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.3 (ptBR only)
+- The "J" in the 1J/2J tags and in the portrait cursor banners has a wider top bar, matching the width of the CPU letters.
+- Patch: `pt/patch/YuYuHakusho1993_ptBR_v1.3.ips` (JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).
+
 ## v1.2 (ptBR only)
 - Title screen subtitle now has the accent: "RELATÓRIO DO MUNDO ESPIRITUAL".
 - Patch: `pt/patch/YuYuHakusho1993_ptBR_v1.2.ips` (JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).

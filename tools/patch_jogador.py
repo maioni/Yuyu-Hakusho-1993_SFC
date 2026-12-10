@@ -6,7 +6,7 @@ import sys,os
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
 OFF=0x78000
-J=["..xxxxxx.",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..","xx...xx..","xxx.xxx..",".xxxxxx..","..xxxx..."]
+J=["xxxxxxxx","xxxxxxxx",".....xx.",".....xx.",".....xx.",".....xx.",".....xx.",".....xx.","xx...xx.","xx...xx.","xxxxxxx.",".xxxxx.."]   # chapeu na largura das outras letras
 def run(rom):
     sz=lzp.size(rom[OFF:OFF+0x4000]);d=bytearray(lzp.dec(rom[OFF:OFF+0x4000]))
     def tp(x,y):return (y//8)*16+x//8,(y%8)*2,7-x%8

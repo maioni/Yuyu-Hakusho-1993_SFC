@@ -5,8 +5,8 @@ uso: patch_cursor.py <rom.sfc>"""
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lzp
-J={2:range(5,14)}
-for r in range(3,10):J[r]=range(9,12)
+J={2:range(4,14),3:range(4,14)}
+for r in range(4,10):J[r]=range(9,12)
 J[10]=[2,3,9,10,11];J[11]=range(2,12);J[12]=range(3,11);J[13]=range(4,10)
 CPU={'C':[".xxxxxx.","xxxxxxxx","xx....xx"]+["xx......"]*6+["xx....xx","xxxxxxxx",".xxxxxx."],
      'P':["xxxxxxx.","xxxxxxxx"]+["xx....xx"]*3+["xxxxxxxx","xxxxxxx."]+["xx......"]*5,
