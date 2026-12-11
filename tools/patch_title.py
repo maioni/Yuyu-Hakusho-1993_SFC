@@ -213,7 +213,7 @@ def main():
             t=fpool.pop(0) if fpool else pool.pop(0);settile(d,t,rows,1);setmap(3,c,t)
     for t in fpool:d[t*32:t*32+32]=bytes(32)
     # credito do tradutor embaixo, mesma fonte 3x5 branca do subtitulo (linha de tiles 26)
-    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI';P=set();x=0
+    T=('EN-US' if lang=='enUS' else 'PT-BR')+' MAIONI-2026';P=set();x=0
     for ch in T:
         if ch==' ':x+=3;continue
         for yy,rw in enumerate(rf[ch]):

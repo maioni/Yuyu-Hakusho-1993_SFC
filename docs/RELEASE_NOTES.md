@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.6 (ptBR) / v1.3 (enUS)
+- Title screen: translator credit line now reads "PT-BR MAIONI-2026" / "EN-US MAIONI-2026" (digits added to the 3x5 font).
+- Patches: `pt/patch/YuYuHakusho1993_ptBR_v1.6.ips`, `en/patch/YuYuHakusho1993_enUS_v1.3.ips` (JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).
+
 ## v1.5 (ptBR) / v1.2 (enUS)
 - Title screen: the white and yellow copyright lines are centered like the Japanese original, drawn at the original's height and stroke, with a round © of the original size.
 - Patches: `pt/patch/YuYuHakusho1993_ptBR_v1.5.ips`, `en/patch/YuYuHakusho1993_enUS_v1.2.ips` (JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).
