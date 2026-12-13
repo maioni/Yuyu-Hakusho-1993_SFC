@@ -249,3 +249,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## 1993 ptBR v1.13
 - Tela de teclas: DEFESA completo (antes cortado), ESQUIVA/DEFESA centralizados, DEFESA ALTA/BAIXA e SOCO FORT/FRAC com texto inteiro e alinhado. enUS inalterado.
+
+## 1993 enUS v1.7
+- Tela de teclas: DODGE e BLOCK com a mesma fonte e tamanho (o O e o K de BLOCK estavam diferentes). ptBR inalterado.

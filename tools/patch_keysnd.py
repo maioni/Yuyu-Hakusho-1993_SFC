@@ -165,7 +165,7 @@ def main():
                 for sc in () if (blk==SND and grp) else (1,0.9,0.85,0.8,0.75,0.7,0.65,0.6,0.55,0.5):
                     Pb,wb,hb=norm(bigs(t,sc)[0])
                     if wb<=inner:P,w,h=Pb,wb,hb;break
-                if blk==KEY and lang=='ptBR' and grid[0][0] in (0,4):P,w,h=Pt,wt,ht
+                if blk==KEY and grid[0][0] in (0,4):P,w,h=Pt,wt,ht
                 assert w<=inner+2,(t,w,inner)
                 ox=(Wd-w)//2;oy=(H-h)//2
                 pts={(ox+a,oy+b) for a,b in P}
