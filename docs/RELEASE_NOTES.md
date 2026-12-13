@@ -246,3 +246,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## 1993 ptBR v1.12
 - Etiqueta CPU com as mesmas formas do 1994 (tracos de 1 px, 12 linhas). enUS inalterado.
+
+## 1993 ptBR v1.13
+- Tela de teclas: DEFESA completo (antes cortado), ESQUIVA/DEFESA centralizados, DEFESA ALTA/BAIXA e SOCO FORT/FRAC com texto inteiro e alinhado. enUS inalterado.

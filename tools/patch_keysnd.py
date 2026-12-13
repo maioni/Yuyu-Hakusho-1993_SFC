@@ -87,7 +87,7 @@ LABELS=[
  (KEY,[[0x64],[0x66]],11,1,{'enUS':'END','ptBR':'FIM'},'v'),
 ]
 # PT: ordem natural (substantivo + adjetivo) em duas linhas; a 1a linha e comum e atravessa as duas metades (a direita e compartilhada)
-PT2={8:('DEFESA','ALTA',''),12:('DEFESA','BAIX',''),0x44:('SOCO','FORT','^'),0x48:('SOCO','FRAC','^'),0x4a:('SOCO','FORT','v'),0x4e:('SOCO','FRAC','v')}
+PT2={8:('DEFESA','ALTA',''),12:('DEFESA','BAIXA',''),0x44:('SOCO','FORT','^'),0x48:('SOCO','FRAC','^'),0x4a:('SOCO','FORT','v'),0x4e:('SOCO','FRAC','v')}
 EN2={8:('HIGH','GUARD',''),12:('LOW','GUARD',''),0x44:('HVY','PUNCH','^'),0x48:('LGT','PUNCH','^'),0x4a:('HVY','PUNCH','v'),0x4e:('LGT','PUNCH','v')}
 def tri(ar,x,y):
     R=['..#..','.###.','#####'] if ar=='^' else ['#####','.###.','..#..']
@@ -137,9 +137,11 @@ def main():
             nsp=len(grid[0])
             if lang=='ptBR':
                 l1,l2,ar=PT2[grid[0][0]]
-                w1=len(l1)*4-1+(6 if ar else 0);x1=max((32-w1)//2,1)
-                w2=len(l2)*4-1;x2=max((16-w2)//2,1)
-                pts=line_pts(l1,x1+(6 if ar else 0),3)|line_pts(l2,x2,9)|(tri(ar,x1,4) if ar else set())
+                if ar:   # soco: texto completo na metade esquerda (centrado), seta na metade direita (comum aos dois rotulos)
+                    pts=line_pts(l1,(16-(len(l1)*4-1))//2,3)|line_pts(l2,(16-(len(l2)*4-1))//2,9)|tri(ar,21,6)
+                else:    # defesa: linha 1 centrada nos 32 px; linha 2 termina no 'A' comum (x=17), ALT|A / BAIX|A
+                    w1=len(l1)*4-1
+                    pts=line_pts(l1,(32-w1)//2,3)|line_pts(l2[:-1],17-4*(len(l2)-1),9)|line_pts(l2[-1],17,9)
             else:
                 var,com,ar=EN2[grid[0][0]]
                 wv=len(var)*4-1;xv=max((16-wv)//2,1)
@@ -163,6 +165,7 @@ def main():
                 for sc in () if (blk==SND and grp) else (1,0.9,0.85,0.8,0.75,0.7,0.65,0.6,0.55,0.5):
                     Pb,wb,hb=norm(bigs(t,sc)[0])
                     if wb<=inner:P,w,h=Pb,wb,hb;break
+                if blk==KEY and lang=='ptBR' and grid[0][0] in (0,4):P,w,h=Pt,wt,ht
                 assert w<=inner+2,(t,w,inner)
                 ox=(Wd-w)//2;oy=(H-h)//2
                 pts={(ox+a,oy+b) for a,b in P}
