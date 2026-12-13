@@ -237,3 +237,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## ptBR v1.9 / enUS v1.6 (substituem v1.8 / v1.5)
 - Toguro 100% com as mesmas cores do 1994: 1P cinza (56b5/39ce/2108) e, quando dois jogadores usam o mesmo personagem, a paleta alternativa bege (4ed9/31f2/150b), como no 1994. Antes o 2P era um cinza mais claro inventado. `tools/patch_toguro.py` (paletas 0xFFCB9 e 0xFFCD9). O Toguro normal não muda.
+
+## 1993 ptBR v1.10
+- COM→CPU e 1P/2P→1J/2J (etiquetas, banners do cursor e placas "1J VS CPU"/"1J VS 2J") redesenhados no estilo do original (traço fino, cantos arredondados). enUS inalterado.

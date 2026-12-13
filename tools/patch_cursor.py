@@ -5,7 +5,7 @@ uso: patch_cursor.py <rom.sfc>"""
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lzp
-J={2:range(4,14),3:range(4,14)}
+J={2:range(4,14),3:range(9,12)}
 for r in range(4,10):J[r]=range(9,12)
 J[10]=[2,3,9,10,11];J[11]=range(2,12);J[12]=range(3,11);J[13]=range(4,10)
 CPU={'C':[".xxxxxx.","xxxxxxxx","xx....xx"]+["xx......"]*6+["xx....xx","xxxxxxxx",".xxxxxx."],
@@ -40,9 +40,18 @@ def jota(x0):
         shade(g,{(x0+c,r) for r,cs in J.items() for c in cs})
     return f
 def cpu(g):
+    """C original; P e U com o oval do O e do M (tracos finos)"""
+    C={(x,y) for y in range(2,14) for x in range(1,10) if g[y][x]==1}
+    P={2:range(12,17),3:range(11,18),4:(11,12,16,17),5:(11,12,16,17),6:(11,12,16,17),7:range(11,18),8:range(12,17),9:(11,12),10:(11,12),11:(11,12),12:(11,12),13:range(10,14)}
+    U={r:(21,22,27,28) for r in range(2,12)}
+    U[12]=range(21,29);U[13]=range(23,27)
+    body=set(C)
+    for rows in (P,U):
+        for y,xs in rows.items():
+            for x in xs:body.add((x,y))
     for y in range(2,14):
         for x in range(1,31):g[y][x]=3
-    shade(g,{(2+i*10+c,2+r) for i,ch in enumerate('CPU') for r,row in enumerate(CPU[ch]) for c,v in enumerate(row) if v=='x'})
+    shade(g,body)
 if __name__=='__main__':
     rom=bytearray(open(sys.argv[1],'rb').read())
     edit(rom,0x7f5de,jota(15));edit(rom,0x7f3f1,jota(15));edit(rom,0x77f89,cpu)

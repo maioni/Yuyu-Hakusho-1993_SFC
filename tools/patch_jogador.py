@@ -6,7 +6,8 @@ import sys,os
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
 OFF=0x78000
-J=["xxxxxxxx","xxxxxxxx",".....xx.",".....xx.",".....xx.",".....xx.",".....xx.",".....xx.","xx...xx.","xx...xx.","xxxxxxx.",".xxxxx.."]   # chapeu na largura das outras letras
+# J no estilo do P original (traco de 2 px, barra de 8 px de 1 linha) = mesmo J da placa do tipo de combate
+J=["########.",".....##.."]+[".....##.."]*7+["##...##..","##...##..",".######.."]
 def run(rom):
     sz=lzp.size(rom[OFF:OFF+0x4000]);d=bytearray(lzp.dec(rom[OFF:OFF+0x4000]))
     def tp(x,y):return (y//8)*16+x//8,(y%8)*2,7-x%8
@@ -21,24 +22,25 @@ def run(rom):
         for y in range(1,15):
             for x in range(x0+16,x0+31):
                 if get(x,y) in (1,8):put(x,y,bg)
-        body={(x0+18+c,2+r) for r,row in enumerate(J) for c,ch in enumerate(row) if ch=='x'}
+        body={(x0+19+c,2+r) for r,row in enumerate(J) for c,ch in enumerate(row) if ch=='#'}
         for (x,y) in body:put(x,y,8)
         for (x,y) in body:
             for dx in(-1,0,1):
                 for dy in(-1,0,1):
                     if (x+dx,y+dy) not in body and get(x+dx,y+dy)!=5:put(x+dx,y+dy,1)
-    # COM -> CPU (tag 32x16 nos tiles 8-11/24-27 = x64..95)
-    L={'C':[".xxxxxx.","xxxxxxxx","xx....xx"]+["xx......"]*6+["xx....xx","xxxxxxxx",".xxxxxx."],
-       'P':["xxxxxxx.","xxxxxxxx"]+["xx....xx"]*3+["xxxxxxxx","xxxxxxx."]+["xx......"]*5,
-       'U':["xx....xx"]*10+["xxxxxxxx",".xxxxxx."]}
+    # COM -> CPU no estilo do COM original: o C fica; P e U seguem o oval do O e do M (tracos finos, contorno de 1 px)
     X0=64
+    C={(x,y) for y in range(1,15) for x in range(X0+1,X0+10) if get(x,y)==8}
+    P={12:range(12,17),3:(11,12,16,17),4:(11,17),5:(11,17),6:(11,17),7:(11,12,16,17),8:range(11,17),9:(11,),10:(11,),11:(11,),12:(11,),13:(10,11,12)}
+    P[12]=(11,);P[2]=range(12,17)
+    U={2:(20,21,27,28),3:(21,27),4:(21,27),5:(21,27),6:(20,21,27,28),7:(20,21,27,28),8:(20,21,27,28),9:(20,21,27,28),10:(21,27),11:(21,27),12:(21,22,26,27),13:range(22,27)}
+    P[12]=(11,)
+    body=set(C)
+    for rows in (P,U):
+        for y,xs in rows.items():
+            for x in xs:body.add((X0+x,y))
     for y in range(1,15):
         for x in range(X0+1,X0+31):put(x,y,0xc)
-    body=set()
-    for i,ch in enumerate('CPU'):
-        for r,row in enumerate(L[ch]):
-            for c,v in enumerate(row):
-                if v=='x':body.add((X0+2+i*10+c,2+r))
     for (x,y) in body:put(x,y,8)
     for (x,y) in body:
         for dx in(-1,0,1):

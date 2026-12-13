@@ -177,10 +177,10 @@ def vsj(cur,rom):
             for y in range(198,210):
                 for x in range(x0+57,x0+95):
                     if im[m[(x,y)]] in (1,2):im[m[(x,y)]]=bg
-            L={'C':[".xxxxxxx.","xxxxxxxxx","xx.....xx"]+["xx......."]*4+["xx.....xx","xxxxxxxxx",".xxxxxxx."],
-               'P':["xxxxxxxx.","xxxxxxxxx"]+["xx.....xx"]*2+["xxxxxxxxx","xxxxxxxx."]+["xx......."]*4,
-               'U':["xx.....xx"]*8+["xxxxxxxxx",".xxxxxxx."]}
-            body={(x0+59+i*12+c,199+r) for i,ch in enumerate('CPU') for r,row in enumerate(L[ch]) for c,v in enumerate(row) if v=='x'}
+            L={'C':[".xxxxxx.","xx....xx"]+["x......."]*7+["xx....xx",".xxxxxx."],
+               'P':["xxxxxxx.","xx....xx","x......x","x......x","x......x","xx....xx","xxxxxxx."]+["x......."]*4,
+               'U':["x......x"]*9+["xx....xx",".xxxxxx."]}
+            body={(x0+59+i*10+c,199+r) for i,ch in enumerate('CPU') for r,row in enumerate(L[ch]) for c,v in enumerate(row) if v=='x'}
             for q in body:im[m[q]]=2
             for (x,y) in body:
                 for dx in(-1,0,1):
