@@ -38,3 +38,6 @@ python3 tools/patch_result.py "$OUT/ptBR.sfc" ptBR
 # 1P/2P -> 1J/2J (etiquetas de personagem/luta e teclas) - so ptBR
 python3 tools/patch_jogador.py "$OUT/ptBR.sfc"
 python3 tools/patch_cursor.py "$OUT/ptBR.sfc"   # banners 1P/2P/COM do cursor -> 1J/2J/CPU (so ptBR)
+# Toguro 100% em cinza (como no 1994; so o 100%)
+python3 tools/patch_toguro.py "$OUT/enUS.sfc"
+python3 tools/patch_toguro.py "$OUT/ptBR.sfc"
