@@ -227,3 +227,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - História (todos os capítulos): páginas que continuam na mesma linha agora têm espaço entre elas (ex.: "two! I'll take care of them!!") e a quebra de linha considera a coluna atual; textos que deixavam uma tela quase vazia (órfã) foram encurtados (Yusuke/Kurama 4.28, Koto 13.1, Chu 17.5, Kurama 20.5, Toguro 32.26, Juri 41.9).
 - Encerramento: o til "~" (que aparecia como aspas) foi removido dos textos (Yukina-chan!!, Grr, ...).
 - Encerramento CORRIGIDO: o motor salta por endereço fixo (LDA #$CD37 / #$D50C -> STA $0D0E, código em 0xFBFC e 0xFDB7) para o início do CAST e dos créditos na cena 57; com o roteiro realocado esses endereços caíam nas falas do final de derrota. build_story.py agora recalcula os dois imediatos a partir da posição das páginas 12 e 62 da cena 57. Verificado no emulador (EN e PT): CAST, elenco, STAFF e The End.
+
+## ptBR v1.7 / enUS v1.4
+- Toguro 100%: pele cinza como no jogo de 1994 (antes castanha). Só o 100% muda; o Toguro normal (80%) mantém as cores. No espelho (2P com o mesmo personagem) o cinza é um pouco mais claro. `tools/patch_toguro.py` (paletas 0xFF400/0xFF420 da ROM).
