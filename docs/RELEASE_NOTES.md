@@ -230,3 +230,7 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## ptBR v1.7 / enUS v1.4
 - Toguro 100%: pele cinza como no jogo de 1994 (antes castanha). Só o 100% muda; o Toguro normal (80%) mantém as cores. No espelho (2P com o mesmo personagem) o cinza é um pouco mais claro. `tools/patch_toguro.py` (paletas 0xFF400/0xFF420 da ROM).
+
+## ptBR v1.8 / enUS v1.5 (substituem v1.7 / v1.4)
+- Toguro 100% (forma transformada, de veias): pele cinza como no 1994 (1P: paleta 0xFFCB9; 2P/espelho: 0xFFCD9, cinza um pouco mais claro). `tools/patch_toguro.py`.
+- Correção: a v1.7 / v1.4 tinha pintado de cinza o Toguro normal (80%, paletas 0xFF400/0xFF420) por engano. Nesta versão o Toguro normal volta às cores originais; a v1.7 / v1.4 fica obsoleta.
