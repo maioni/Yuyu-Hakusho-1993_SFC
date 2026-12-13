@@ -145,8 +145,8 @@ def edit_start(d,text):
         if q in m:im[m[q]]=8
     return put_sheet(im,len(d)//32),(tw,th)
 
-JMASK=["...xxxxxxxx",".....xxxx..",".......xx..",".......xx..",".......xx..",".......xx..",".......xx..",".......xx..","x......xx..","xx....xxx..",".xxxxxxx..."]   # J de 11 linhas (altura do "1"), perna longa
-JM=[(r,21+c) for r,row in enumerate(JMASK) for c,ch in enumerate(row) if ch=='x']
+JMASK=["xxxxxxxx.","xx...xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..",".....xx..","xx...xx..","xx...xx..",".xxxxxx.."]   # J de 11 linhas (altura do "1"), perna longa
+JM=[(r,22+c) for r,row in enumerate(JMASK) for c,ch in enumerate(row) if ch=='x']
 def vsj(cur,rom):
     for name,(ent,tile0,pal,spr,_) in VSJ.items():
         e=TABLE+8*ent;g=rom[e+5:e+8];off=((g[2]&0x7f)<<15)|((g[1]<<8|g[0])&0x7fff)
@@ -178,7 +178,7 @@ def vsj(cur,rom):
                 for x in range(x0+57,x0+95):
                     if im[m[(x,y)]] in (1,2):im[m[(x,y)]]=bg
             L={'C':[".xxxxxx.","xx....xx"]+["x......."]*7+["xx....xx",".xxxxxx."],
-               'P':["xxxxxxx.","xx....xx","x......x","x......x","x......x","xx....xx","xxxxxxx."]+["x......."]*4,
+               'P':["xxxxxxx.","xx....xx"]+["x......x"]*4+["xx....xx","xxxxxxx."]+["x......."]*3,
                'U':["x......x"]*9+["xx....xx",".xxxxxx."]}
             body={(x0+59+i*10+c,199+r) for i,ch in enumerate('CPU') for r,row in enumerate(L[ch]) for c,v in enumerate(row) if v=='x'}
             for q in body:im[m[q]]=2

@@ -5,9 +5,8 @@ uso: patch_cursor.py <rom.sfc>"""
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lzp
-J={2:range(4,14),3:range(9,12)}
-for r in range(4,10):J[r]=range(9,12)
-J[10]=[2,3,9,10,11];J[11]=range(2,12);J[12]=range(3,11);J[13]=range(4,10)
+J={2:range(0,9),3:(0,1,2,5,6,7),11:(0,1,2,5,6,7),12:(0,1,2,5,6,7),13:range(1,8)}
+for r in range(4,11):J[r]=(5,6,7)
 CPU={'C':[".xxxxxx.","xxxxxxxx","xx....xx"]+["xx......"]*6+["xx....xx","xxxxxxxx",".xxxxxx."],
      'P':["xxxxxxx.","xxxxxxxx"]+["xx....xx"]*3+["xxxxxxxx","xxxxxxx."]+["xx......"]*5,
      'U':["xx....xx"]*10+["xxxxxxxx",".xxxxxx."]}
@@ -42,9 +41,10 @@ def jota(x0):
 def cpu(g):
     """C original; P e U com o oval do O e do M (tracos finos)"""
     C={(x,y) for y in range(2,14) for x in range(1,10) if g[y][x]==1}
-    P={2:range(12,17),3:range(11,18),4:(11,12,16,17),5:(11,12,16,17),6:(11,12,16,17),7:range(11,18),8:range(12,17),9:(11,12),10:(11,12),11:(11,12),12:(11,12),13:range(10,14)}
-    U={r:(21,22,27,28) for r in range(2,12)}
-    U[12]=range(21,29);U[13]=range(23,27)
+    # P e U na grade do O (colunas 11..17), tracos de 2 px como o original
+    P={2:range(12,17),3:range(11,18),4:(11,12,16,17),5:(11,12,16,17),6:(11,12,16,17),7:range(11,18),8:range(11,17),9:(11,12),10:(11,12),11:(11,12),12:(11,12),13:(11,12)}
+    U={r:(20,21,25,26) for r in range(2,12)}
+    U[12]=range(20,27);U[13]=range(21,26)
     body=set(C)
     for rows in (P,U):
         for y,xs in rows.items():
@@ -54,5 +54,5 @@ def cpu(g):
     shade(g,body)
 if __name__=='__main__':
     rom=bytearray(open(sys.argv[1],'rb').read())
-    edit(rom,0x7f5de,jota(15));edit(rom,0x7f3f1,jota(15));edit(rom,0x77f89,cpu)
+    edit(rom,0x7f5de,jota(16));edit(rom,0x7f3f1,jota(16));edit(rom,0x77f89,cpu)
     open(sys.argv[1],'wb').write(rom)

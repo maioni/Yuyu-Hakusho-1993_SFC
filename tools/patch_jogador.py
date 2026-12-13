@@ -7,7 +7,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
 OFF=0x78000
 # J no estilo do P original (traco de 2 px, barra de 8 px de 1 linha) = mesmo J da placa do tipo de combate
-J=["########.",".....##.."]+[".....##.."]*7+["##...##..","##...##..",".######.."]
+J=["########.","##...##..",".....##.."]+[".....##.."]*6+["##...##..","##...##..",".######.."]
 def run(rom):
     sz=lzp.size(rom[OFF:OFF+0x4000]);d=bytearray(lzp.dec(rom[OFF:OFF+0x4000]))
     def tp(x,y):return (y//8)*16+x//8,(y%8)*2,7-x%8
@@ -31,10 +31,10 @@ def run(rom):
     # COM -> CPU no estilo do COM original: o C fica; P e U seguem o oval do O e do M (tracos finos, contorno de 1 px)
     X0=64
     C={(x,y) for y in range(1,15) for x in range(X0+1,X0+10) if get(x,y)==8}
-    P={12:range(12,17),3:(11,12,16,17),4:(11,17),5:(11,17),6:(11,17),7:(11,12,16,17),8:range(11,17),9:(11,),10:(11,),11:(11,),12:(11,),13:(10,11,12)}
-    P[12]=(11,);P[2]=range(12,17)
-    U={2:(20,21,27,28),3:(21,27),4:(21,27),5:(21,27),6:(20,21,27,28),7:(20,21,27,28),8:(20,21,27,28),9:(20,21,27,28),10:(21,27),11:(21,27),12:(21,22,26,27),13:range(22,27)}
-    P[12]=(11,)
+    # P e U na grade do O original (colunas 10..18; contorno 1 px); U = O deslocado 10 colunas, sem a tampa de cima
+    P={2:range(12,17),3:(11,12,16,17),4:(11,17),5:(11,17),6:(11,17),7:(10,11,17,18),8:(10,11,17,18),9:(11,12,16,17),10:range(10,17),11:(10,11),12:(10,11),13:(10,11)}
+    U={2:(11,17),3:(11,17),4:(11,17),5:(11,17),6:(10,11,17,18),7:(10,11,17,18),8:(10,11,17,18),9:(10,11,17,18),10:(11,17),11:(11,17),12:(11,12,16,17),13:range(12,17)}
+    U={y:tuple(c+10 for c in xs) for y,xs in U.items()}
     body=set(C)
     for rows in (P,U):
         for y,xs in rows.items():

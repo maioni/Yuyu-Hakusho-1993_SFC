@@ -240,3 +240,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## 1993 ptBR v1.10
 - COM→CPU e 1P/2P→1J/2J (etiquetas, banners do cursor e placas "1J VS CPU"/"1J VS 2J") redesenhados no estilo do original (traço fino, cantos arredondados). enUS inalterado.
+
+## 1993 ptBR v1.11
+- J com serifa no topo (como o 1 e o P originais) nas etiquetas, banners e placas; CPU refeito na grade do O do COM original (P com bojo maior, contornos limpos). enUS inalterado.
