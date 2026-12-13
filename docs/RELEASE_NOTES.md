@@ -243,3 +243,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## 1993 ptBR v1.11
 - J com serifa no topo (como o 1 e o P originais) nas etiquetas, banners e placas; CPU refeito na grade do O do COM original (P com bojo maior, contornos limpos). enUS inalterado.
+
+## 1993 ptBR v1.12
+- Etiqueta CPU com as mesmas formas do 1994 (tracos de 1 px, 12 linhas). enUS inalterado.

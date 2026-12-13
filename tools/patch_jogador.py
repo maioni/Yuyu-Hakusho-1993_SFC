@@ -30,15 +30,11 @@ def run(rom):
                     if (x+dx,y+dy) not in body and get(x+dx,y+dy)!=5:put(x+dx,y+dy,1)
     # COM -> CPU no estilo do COM original: o C fica; P e U seguem o oval do O e do M (tracos finos, contorno de 1 px)
     X0=64
-    C={(x,y) for y in range(1,15) for x in range(X0+1,X0+10) if get(x,y)==8}
-    # P e U na grade do O original (colunas 10..18; contorno 1 px); U = O deslocado 10 colunas, sem a tampa de cima
-    P={2:range(12,17),3:(11,12,16,17),4:(11,17),5:(11,17),6:(11,17),7:(10,11,17,18),8:(10,11,17,18),9:(11,12,16,17),10:range(10,17),11:(10,11),12:(10,11),13:(10,11)}
-    U={2:(11,17),3:(11,17),4:(11,17),5:(11,17),6:(10,11,17,18),7:(10,11,17,18),8:(10,11,17,18),9:(10,11,17,18),10:(11,17),11:(11,17),12:(11,12,16,17),13:range(12,17)}
-    U={y:tuple(c+10 for c in xs) for y,xs in U.items()}
-    body=set(C)
-    for rows in (P,U):
-        for y,xs in rows.items():
-            for x in xs:body.add((X0+x,y))
+    # CPU com as mesmas formas do 1994 (tracos de 1 px, 12 linhas, contorno 1 px)
+    L={'C':[".xxxxx.","xx...xx"]+["x......"]*8+["xx...xx",".xxxxx."],
+       'P':["xxxxx..","xx...xx"]+["x.....x"]*4+["xx...xx","xxxxxxx"]+["x......"]*4,
+       'U':["x.....x"]*10+["xx...xx",".xxxxx."]}
+    body={(X0+3+i*9+c,2+r) for i,k in enumerate('CPU') for r,row in enumerate(L[k]) for c,v in enumerate(row) if v=='x'}
     for y in range(1,15):
         for x in range(X0+1,X0+31):put(x,y,0xc)
     for (x,y) in body:put(x,y,8)
