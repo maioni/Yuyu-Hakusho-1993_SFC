@@ -252,3 +252,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## 1993 enUS v1.7
 - Tela de teclas: DODGE e BLOCK com a mesma fonte e tamanho (o O e o K de BLOCK estavam diferentes). ptBR inalterado.
+
+## 1993 ptBR v1.14 / enUS v1.8
+- Tela de teclas: rotulo TEC redesenhado em altura cheia (10 px), no mesmo padrao do MP/PULO. Igual nos dois idiomas.

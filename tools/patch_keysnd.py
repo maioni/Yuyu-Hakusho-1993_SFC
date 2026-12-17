@@ -166,6 +166,7 @@ def main():
                     Pb,wb,hb=norm(bigs(t,sc)[0])
                     if wb<=inner:P,w,h=Pb,wb,hb;break
                 if blk==KEY and grid[0][0] in (0,4):P,w,h=Pt,wt,ht
+                if blk==KEY and grid[0][0]==0x22:P,w,h=norm(bigs(t,0.6,1)[0])   # TEC: altura cheia, 15 px de largura
                 assert w<=inner+2,(t,w,inner)
                 ox=(Wd-w)//2;oy=(H-h)//2
                 pts={(ox+a,oy+b) for a,b in P}
@@ -191,6 +192,7 @@ def main():
                             if TINY[ch][b][a]:pts.add((6+a,y0+i*(ch_h+gap)+b))
                 olp=with_ol(pts)
             for (x,y),(tt,px,py) in loc.items():
+                if x==0 and grid[0][0]==0x22 and blk==KEY and (x,y) in pts:setpx(d,tt,px,py,ink)   # TEC: o T usa a coluna 0
                 if x==0 or y==0 or (x==Wd-1 and not (blk==KEY and grid[0][0] in (0x22,0x2a))) or y==H-1:continue
                 o=getpx(d,tt,px,py)
                 if mode=='c':

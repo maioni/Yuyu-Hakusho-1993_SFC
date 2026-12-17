@@ -8,7 +8,7 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 12/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-**Current version: enUS v1.7 / ptBR v1.13.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Current version: enUS v1.8 / ptBR v1.14.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
 - English: `en/patch/YuYuHakusho1993_enUS_v1.6.ips`
@@ -17,7 +17,7 @@ Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super F
 Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched ROM is 4 MB. Older patches are kept in the same folders.
 
 ### Highlights of the latest versions
-- **Toguro 100% recolored (ptBR v1.9+ / enUS v1.7):** the transformed, veined form now has the gray skin of the 1994 game (instead of the reddish JP palette); with two players on the same character, player 2 gets the beige alternate palette, as in 1994. Only the 100% form changes — the normal (80%) Toguro keeps its original colors. See the before/after tiles in the preview.
+- **Toguro 100% recolored (ptBR v1.9+ / enUS v1.8):** the transformed, veined form now has the gray skin of the 1994 game (instead of the reddish JP palette); with two players on the same character, player 2 gets the beige alternate palette, as in 1994. Only the 100% form changes — the normal (80%) Toguro keeps its original colors. See the before/after tiles in the preview.
 - **1J / 2J / CPU tags (ptBR v1.10–v1.12):** the J has a serif top bar like the original "1" and "P"; the CPU tag uses the same letter shapes as the 1994 game. Applies to tags, cursor banners and the "1J VS CPU / 1J VS 2J" plates. enUS keeps the original 1P / 2P / COM.
 - Title screen credit line "PT-BR MAIONI-2026" / "EN-US MAIONI-2026", centered copyright lines (v1.3–v1.6).
 
@@ -31,7 +31,7 @@ Battle text (speech and move names), Story mode script, menus, headers, HUD labe
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 12/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
 
-**Versão atual: enUS v1.7 / ptBR v1.13.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Versão atual: enUS v1.8 / ptBR v1.14.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
 - Inglês: `en/patch/YuYuHakusho1993_enUS_v1.6.ips`
@@ -40,7 +40,7 @@ Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super 
 Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam nas mesmas pastas.
 
 ### Destaques das últimas versões
-- **Toguro 100% recolorido (ptBR v1.9+ / enUS v1.7):** a forma transformada, de veias, agora tem a pele cinza do jogo de 1994 (antes a paleta avermelhada do original japonês); com dois jogadores no mesmo personagem, o jogador 2 recebe a paleta alternativa bege, como em 1994. Só o 100% muda — o Toguro normal (80%) mantém as cores originais. Veja os quadros antes/depois na imagem de preview.
+- **Toguro 100% recolorido (ptBR v1.9+ / enUS v1.8):** a forma transformada, de veias, agora tem a pele cinza do jogo de 1994 (antes a paleta avermelhada do original japonês); com dois jogadores no mesmo personagem, o jogador 2 recebe a paleta alternativa bege, como em 1994. Só o 100% muda — o Toguro normal (80%) mantém as cores originais. Veja os quadros antes/depois na imagem de preview.
 - **Etiquetas 1J / 2J / CPU (ptBR v1.10–v1.12):** o J tem a barra de cima com serifa como o "1" e o "P" originais; a etiqueta CPU usa as mesmas formas de letra do jogo de 1994. Vale para etiquetas, banners do cursor e placas "1J VS CPU / 1J VS 2J". O enUS mantém 1P / 2P / COM originais.
 - Crédito "PT-BR MAIONI-2026" / "EN-US MAIONI-2026" na tela de título e linhas de copyright centralizadas (v1.3–v1.6).
 
