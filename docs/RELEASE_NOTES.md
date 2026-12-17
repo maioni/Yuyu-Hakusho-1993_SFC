@@ -255,3 +255,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## 1993 ptBR v1.14 / enUS v1.8
 - Tela de teclas: rotulo TEC redesenhado em altura cheia (10 px), no mesmo padrao do MP/PULO. Igual nos dois idiomas.
+
+## 1993 ptBR v1.15 / enUS v1.9
+- Tela de SOM: o ponto de "No." voltou e o lixo grafico ao lado sumiu. Causa: o gancho de OAM do capitao (patch_cap) gastava ciclos demais no NMI e a DMA de VRAM perdia os ultimos bytes. O gancho agora usa um pre-teste barato por posicao.
