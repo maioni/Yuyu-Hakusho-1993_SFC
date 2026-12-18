@@ -258,3 +258,6 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## 1993 ptBR v1.15 / enUS v1.9
 - Tela de SOM: o ponto de "No." voltou e o lixo grafico ao lado sumiu. Causa: o gancho de OAM do capitao (patch_cap) gastava ciclos demais no NMI e a DMA de VRAM perdia os ultimos bytes. O gancho agora usa um pre-teste barato por posicao.
+
+## 1993 ptBR v1.16
+- Tela de teclas (2J): rotulos SOCO FORT / SOCO FRAC voltam ao layout da v1.12 (seta antes do texto), a pedido. Mantidos DEFESA/ESQUIVA, TEC e a correcao da tela de som. enUS segue em v1.9.

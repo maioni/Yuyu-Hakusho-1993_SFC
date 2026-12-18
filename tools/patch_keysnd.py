@@ -137,8 +137,10 @@ def main():
             nsp=len(grid[0])
             if lang=='ptBR':
                 l1,l2,ar=PT2[grid[0][0]]
-                if ar:   # soco: texto completo na metade esquerda (centrado), seta na metade direita (comum aos dois rotulos)
-                    pts=line_pts(l1,(16-(len(l1)*4-1))//2,3)|line_pts(l2,(16-(len(l2)*4-1))//2,9)|tri(ar,21,6)
+                if ar:   # soco: layout da v1.12 (seta antes do texto, 1a linha atravessa as duas metades)
+                    w1=len(l1)*4-1+6;x1=max((32-w1)//2,1)
+                    w2=len(l2)*4-1;x2=max((16-w2)//2,1)
+                    pts=line_pts(l1,x1+6,3)|line_pts(l2,x2,9)|tri(ar,x1,4)
                 else:    # defesa: linha 1 centrada nos 32 px; linha 2 termina no 'A' comum (x=17), ALT|A / BAIX|A
                     w1=len(l1)*4-1
                     pts=line_pts(l1,(32-w1)//2,3)|line_pts(l2[:-1],17-4*(len(l2)-1),9)|line_pts(l2[-1],17,9)
