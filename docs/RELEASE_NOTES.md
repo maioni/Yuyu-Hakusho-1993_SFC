@@ -261,3 +261,12 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 
 ## 1993 ptBR v1.16
 - Tela de teclas (2J): rotulos SOCO FORT / SOCO FRAC voltam ao layout da v1.12 (seta antes do texto), a pedido. Mantidos DEFESA/ESQUIVA, TEC e a correcao da tela de som. enUS segue em v1.9.
+
+## 1993 ptBR v2.0 / enUS v2.0
+- Paletas alternativas na seleção: L / R alternam paleta 1 / 2 do lutador sob o cursor (retrato com moldura dourada), refletidas na tela VS e na luta. Mesmo lutador com paletas diferentes = luta normal.
+- Toguro com 4 opções (normal, alternativo, 100%, 100% alternativo) e transformações liberadas sem código; retrato do Toguro 100% portado do jogo de 1994. A animação de abertura do 100% dispara quando um dos lados escolhe o 100%.
+- Torneio escondido (mesmo lutador e mesma paleta contra a CPU): placa da CPU "Torneio" / "Tourney" e ícone "?" do 1994 na célula; a ordem dos adversários segue a lógica do original (testado até o FIN, 19 lutas, igual ao JP).
+- Legenda em sprites acima e abaixo do letreiro 熱闘!激闘!! / 首くくり島!!! (ptBR e enUS).
+- PRESSIONE START centralizado na tela de título (ptBR).
+- Cabeçalho 大会の記録がちがいませんか? traduzido: "Registro errado?" / "Record mismatch?".
+- Preview do repositório atualizado com as novidades.

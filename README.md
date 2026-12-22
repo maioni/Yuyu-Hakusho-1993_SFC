@@ -8,15 +8,19 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-**Current version: enUS v1.9 / ptBR v1.16.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Current version: enUS v2.0 / ptBR v2.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- English: `en/patch/YuYuHakusho1993_enUS_v1.9.ips`
-- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v1.16.ips`
+- English: `en/patch/YuYuHakusho1993_enUS_v2.0.ips`
+- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v2.0.ips`
 
 Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched ROM is 4 MB. Older patches are kept in the same folders.
 
 ### Highlights of the latest versions
+- **v2.0 — alternate palettes:** on character select, L / R on the cursor switches the fighter between palette 1 and 2 (gold frame on the portrait); the choice shows on the VS screen and in the fight. Same fighter with different palettes is a normal match.
+- **v2.0 — Toguro 100% and transformations without the secret code:** Toguro has four options on select (normal, alternate, 100%, 100% alternate), with the 1994 portrait for the 100% form.
+- **v2.0 — hidden tournament mode:** picking the same fighter (same palette) against the CPU starts the hidden tournament of the original; the CPU plate reads "Torneio"/"Tourney" and the cell gets the 1994 "?" icon. Opponent order follows the original logic.
+- **v2.0 — subtitles** for the red Kubikukuri Island sign, centered PRESSIONE START (ptBR) and the last untranslated header ("Registro errado?" / "Record mismatch?") translated.
 - **Toguro 100% recolored (ptBR v1.9+ / enUS v1.9):** the transformed, veined form now has the gray skin of the 1994 game (instead of the reddish JP palette); with two players on the same character, player 2 gets the beige alternate palette, as in 1994. Only the 100% form changes — the normal (80%) Toguro keeps its original colors. See the before/after tiles in the preview.
 - **1J / 2J / CPU tags (ptBR v1.10–v1.12):** the J has a serif top bar like the original "1" and "P"; the CPU tag uses the same letter shapes as the 1994 game. Applies to tags, cursor banners and the "1J VS CPU / 1J VS 2J" plates. enUS keeps the original 1P / 2P / COM.
 - Title screen credit line "PT-BR MAIONI-2026" / "EN-US MAIONI-2026", centered copyright lines (v1.3–v1.6).
@@ -31,7 +35,7 @@ Battle text (speech and move names), Story mode script, menus, headers, HUD labe
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
 
-**Versão atual: enUS v1.9 / ptBR v1.16.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Versão atual: enUS v2.0 / ptBR v2.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
 - Inglês: `en/patch/YuYuHakusho1993_enUS_v1.9.ips`
@@ -40,6 +44,10 @@ Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super 
 Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam nas mesmas pastas.
 
 ### Destaques das últimas versões
+- **v2.0 — paletas alternativas:** na seleção, L / R sobre o cursor alternam o lutador entre a paleta 1 e a 2 (moldura dourada no retrato); a escolha aparece na tela VS e na luta. Mesmo lutador com paletas diferentes é uma luta normal.
+- **v2.0 — Toguro 100% e transformações sem o código secreto:** o Toguro tem quatro opções na seleção (normal, alternativo, 100%, 100% alternativo), com o retrato do 100% vindo do jogo de 1994.
+- **v2.0 — modo torneio escondido:** escolher o mesmo lutador (mesma paleta) contra a CPU inicia o torneio escondido do original; a placa da CPU mostra "Torneio"/"Tourney" e a célula recebe o ícone "?" do 1994. A ordem dos adversários segue a lógica original.
+- **v2.0 — legendas** do letreiro vermelho da Ilha Kubikukuri, PRESSIONE START centralizado (ptBR) e o último cabeçalho sem tradução ("Registro errado?" / "Record mismatch?") traduzido.
 - **Toguro 100% recolorido (ptBR v1.9+ / enUS v1.9):** a forma transformada, de veias, agora tem a pele cinza do jogo de 1994 (antes a paleta avermelhada do original japonês); com dois jogadores no mesmo personagem, o jogador 2 recebe a paleta alternativa bege, como em 1994. Só o 100% muda — o Toguro normal (80%) mantém as cores originais. Veja os quadros antes/depois na imagem de preview.
 - **Etiquetas 1J / 2J / CPU (ptBR v1.10–v1.12):** o J tem a barra de cima com serifa como o "1" e o "P" originais; a etiqueta CPU usa as mesmas formas de letra do jogo de 1994. Vale para etiquetas, banners do cursor e placas "1J VS CPU / 1J VS 2J". O enUS mantém 1P / 2P / COM originais.
 - Crédito "PT-BR MAIONI-2026" / "EN-US MAIONI-2026" na tela de título e linhas de copyright centralizadas (v1.3–v1.6).
