@@ -60,6 +60,8 @@ def L(name):
 
 RETRATOS = 0x7F2B9                 # paletas de objeto 0-4 dos retratos da seleção
 ATTR = [0x36] * 7 + [0x34, 0x38, 0x34, 0x36, 0x38, 0x38, 0x30, 0x36, 0x32, 0x36, 0x36]   # atributo dos objetos $04CB+$20k
+TILE9 = [0x00, 0x08, 0x20, 0x28, 0x40, 0x48, 0x60, 0x68, 0x80, 0x88, 0xa0, 0xa8, 0xc0, 0xc8, 0xe0, 0xe8,
+         0x100, 0x108]   # 1º tile (9 bits) das peças de cada retrato
 MOLDURA = 0x3BBF                   # moldura do retrato (cor 1, branca) em dourado claro: sinal da paleta 2
 
 
@@ -94,7 +96,7 @@ def build(r, secretos=False):
     a = Asm(0x8000)
     v, c = le(VAR, 3).hex(), le(VAR + 4, 3).hex()
     # ---- $8B:C4A6 (A = botões recém-apertados, ($50) = cursor, $52 = lista de destino; X/Y do chamador)
-    a(L('lr'), '48 293000', ('b', 0xf0, 'nada'),
+    a(L('lr'), '48 20', ('w', 'quest'), '68 48 293000', ('b', 0xf0, 'nada'),
       'da a552 c94e02', ('b', 0xf0, 'p0'), 'a20200', ('b', 0x80, 'px'))
     a(L('p0'), 'a20000')
     a(L('px'), 'b250 df' + c, ('b', 0xf0, 'mesma'),
@@ -103,7 +105,7 @@ def build(r, secretos=False):
     a(L('mesma'), 'b250 c92200', ('b', 0xd0, 'simples'), '20', ('w', 'seg'), ('b', 0xf0, 'simples'),
       'bf' + v + ' 1a 290300', ('b', 0x80, 'guarda'))
     a(L('simples'), 'bf' + v + ' 490100')
-    a(L('guarda'), '9f' + v, 'b250 20', ('w', 'pinta'), 'fa',
+    a(L('guarda'), '9f' + v, '20', ('w', 'qrest'), 'b250 20', ('w', 'pinta'), 'fa',
       'ad7800 29cfff 8d7800 ad7000 29cfff 8d7000', ('J', 'nada'))                                        # o original não consome L/R: sem isto alterna a cada quadro
     # segredo ativo? ($7E:FFF8 = super/YABAYABA, ou $021C = 4 = BABABABA): A != 0
     a(L('seg'), 'aff8ff7e', ('b', 0xd0, 'segs'), 'ad1c02 490400', ('b', 0xf0, 'seg1'), 'a90000 60')
@@ -158,8 +160,30 @@ def build(r, secretos=False):
     a(L('c2z'), 'a90000')
     a(L('c2w'), '8d9211')
     a('ad9811 cd1810', ('b', 0xd0, 'fim'),
-      'ad1210 49ffff 8d9211 ad9811 cd1810')                          # mesmo lutador: o outro tom
+      'ad1210 49ffff 8d9211',                                        # mesmo lutador: o outro tom
+      'ad5802 cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'torn'), 'af' + le(VAR + 2, 3).hex(), ('b', 0xd0, 'fim'))
+    a(L('torn'), 'ad9811 cd1810')                                    # Z=1: torneio do modo super (original)
     a(L('fim'), '6b')
+    # ---- aviso do modo torneio: na 2ª escolha (lista $0258), com o modo super, o cursor sobre o mesmo lutador
+    # da 1ª escolha mostra o retrato "?" (de 1994, tiles livres $160, paleta 3) = adversários sorteados.
+    # L/R nessa célula (paleta 2) tira o aviso e a luta vira espelho normal.
+    tq, tqa, tqo = le(0x7FFE14, 3).hex(), le(0x7FFE16, 3).hex(), le(0x7FFE18, 3).hex()
+    a(L('quest'), 'da 5a a552 c95802', ('b', 0xd0, 'qoff'), 'aff8ff7e', ('b', 0xf0, 'qoff'),
+      'b250 cd4e02', ('b', 0xd0, 'qoff'), 'cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'qon1'),
+      'af' + le(VAR + 2, 3).hex(), ('b', 0xd0, 'qoff'))
+    a(L('qon1'), ('J', 'qon'))
+    a(L('qoff'), '20', ('w', 'qrest'))
+    a(L('qend'), '7a fa 60')
+    a(L('qon'), 'b250 1a 1a cf' + tq, ('b', 0xd0, 'qnew'), ('J', 'qend'))
+    a(L('qnew'), '20', ('w', 'qrest'),
+      'b250 0a 0a 0a 0a aa bdca04 8f' + tqa,
+      'b250 aa bf', ('w', 'qofs'), bytes([BANK]), '8f' + tqo,
+      'b250 0a 0a 0a 0a aa af' + tqa + ' 2900f1 090006 18 6f' + tqo + ' 9dca04',
+      'e220 a901 8d0043 a918 8d0143 a980 8d1001 a9%02x 8d0443 a901 8588 c220' % BANK,
+      'a90003 8d0543 a90036 8dd000 a9', ('w', 'tilq'), '8d0243',             # tiles -> VRAM $3600 (tile $160)
+      'b250 1a 1a 8f' + tq, ('J', 'qend'))
+    a(L('qrest'), 'af' + tq, ('b', 0xf0, 'qr1'), '3a 3a 0a 0a 0a 0a aa af' + tqa + ' 9dca04 a90000 8f' + tq)
+    a(L('qr1'), '60')
     # ---- tela de VS ($8B:AE64/AE8A): o original só previa a paleta 2 no espelho (copia o retrato da esquerda)
     # $8B:AED5 (passo seguinte aos retratos): copia as cores alternativas do próprio lutador para a paleta
     # do retrato (pal 0 = esquerda, pal 1 = direita); fonte = $8B:B919[slot] -> [end16][banco] + $20
@@ -179,6 +203,8 @@ def build(r, secretos=False):
     a(L('rtbl'), retratos_pal2(r))
     t100 = open(os.path.join(os.path.dirname(__file__), 'toguro100_retrato94.bin'), 'rb').read()
     a(L('til100'), t100[:0x300], L('pal100'), t100[0x300:])
+    a(L('tilq'), open(os.path.join(os.path.dirname(__file__), 'aleatorio_retrato94.bin'), 'rb').read())
+    a(L('qofs'), b''.join(le(0x160 - t) for t in TILE9))
     code, lab = a.build()
 
     base = fo(BANK, 0x8000)
@@ -202,6 +228,9 @@ def build(r, secretos=False):
         o = fo(0x8b, 0xd1a4)
         assert r[o:o + 7] == bytes.fromhex('a900008ff8ff7e')
         r[o:o + 3] = bytes.fromhex('4ce5d1')
+        o = fo(0x8b, 0xae04)                                  # luta normal: o original desliga o modo super
+        assert r[o:o + 7] == bytes.fromhex('a900008ff8ff7e')
+        r[o + 3:o + 7] = b'\xea' * 4
     return r
 
 

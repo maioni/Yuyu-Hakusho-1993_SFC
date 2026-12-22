@@ -20,3 +20,10 @@ Técnico: código em `$EE:8000`; ganchos em `$8B:C4A6` (entrada da seleção) e 
 Código secreto do original (Combate Livre → senha, segurando L+R no **controle 2** ao confirmar):
 `XXXXXXXX` ou `BABABABA` = todos os lutadores; `YABAYABA` = todos + modo super (`$7E:FFF8`).
 Sem L+R aparece a mensagem `大会の記録がちがいませんか?` (texto 0x0416, ainda sem tradução).
+
+Modo torneio escondido (original): com o modo super, escolher o mesmo lutador dos dois lados leva a uma
+sequência de lutas contra 12 adversários sorteados na ilha Kubikukuri (modo $10, `$0202 = $0A`,
+lista em `$0180`, `$80:DB19`). Aviso: na 2ª escolha, o cursor sobre o lutador da 1ª escolha mostra o
+retrato "?" (lutador aleatório, de 1994: `aleatorio_retrato94.bin`, tiles livres $160, paleta 3).
+L/R nessa célula (paleta 2) tira o aviso e a luta vira espelho normal. Na branch de secretos o modo
+super não se apaga depois de uma luta normal (o original zera `$7E:FFF8` em `$8B:AE04`).
