@@ -6,7 +6,8 @@ uso: patch_headers.py <rom.sfc> <enUS|ptBR> [preview.png]"""
 import sys,os,json
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import lzp
-TILES=0x6ce87;MAP=0x7ddab;NAMES_OFF=0x7ba39
+TILES=0x6ce87;MAP=0x7ddab;NAMES_OFF=0x7ba39;MAP2=0x7e9d1
+TXT2=('Record mismatch?','Registro errado?')
 TXT={ # indice da faixa: (enUS, ptBR)
  0:("START was pressed!","START apertado!"),
  1:("Choose a game mode","Qual modo de jogo?"),
@@ -174,6 +175,33 @@ def main():
     e=lzp.enc(bytes(NB));print('nomes',len(e),'/',nsz)
     if len(e)>nsz:raise SystemExit('nomes maior que o bloco')
     rom[NAMES_OFF:NAMES_OFF+nsz]=lzp.pad(e,nsz)
+    # 2o bloco de frases ($8F:E9D1 -> $7F:1900): frase 6 (indice $16 de $8B:A7AD) = 大会の記録がちがいませんか?
+    # (senha do Combate Livre confirmada sem L+R no controle 2). Usa os tiles livres do pool e os da propria frase.
+    M2=bytearray(lzp.dec(bytes(rom[MAP2:])));m2sz=lzp.size(bytes(rom[MAP2:]))
+    own={(M2[(6*64+i)*2]|M2[(6*64+i)*2+1]<<8)&0x3ff for i in range(64)}-{0}
+    other={(M2[i]|M2[i+1]<<8)&0x3ff for i in range(0,len(M2)-1,2) if not 6*128<=i<7*128}
+    other|={(M[i]|M[i+1]<<8)&0x3ff for i in range(0,len(M)-1,2)}
+    free=sorted(set(pool[len(uniq):])|(own-other))
+    t2=TXT2[0 if lang=='enUS' else 1]
+    P2,w2=layout(t2,-1);assert w2<=126,(t2,w2);o2=(128-w2)//2
+    P2={(a+o2,b) for a,b in P2}
+    c2={}
+    for r in range(2):
+        for c in range(16):
+            px=[[1 if (c*8+x,r*8+y) in P2 else 0 for x in range(8)] for y in range(8)]
+            key=bytes(v for row in px for v in row)
+            if any(key) and key not in c2:
+                assert free,'faltam tiles para a frase 22'
+                n=free.pop(0);c2[key]=n
+                for y in range(8):
+                    T[n*16+y*2]=sum(key[y*8+x]<<(7-x) for x in range(8));T[n*16+y*2+1]=0
+            o=((6*2+r)*32+c)*2;v=c2[key] if any(key) else 0
+            M2[o]=v&255;M2[o+1]=(M2[o+1]&0xfc)|(v>>8)
+        for c in range(16,32):
+            o=((6*2+r)*32+c)*2;M2[o]=0;M2[o+1]&=0xfc
+    e=lzp.enc(bytes(M2));print('frases extra',len(e),'/',m2sz,'tiles livres depois',len(free))
+    if len(e)>m2sz:raise SystemExit('bloco de frases extra maior que o original')
+    rom[MAP2:MAP2+m2sz]=lzp.pad(e,m2sz)
     for off,data,osz,name in ((TILES,T,tsz,'tiles'),(MAP,M,msz,'mapa')):
         e=lzp.enc(bytes(data))
         print(name,len(e),'/',osz)

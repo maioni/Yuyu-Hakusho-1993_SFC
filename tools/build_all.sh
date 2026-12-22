@@ -41,3 +41,6 @@ python3 tools/patch_cursor.py "$OUT/ptBR.sfc"   # banners 1P/2P/COM do cursor ->
 # Toguro 100% em cinza (como no 1994; so o 100%)
 python3 tools/patch_toguro.py "$OUT/enUS.sfc"
 python3 tools/patch_toguro.py "$OUT/ptBR.sfc"
+# legenda do letreiro 熱闘!激闘!! / 首くくり島!!! (abertura da ilha Kubikukuri)
+python3 tools/patch_kubikukuri.py "$OUT/enUS.sfc" enUS
+python3 tools/patch_kubikukuri.py "$OUT/ptBR.sfc" ptBR

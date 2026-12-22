@@ -160,7 +160,7 @@ def main():
     cands=[]
     for row0,text,ink,bold,yo in jobs:
         L=[]
-        for DX,DY in [(a_,b2) for a_ in {19:range(-1,2),21:range(1,4)}.get(row0,range(-14,15)) for b2 in ((0,) if ink in (1,6) else (0,-1,-2) if not bold else (0,))]:
+        for DX,DY in [(a_,b2) for a_ in {19:range(-1,2),21:range(1,4),28:range(0,1)}.get(row0,range(-14,15)) for b2 in ((0,) if ink in (1,6) else (0,-1,-2) if not bold else (0,))]:
             c0,nc,tl=build(text,ink,bold,yo,DX,DY)
             n=len({tuple(map(tuple,r)) for r in tl.values() if any(any(x) for x in r)})
             L.append((n,c0,nc,tl))
