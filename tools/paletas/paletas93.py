@@ -8,10 +8,11 @@ Com secretos=True: qualquer senha no Combate Livre libera todos os lutadores e o
 
 Uso: python3 tools/paletas/paletas93.py ROM_traduzida.sfc saida.sfc [--secretos]
 """
+import os
 import sys
 
 BANK = 0xEE                     # banco livre ($EE:8000 = arquivo 0x370000)
-VAR = 0x7FF000                  # +p: paleta (0/1); +4+p: célula escolhida (p = 0 lista $024E, 2 lista $0258)
+VAR = 0x7FFE00                  # +p: paleta (0/1); +4+p: célula escolhida (p = 0 lista $024E, 2 lista $0258)
 
 
 def fo(b, a):
@@ -37,7 +38,7 @@ class Asm:
             if isinstance(it, tuple) and it[0] == ':':
                 labels[it[1]] = pos
             else:
-                pos += len(it) if isinstance(it, bytes) else 2
+                pos += len(it) if isinstance(it, bytes) else (3 if it[0] == 'J' else 2)
         out = bytearray()
         for it in self.items:
             if isinstance(it, bytes):
@@ -46,6 +47,8 @@ class Asm:
                 off = labels[it[2]] - (self.org + len(out) + 2)
                 assert -128 <= off < 128, it
                 out += bytes([it[1], off & 255])
+            elif it[0] == 'J':
+                out += b'\x4c' + le(labels[it[1]])
             elif it[0] == 'w':
                 out += le(labels[it[1]])
         return bytes(out), labels
@@ -96,16 +99,26 @@ def build(r, secretos=False):
     a(L('p0'), 'a20000')
     a(L('px'), 'b250 df' + c, ('b', 0xf0, 'mesma'),
       '9f' + c + ' a90000 9f' + v)                                   # célula nova: paleta 1
-    a(L('mesma'), 'bf' + v + ' 490100 9f' + v, 'b250 20', ('w', 'pinta'), 'fa')   # alterna 1 <-> 2 + retrato
+    # estado: bit 0 = paleta 2; bit 1 = Toguro 100% (só a célula $22, só com o segredo ativo)
+    a(L('mesma'), 'b250 c92200', ('b', 0xd0, 'simples'), '20', ('w', 'seg'), ('b', 0xf0, 'simples'),
+      'bf' + v + ' 1a 290300', ('b', 0x80, 'guarda'))
+    a(L('simples'), 'bf' + v + ' 490100')
+    a(L('guarda'), '9f' + v, 'b250 20', ('w', 'pinta'), 'fa',
+      'ad7800 29cfff 8d7800 ad7000 29cfff 8d7000', ('J', 'nada'))                                        # o original não consome L/R: sem isto alterna a cada quadro
+    # segredo ativo? ($7E:FFF8 = super/YABAYABA, ou $021C = 4 = BABABABA): A != 0
+    a(L('seg'), 'aff8ff7e', ('b', 0xd0, 'segs'), 'ad1c02 490400', ('b', 0xf0, 'seg1'), 'a90000 60')
+    a(L('seg1'), 'a90100')
+    a(L('segs'), '60')
     a(L('nada'), '68 890008', ('b', 0xd0, 'dpad'), '5cabc48b')       # BIT #$0800 original
     a(L('dpad'), '5cc8c48b')
     # ---- pinta: A = célula, X = p; só um retrato por vez usa a paleta de objeto 5 (a única livre)
     # T_C = célula pintada + 2 (0 = nenhuma); T_A = atributo original; objeto do retrato em $04C0 + $10*célula
-    tc, ta = le(0x7FF00C, 3).hex(), le(0x7FF00E, 3).hex()
-    st4 = 'e220 9dcb04 c220'
+    tc, ta = le(0x7FFE0C, 3).hex(), le(0x7FFE0E, 3).hex()
+    st4 = 'e220 9dcb04 9eca04 c220'                                   # atributo + base de tile 0
     a(L('pinta'), '48 da af' + tc, ('b', 0xf0, 'pnova'),
       '3a 3a 0a 0a 0a 0a aa af' + ta, st4, 'a90000 8f' + tc)              # devolve a anterior
-    a(L('pnova'), 'bf' + v, ('b', 0xf0, 'psai'),
+    a(L('pnova'), 'a301 aa bf' + v, ('b', 0xf0, 'psai'), '290200', ('b', 0xf0, 'pnorm'), ('J', 'p100'))
+    a(L('pnorm'), 'bf' + v, ('b', 0xf0, 'psai'),
       'a303 0a 0a 0a 0a aa bdcb04 29ff00 8f' + ta,
       'a303 0a 0a 0a 0a aa a0a009')
     a(L('pcp'), 'bf', ('w', 'rtbl'), bytes([BANK]), 'da bb 9f00007e fa e8 e8 c8 c8 8a 291f00', ('b', 0xd0, 'pcp'),
@@ -114,13 +127,37 @@ def build(r, secretos=False):
     a(L('pd2'), 'a303 0a 0a 0a 0a aa af' + ta + ' 29f100 090a00', st4,
       'a303 1a 1a 8f' + tc)
     a(L('psai'), 'fa 68 60')
+    # Toguro 100%: retrato de 1994 nos tiles livres $120 (VRAM $3200) e paleta 5 (normal ou bege)
+    a(L('p100'), 'a303 0a 0a 0a 0a aa bdcb04 29ff00 8f' + ta,
+      'a301 aa bf' + v + ' 290100 0a 0a 0a 0a 0a aa a0a009')
+    a(L('p1cp'), 'bf', ('w', 'pal100'), bytes([BANK]), 'da bb 9f00007e fa e8 e8 c8 c8 c0c009', ('b', 0xd0, 'p1cp'),
+      'a9a001 c5bc', ('b', 0xb0, 'p1d1'), '85bc')
+    a(L('p1d1'), 'a9c001 c5be', ('b', 0x90, 'p1d2'), '85be')
+    a(L('p1d2'), 'e220 a901 8d0043 a918 8d0143 a980 8d1001 a9' + '%02x' % BANK + ' 8d0443 a901 8588 c220',
+      'a90003 8d0543 a90032 8dd000 a9', ('w', 'til100'), '8d0243',
+      'a303 0a 0a 0a 0a aa af' + ta + ' 29f100 090a00 e220 9dcb04 a918 9dca04 c220',
+      'a303 1a 1a 8f' + tc, ('J', 'psai'))
     # ---- $8B:ADDE (um contra um, depois de $1018/$1198): flags de paleta + regra do espelho
-    a(L('conf'), 'ad4e02 cf' + c, ('b', 0xd0, 'e0'), 'af' + v, ('b', 0xf0, 'e0'), 'a9ffff', ('b', 0x80, 'e1'))
-    a(L('e0'), 'a90000')
-    a(L('e1'), '8d1210', 'ad5802 cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'd0'),
-      'af' + le(VAR + 2, 3).hex(), ('b', 0xf0, 'd0'), 'a9ffff', ('b', 0x80, 'd1'))
-    a(L('d0'), 'a90000')
-    a(L('d1'), '8d9211 ad9811 cd1810', ('b', 0xd0, 'fim'),
+    a(L('conf'))
+    a(L('c1'), 'ad4e02 cf' + le(VAR + 4, 3).hex(), ('b', 0xd0, 'c1x'), 'af' + le(VAR + 0, 3).hex(), ('b', 0x80, 'c1y'))
+    a(L('c1x'), 'a90000')
+    a(L('c1y'), '8f12fe7f ad4e02 c92200', ('b', 0xd0, 'c1f'), '20', ('w', 'seg'), ('b', 0xf0, 'c1f'),
+      'af12fe7f 290200', ('b', 0xf0, 'c1n'), 'a92600', ('b', 0x80, 'c1i'))
+    a(L('c1n'), 'a92200')
+    a(L('c1i'), '8d1a10 8d1810')                                   # Toguro: normal ($22) ou 100% ($26)
+    a(L('c1f'), 'af12fe7f 290100', ('b', 0xf0, 'c1z'), 'a9ffff', ('b', 0x80, 'c1w'))
+    a(L('c1z'), 'a90000')
+    a(L('c1w'), '8d1210')
+    a(L('c2'), 'ad5802 cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'c2x'), 'af' + le(VAR + 2, 3).hex(), ('b', 0x80, 'c2y'))
+    a(L('c2x'), 'a90000')
+    a(L('c2y'), '8f12fe7f ad5802 c92200', ('b', 0xd0, 'c2f'), '20', ('w', 'seg'), ('b', 0xf0, 'c2f'),
+      'af12fe7f 290200', ('b', 0xf0, 'c2n'), 'a92600', ('b', 0x80, 'c2i'))
+    a(L('c2n'), 'a92200')
+    a(L('c2i'), '8d9a11 8d9811')                                   # Toguro: normal ($22) ou 100% ($26)
+    a(L('c2f'), 'af12fe7f 290100', ('b', 0xf0, 'c2z'), 'a9ffff', ('b', 0x80, 'c2w'))
+    a(L('c2z'), 'a90000')
+    a(L('c2w'), '8d9211')
+    a('ad9811 cd1810', ('b', 0xd0, 'fim'),
       'ad1210 49ffff 8d9211 ad9811 cd1810')                          # mesmo lutador: o outro tom
     a(L('fim'), '6b')
     # ---- tela de VS ($8B:AE64/AE8A): o original só previa a paleta 2 no espelho (copia o retrato da esquerda)
@@ -140,6 +177,8 @@ def build(r, secretos=False):
       'a90100 6b')                                                   # mesmo lutador: caminho do espelho (Z=0)
     a(L('vsz'), 'ad9811 cd9811 6b')                                  # retrato próprio: A=$1198, Z=1
     a(L('rtbl'), retratos_pal2(r))
+    t100 = open(os.path.join(os.path.dirname(__file__), 'toguro100_retrato94.bin'), 'rb').read()
+    a(L('til100'), t100[:0x300], L('pal100'), t100[0x300:])
     code, lab = a.build()
 
     base = fo(BANK, 0x8000)
