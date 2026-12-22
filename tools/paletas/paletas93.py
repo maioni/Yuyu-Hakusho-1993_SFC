@@ -274,9 +274,10 @@ def build(r, secretos=False, lang='ptBR'):
         o = fo(0x8b, 0xd1a4)
         assert r[o:o + 7] == bytes.fromhex('a900008ff8ff7e')
         r[o:o + 3] = bytes.fromhex('4ce5d1')
-        o = fo(0x8b, 0xae04)                                  # luta normal: o original desliga o modo super
-        assert r[o:o + 7] == bytes.fromhex('a900008ff8ff7e')
-        r[o + 3:o + 7] = b'\xea' * 4
+        # o modo super continua a apagar-se depois de uma luta normal ($8B:AE04), como no original:
+        # $81:8E89 usa a mesma flag no fim da luta para seguir no torneio
+        seg = lab['seg'] - 0x8000 + base
+        r[seg:seg + 4] = bytes.fromhex('a90100 60')                  # Toguro 100% sempre disponível
     return r
 
 
