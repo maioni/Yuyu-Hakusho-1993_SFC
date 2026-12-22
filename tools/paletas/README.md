@@ -21,7 +21,7 @@ Código secreto do original (Combate Livre → senha, segurando L+R no **control
 `XXXXXXXX` ou `BABABABA` = todos os lutadores; `YABAYABA` = todos + modo super (`$7E:FFF8`).
 Sem L+R aparece a mensagem `大会の記録がちがいませんか?` (texto 0x0416, ainda sem tradução).
 
-Modo torneio escondido (original): com o modo super, escolher o mesmo lutador dos dois lados leva a uma
+Modo torneio escondido (original, só no 1P vs CPU: no 1P vs 2P `$0202 = 2`): com o modo super, escolher o mesmo lutador dos dois lados leva a uma
 sequência de lutas contra 12 adversários sorteados na ilha Kubikukuri (modo $10, `$0202 = $0A`,
 lista em `$0180`, `$80:DB19`). Aviso: na 2ª escolha, o cursor sobre o lutador da 1ª escolha mostra o
 retrato "?" (lutador aleatório, de 1994: `aleatorio_retrato94.bin`, tiles livres $160, paleta 3).

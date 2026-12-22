@@ -169,6 +169,7 @@ def build(r, secretos=False):
     # L/R nessa célula (paleta 2) tira o aviso e a luta vira espelho normal.
     tq, tqa, tqo = le(0x7FFE14, 3).hex(), le(0x7FFE16, 3).hex(), le(0x7FFE18, 3).hex()
     a(L('quest'), 'da 5a a552 c95802', ('b', 0xd0, 'qoff'), 'aff8ff7e', ('b', 0xf0, 'qoff'),
+      'ad0202', ('b', 0xd0, 'qoff'),                                   # torneio só no 1P vs CPU ($0202 = 0)
       'b250 cd4e02', ('b', 0xd0, 'qoff'), 'cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'qon1'),
       'af' + le(VAR + 2, 3).hex(), ('b', 0xd0, 'qoff'))
     a(L('qon1'), ('J', 'qon'))
