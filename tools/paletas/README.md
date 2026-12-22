@@ -26,5 +26,6 @@ Modo torneio escondido (original, só no 1P vs CPU: no 1P vs 2P `$0202 = 2`): co
 sequência de lutas contra 12 adversários sorteados na ilha Kubikukuri (modo $10, `$0202 = $0A`,
 lista em `$0180`, `$80:DB19`). Aviso: na 2ª escolha, o cursor sobre o lutador da 1ª escolha mostra o
 retrato "?" (lutador aleatório, de 1994: `aleatorio_retrato94.bin`, tiles livres $160, paleta 3).
-A placa do CPU mostra "Torneio" (enUS "Tourney"; bloco 20 dos nomes, BG tile $370, VRAM $F700). L/R nessa célula (paleta 2) tira o aviso e a luta vira espelho normal. Na branch de secretos o modo
-super não se apaga depois de uma luta normal (o original zera `$7E:FFF8` em `$8B:AE04`).
+A placa do CPU mostra "Torneio" (enUS "Tourney"; bloco 20 dos nomes, BG tile $370, VRAM $F700). L/R nessa célula (paleta 2) tira o aviso e a luta vira espelho normal. Na branch de secretos o Toguro
+100% fica sempre disponível; o modo super segue a regra original (o jogo apaga-o depois de uma luta
+normal, `$8B:AE04`, e usa-o em `$81:8E89` para seguir no torneio).
