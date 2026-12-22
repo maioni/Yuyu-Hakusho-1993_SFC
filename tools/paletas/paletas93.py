@@ -46,11 +46,45 @@ class Asm:
                 off = labels[it[2]] - (self.org + len(out) + 2)
                 assert -128 <= off < 128, it
                 out += bytes([it[1], off & 255])
+            elif it[0] == 'w':
+                out += le(labels[it[1]])
         return bytes(out), labels
 
 
 def L(name):
     return (':', name)
+
+
+RETRATOS = 0x7F2B9                 # paletas de objeto 0-4 dos retratos da seleção
+ATTR = [0x36] * 7 + [0x34, 0x38, 0x34, 0x36, 0x38, 0x38, 0x30, 0x36, 0x32, 0x36, 0x36]   # atributo dos objetos $04CB+$20k
+MOLDURA = 0x3BBF                   # moldura do retrato (cor 1, branca) em dourado claro: sinal da paleta 2
+
+
+def w16(r, o):
+    return r[o] | r[o + 1] << 8
+
+
+def retratos_pal2(r):
+    """paleta de cada retrato (células 0-17) com as cores da paleta 2 do lutador (tabela $81:858C, +$20);
+    shortcut: usa o lutador da célula no modo normal (no modo BABABABA o Yusuke usa outra entrada)"""
+    ch = lambda c: (c & 31, (c >> 5) & 31, (c >> 10) & 31)
+    dist = lambda a, b: max(abs(x - y) for x, y in zip(ch(a), ch(b)))
+    tbl = bytearray(18 * 32)
+    for k in range(18):
+        base = [w16(r, RETRATOS + 32 * ((ATTR[k] >> 1) & 7) + 2 * i) for i in range(16)]
+        q = fo(r[0x858e + 3 * k], w16(r, 0x858c + 3 * k))
+        n = [w16(r, q + 2 * i) for i in range(16)]
+        al = [w16(r, q + 0x20 + 2 * i) for i in range(16)]
+        new = list(base)
+        for i in range(2, 16):
+            j = min(range(1, 16), key=lambda j: dist(base[i], n[j]))
+            if dist(base[i], n[j]) <= 2 and n[j] != al[j]:
+                d = [x - y for x, y in zip(ch(base[i]), ch(n[j]))]
+                c = [min(31, max(0, x + y)) for x, y in zip(ch(al[j]), d)]
+                new[i] = c[0] | c[1] << 5 | c[2] << 10
+        new[1] = MOLDURA
+        tbl[32 * k:32 * k + 32] = b''.join(le(x) for x in new)
+    return bytes(tbl)
 
 
 def build(r, secretos=False):
@@ -62,9 +96,24 @@ def build(r, secretos=False):
     a(L('p0'), 'a20000')
     a(L('px'), 'b250 df' + c, ('b', 0xf0, 'mesma'),
       '9f' + c + ' a90000 9f' + v)                                   # célula nova: paleta 1
-    a(L('mesma'), 'bf' + v + ' 490100 9f' + v, 'fa')                 # alterna 1 <-> 2
+    a(L('mesma'), 'bf' + v + ' 490100 9f' + v, 'b250 20', ('w', 'pinta'), 'fa')   # alterna 1 <-> 2 + retrato
     a(L('nada'), '68 890008', ('b', 0xd0, 'dpad'), '5cabc48b')       # BIT #$0800 original
     a(L('dpad'), '5cc8c48b')
+    # ---- pinta: A = célula, X = p; só um retrato por vez usa a paleta de objeto 5 (a única livre)
+    # T_C = célula pintada + 2 (0 = nenhuma); T_A = atributo original; objeto do retrato em $04C0 + $10*célula
+    tc, ta = le(0x7FF00C, 3).hex(), le(0x7FF00E, 3).hex()
+    st4 = 'e220 9dcb04 c220'
+    a(L('pinta'), '48 da af' + tc, ('b', 0xf0, 'pnova'),
+      '3a 3a 0a 0a 0a 0a aa af' + ta, st4, 'a90000 8f' + tc)              # devolve a anterior
+    a(L('pnova'), 'bf' + v, ('b', 0xf0, 'psai'),
+      'a303 0a 0a 0a 0a aa bdcb04 29ff00 8f' + ta,
+      'a303 0a 0a 0a 0a aa a0a009')
+    a(L('pcp'), 'bf', ('w', 'rtbl'), bytes([BANK]), 'da bb 9f00007e fa e8 e8 c8 c8 8a 291f00', ('b', 0xd0, 'pcp'),
+      'a9a001 c5bc', ('b', 0xb0, 'pd1'), '85bc')
+    a(L('pd1'), 'a9c001 c5be', ('b', 0x90, 'pd2'), '85be')
+    a(L('pd2'), 'a303 0a 0a 0a 0a aa af' + ta + ' 29f100 090a00', st4,
+      'a303 1a 1a 8f' + tc)
+    a(L('psai'), 'fa 68 60')
     # ---- $8B:ADDE (um contra um, depois de $1018/$1198): flags de paleta + regra do espelho
     a(L('conf'), 'ad4e02 cf' + c, ('b', 0xd0, 'e0'), 'af' + v, ('b', 0xf0, 'e0'), 'a9ffff', ('b', 0x80, 'e1'))
     a(L('e0'), 'a90000')
@@ -74,6 +123,23 @@ def build(r, secretos=False):
     a(L('d1'), '8d9211 ad9811 cd1810', ('b', 0xd0, 'fim'),
       'ad1210 49ffff 8d9211 ad9811 cd1810')                          # mesmo lutador: o outro tom
     a(L('fim'), '6b')
+    # ---- tela de VS ($8B:AE64/AE8A): o original só previa a paleta 2 no espelho (copia o retrato da esquerda)
+    # $8B:AED5 (passo seguinte aos retratos): copia as cores alternativas do próprio lutador para a paleta
+    # do retrato (pal 0 = esquerda, pal 1 = direita); fonte = $8B:B919[slot] -> [end16][banco] + $20
+    a(L('vsc'), 'a540 48 a542 48',
+      'ad1210', ('b', 0xf0, 'vs2'), 'ad1810 a00009 20', ('w', 'cp'))
+    a(L('vs2'), 'ad9211', ('b', 0xf0, 'vs3'), 'ad9811 cd1810', ('b', 0xf0, 'vs3'),
+      'ad9811 a02009 20', ('w', 'cp'))
+    a(L('vs3'), 'a90001 c5bc', ('b', 0xb0, 'vs4'), '85bc')
+    a(L('vs4'), 'a94001 c5be', ('b', 0x90, 'vs5'), '85be')
+    a(L('vs5'), '68 8542 68 8540 a01a03 a25592 6b')
+    a(L('cp'), '5a aa bf19b98b aa bf00008b 18 692000 8540 bf02008b 29ff00 8542',
+      'fa a00000')
+    a(L('cpl'), 'b740 9f00007e e8 e8 c8 c8 c02000', ('b', 0xd0, 'cpl'), '60')
+    a(L('vsq'), 'ad9211', ('b', 0xf0, 'vsz'), 'ad9811 cd1810', ('b', 0xd0, 'vsz'),
+      'a90100 6b')                                                   # mesmo lutador: caminho do espelho (Z=0)
+    a(L('vsz'), 'ad9811 cd9811 6b')                                  # retrato próprio: A=$1198, Z=1
+    a(L('rtbl'), retratos_pal2(r))
     code, lab = a.build()
 
     base = fo(BANK, 0x8000)
@@ -85,6 +151,12 @@ def build(r, secretos=False):
     o = fo(0x8b, 0xadde)
     assert r[o:o + 8] == bytes.fromhex('cd1810d021ce9211')
     r[o:o + 8] = bytes([0x22]) + le(lab['conf']) + bytes([BANK]) + bytes.fromhex('d020eaea')
+    o = fo(0x8b, 0xaed5)
+    assert r[o:o + 6] == bytes.fromhex('a01a03a25592')
+    r[o:o + 6] = bytes([0x22]) + le(lab['vsc']) + bytes([BANK]) + b'\xea\xea'
+    o = fo(0x8b, 0xae93)
+    assert r[o:o + 8] == bytes.fromhex('ad9211d01dad9811')
+    r[o:o + 8] = bytes([0x22]) + le(lab['vsq']) + bytes([BANK]) + bytes.fromhex('d01ceaea')
     if secretos:
         # $8B:D1A4 (INICIAR no Combate Livre): vai direto ao ramo do código YABAYABA+L+R
         # ($7E:FFF8 = FFFF, $021A = $12: todos os lutadores) qualquer que seja a senha
