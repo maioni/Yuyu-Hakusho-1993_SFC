@@ -6,7 +6,7 @@ Mesmo lutador com a mesma paleta: o da direita recebe a outra, como no original.
 Com secretos=True: qualquer senha no Combate Livre libera todos os lutadores e o modo super
 (o mesmo efeito de YABAYABA com L+R no controle 2), sem digitar código.
 
-Uso: python3 tools/paletas/paletas93.py ROM_traduzida.sfc saida.sfc [--secretos]
+Uso: python3 tools/paletas/paletas93.py ROM_traduzida.sfc saida.sfc [--secretos] [--enUS]
 """
 import os
 import sys
@@ -92,11 +92,28 @@ def retratos_pal2(r):
     return bytes(tbl)
 
 
-def build(r, secretos=False):
+def texto_placa(lang):
+    """'Torneio' / 'Tourney' com a fonte da tradução, no formato dos nomes (8x2 tiles 2bpp, cor 1)"""
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+    import patch_headers as ph
+    txt = 'Tourney' if lang == 'enUS' else 'Torneio'          # 'Tournament' passa de 64 px
+    P, wd = ph.layout(txt, 0)
+    assert wd <= 64, (txt, wd)
+    P = {(a + (64 - wd) // 2, b) for a, b in P}
+    out = bytearray(256)
+    for t in range(16):
+        r_, c_ = divmod(t, 8)
+        for y in range(8):
+            out[t * 16 + 2 * y] = sum(1 << (7 - x) for x in range(8) if (c_ * 8 + x, r_ * 8 + y) in P)
+    return bytes(out)
+
+
+def build(r, secretos=False, lang='ptBR'):
     a = Asm(0x8000)
     v, c = le(VAR, 3).hex(), le(VAR + 4, 3).hex()
     # ---- $8B:C4A6 (A = botões recém-apertados, ($50) = cursor, $52 = lista de destino; X/Y do chamador)
-    a(L('lr'), '48 20', ('w', 'quest'), '68 48 293000', ('b', 0xf0, 'nada'),
+    a(L('lr'), '48 20', ('w', 'quest'), '68 48 293000', ('b', 0xd0, 'lrsim'), ('J', 'nada'))
+    a(L('lrsim'),
       'da a552 c94e02', ('b', 0xf0, 'p0'), 'a20200', ('b', 0x80, 'px'))
     a(L('p0'), 'a20000')
     a(L('px'), 'b250 df' + c, ('b', 0xf0, 'mesma'),
@@ -106,6 +123,8 @@ def build(r, secretos=False):
       'bf' + v + ' 1a 290300', ('b', 0x80, 'guarda'))
     a(L('simples'), 'bf' + v + ' 490100')
     a(L('guarda'), '9f' + v, '20', ('w', 'qrest'), 'b250 20', ('w', 'pinta'), 'fa',
+      'a552 c95802', ('b', 0xd0, 'gnp'), '20', ('w', 'replate'))
+    a(L('gnp'),
       'ad7800 29cfff 8d7800 ad7000 29cfff 8d7000', ('J', 'nada'))                                        # o original não consome L/R: sem isto alterna a cada quadro
     # segredo ativo? ($7E:FFF8 = super/YABAYABA, ou $021C = 4 = BABABABA): A != 0
     a(L('seg'), 'aff8ff7e', ('b', 0xd0, 'segs'), 'ad1c02 490400', ('b', 0xf0, 'seg1'), 'a90000 60')
@@ -135,7 +154,7 @@ def build(r, secretos=False):
     a(L('p1cp'), 'bf', ('w', 'pal100'), bytes([BANK]), 'da bb 9f00007e fa e8 e8 c8 c8 c0c009', ('b', 0xd0, 'p1cp'),
       'a9a001 c5bc', ('b', 0xb0, 'p1d1'), '85bc')
     a(L('p1d1'), 'a9c001 c5be', ('b', 0x90, 'p1d2'), '85be')
-    a(L('p1d2'), 'e220 a901 8d0043 a918 8d0143 a980 8d1001 a9' + '%02x' % BANK + ' 8d0443 a901 8588 c220',
+    a(L('p1d2'), 'e220 a901 8d0043 a918 8d0143 a980 8d1001 a9' + '%02x' % BANK + ' 8d0443 a901 0488 c220',
       'a90003 8d0543 a90032 8dd000 a9', ('w', 'til100'), '8d0243',
       'a303 0a 0a 0a 0a aa af' + ta + ' 29f100 090a00 e220 9dcb04 a918 9dca04 c220',
       'a303 1a 1a 8f' + tc, ('J', 'psai'))
@@ -180,11 +199,33 @@ def build(r, secretos=False):
       'b250 0a 0a 0a 0a aa bdca04 8f' + tqa,
       'b250 aa bf', ('w', 'qofs'), bytes([BANK]), '8f' + tqo,
       'b250 0a 0a 0a 0a aa af' + tqa + ' 2900f1 090006 18 6f' + tqo + ' 9dca04',
-      'e220 a901 8d0043 a918 8d0143 a980 8d1001 a9%02x 8d0443 a901 8588 c220' % BANK,
+      'e220 a901 8d0043 a918 8d0143 a980 8d1001 a9%02x 8d0443 a901 0488 c220' % BANK,
       'a90003 8d0543 a90036 8dd000 a9', ('w', 'tilq'), '8d0243',             # tiles -> VRAM $3600 (tile $160)
-      'b250 1a 1a 8f' + tq, ('J', 'qend'))
-    a(L('qrest'), 'af' + tq, ('b', 0xf0, 'qr1'), '3a 3a 0a 0a 0a 0a aa af' + tqa + ' 9dca04 a90000 8f' + tq)
-    a(L('qr1'), '60')
+      'b250 1a 1a 8f' + tq,
+      'e220 a901 8d1043 a918 8d1143 a980 8d1201 a9%02x 8d1443 a902 0488 c220' % BANK,
+      'a90001 8d1543 a9807b 8dd200 a9', ('w', 'tilt'), '8d1243',          # texto -> VRAM $7B80 (BG tile $370)
+      '20', ('w', 'replate'), ('J', 'qend'))
+    a(L('qrest'), 'da af' + tq, ('b', 0xf0, 'qr1'), '3a 3a 0a 0a 0a 0a aa af' + tqa + ' 9dca04 a90000 8f' + tq,
+      'a552 c95802', ('b', 0xd0, 'qr1'), '20', ('w', 'replate'))
+    a(L('qr1'), 'fa 60')                                               # preserva X (o chamador usa X = p)
+    # ---- placa do CPU: "Torneio" (bloco 20, BG tile $370) enquanto o aviso valer
+    # tor: A != 0 se a 2ª escolha ($0248) está no lutador da 1ª ($024E), com modo super, 1P vs CPU, paleta 1
+    a(L('tor'), 'aff8ff7e', ('b', 0xf0, 'tor0'), 'ad0202', ('b', 0xd0, 'tor0'), 'ad4802 cd4e02', ('b', 0xd0, 'tor0'),
+      'cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'tor1'), 'af' + le(VAR + 2, 3).hex(), ('b', 0xd0, 'tor0'))
+    a(L('tor1'), 'a90100 60')
+    a(L('tor0'), 'a90000 60')
+    # $8B:BB43 (cálculo do tile da placa): troca pelo bloco do texto na placa do CPU
+    a(L('pnm'), '0a 0a 0a 18 693022 48 a552 c92824', ('b', 0xd0, 'pn0'), '20', ('w', 'tor'), ('b', 0xf0, 'pn0'),
+      '68 a97023 6b')
+    a(L('pn0'), '68 6b')
+    # replate: redesenha já a placa do CPU (mesma conta de $8B:BB30) e pede o envio do mapa (canal 3)
+    a(L('replate'), 'da 5a ad4802 aa bfe5a58b a8 b90000 aa bd1800', ('b', 0x10, 'rp1'), 'a95023', ('b', 0x80, 'rp2'))
+    a(L('rp1'), '0a 0a 0a 18 693022')
+    a(L('rp2'), '48 20', ('w', 'tor'), ('b', 0xf0, 'rp3'), '68 a97023 48')
+    a(L('rp3'), '68 a20000')
+    a(L('rpl'), '9f28247e 48 18 690800 9f68247e 68 1a e8 e8 e01000', ('b', 0xd0, 'rpl'),
+      'e220 a901 8d3043 a918 8d3143 a980 8d1601 a97e 8d3443 a908 0488 c220',
+      'a98000 8d3543 a90024 8d3243 a9405d 8dd600 7a fa 60')
     # ---- tela de VS ($8B:AE64/AE8A): o original só previa a paleta 2 no espelho (copia o retrato da esquerda)
     # $8B:AED5 (passo seguinte aos retratos): copia as cores alternativas do próprio lutador para a paleta
     # do retrato (pal 0 = esquerda, pal 1 = direita); fonte = $8B:B919[slot] -> [end16][banco] + $20
@@ -204,6 +245,7 @@ def build(r, secretos=False):
     a(L('rtbl'), retratos_pal2(r))
     t100 = open(os.path.join(os.path.dirname(__file__), 'toguro100_retrato94.bin'), 'rb').read()
     a(L('til100'), t100[:0x300], L('pal100'), t100[0x300:])
+    a(L('tilt'), texto_placa(lang))
     a(L('tilq'), open(os.path.join(os.path.dirname(__file__), 'aleatorio_retrato94.bin'), 'rb').read())
     a(L('qofs'), b''.join(le(0x160 - t) for t in TILE9))
     code, lab = a.build()
@@ -214,6 +256,9 @@ def build(r, secretos=False):
     o = fo(0x8b, 0xc4a6)
     assert r[o:o + 5] == bytes.fromhex('890008d01d')
     r[o:o + 5] = bytes([0x5c]) + le(lab['lr']) + bytes([BANK]) + b'\xea'
+    o = fo(0x8b, 0xbb43)
+    assert r[o:o + 7] == bytes.fromhex('0a0a0a18693022')
+    r[o:o + 7] = bytes([0x22]) + le(lab['pnm']) + bytes([BANK]) + b'\xea' * 3
     o = fo(0x8b, 0xadde)
     assert r[o:o + 8] == bytes.fromhex('cd1810d021ce9211')
     r[o:o + 8] = bytes([0x22]) + le(lab['conf']) + bytes([BANK]) + bytes.fromhex('d020eaea')
@@ -237,4 +282,5 @@ def build(r, secretos=False):
 
 if __name__ == '__main__':
     r = bytearray(open(sys.argv[1], 'rb').read())
-    open(sys.argv[2], 'wb').write(build(r, secretos='--secretos' in sys.argv))
+    open(sys.argv[2], 'wb').write(build(r, secretos='--secretos' in sys.argv,
+                                        lang='enUS' if '--enUS' in sys.argv else 'ptBR'))
