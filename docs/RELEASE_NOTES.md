@@ -1,5 +1,10 @@
 # Release notes
 
+## v3.1 (ptBR / enUS) — hotfix, in testing
+- Scene changes during moves no longer flash one frame of scrambled background (e.g. Kuwabara ↓+B and ↑+Y). When the game ran late, the split-screen interrupt used the new scene's settings before its colors and graphics had been sent. This was a bug in the original Japanese game.
+- Turning on a clipping effect while another one is active no longer cuts that frame in half.
+- Tool: `tools/patch_motor.py` (works on both games, with or without MSU-1).
+
 ## v1.6 (ptBR) / v1.3 (enUS)
 - Title screen: translator credit line now reads "PT-BR MAIONI-2026" / "EN-US MAIONI-2026" (digits added to the 3x5 font).
 - Patches: `pt/patch/YuYuHakusho1993_ptBR_v1.6.ips`, `en/patch/YuYuHakusho1993_enUS_v1.3.ips` (JP ROM, MD5 7c1b4a78dca0a2cd3acd23b419213601).

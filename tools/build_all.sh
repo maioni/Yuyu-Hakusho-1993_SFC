@@ -50,3 +50,6 @@ python3 tools/patch_circulo.py "$OUT/ptBR.sfc"
 # paletas alternativas (L/R), Toguro 100% e transformações sem código, torneio com placa "Torneio"
 python3 tools/secretos/secretos93.py "$OUT/enUS.sfc" "$OUT/enUS.sfc" --enUS
 python3 tools/secretos/secretos93.py "$OUT/ptBR.sfc" "$OUT/ptBR.sfc"
+# erros gráficos do motor original: cena pela metade quando o jogo atrasa, efeito de recorte cortado
+python3 tools/patch_motor.py "$OUT/enUS.sfc"
+python3 tools/patch_motor.py "$OUT/ptBR.sfc"
