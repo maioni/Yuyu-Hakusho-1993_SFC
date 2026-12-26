@@ -36,6 +36,9 @@ for ln in open(os.path.join(HERE,'..','story','story_tr.tsv'),encoding='utf-8'):
     p=ln.split('\t')
     assert len(p)>=3,ln[:60]
     tr[p[0]]=p[COL]
+# cena 4 (depois da luta com o Kurama): as imagens nao esperam pelo texto. Se uma fala dura mais que o intervalo do jogo
+# japones, o pedido da fala seguinte perde-se e dai em diante tudo atrasa. chave = 1a pagina da fala; valor = quadros ate a proxima
+TEMPO=json.load(open(os.path.join(HERE,'..','story','tempo_cena4.json')))
 def norm(t):
     t=re.sub(r'\.{3,}','...',t)
     return t
@@ -225,6 +228,11 @@ def encode_page(i,n,pg,text,state):
         spd1=max(1,(njp*spd0)//(2*nall));speed=bytes([0xf,1,spd1])
     state['enspd']=spd1
     floor=wjp+njp*spd0-nall*spd1
+    lim=state.get('lim')
+    if lim:
+        lim=max(12,lim*nall//max(1,state['limn']))
+        spd1=max(1,min(spd1,lim*55//(100*max(1,nall))));speed=bytes([0xf,1,spd1]);state['enspd']=spd1
+        lim=max(4,lim-nall*spd1)
     # divide em telas de 4 linhas
     chunks=[lines[k:k+4] for k in range(0,len(lines),4)]
     out=bytearray()
@@ -239,10 +247,11 @@ def encode_page(i,n,pg,text,state):
         out+=encode_lines(ch,indent if ci==0 else 0) if ci==0 else encode_lines(ch,0)
         nch=sum(len(l) for l in ch)
         if ci<len(chunks)-1:
+            assert not lim,(i,n,'fala com limite de tempo tem de caber em 4 linhas')
             out+=delay_bytes(nch)+bytes([1]);state['lines']=0
             stats['multi']+=1
         else:
-            out+=delay_bytes(nch,floor)
+            out+=delay_bytes(nch,floor) if not lim else bytes([6,min(255,max(4,min(lim,max(30+3*nch,floor))))])
             for c in others:out+=c
             out+=term
             state['col']=len(ch[-1])+(indent if len(ch)>1 and ci==0 else 0)+(state.get('col',0) if (len(ch)==1 and ci==0 and sc) else 0)
@@ -286,6 +295,11 @@ for i in range(NSC):
     state['lines']=0
     for n,pg in enumerate(PAGES[i]):
         POFF[(i,n)]=len(b)
+        if n==0 or PAGES[i][n-1][-1][1][:1]==b'\x00':            # comeca uma fala nova (ate ao proximo 00)
+            fim=next(k for k in range(n,len(PAGES[i])) if k==len(PAGES[i])-1 or PAGES[i][k][-1][1][:1]==b'\x00')
+            q=TEMPO.get('%d.%d'%(i,n))
+            state['lim']=q-10 if q else None                     # 10 quadros: limpar a janela e folga
+            state['limn']=sum(len(spec[(i,k)]) for k in range(n,fim+1) if (i,k) in spec)
         if i==57 and n>=71:
             b+=story.serialize([('C',u[1]) if u[0]=='C' else None for u in pg]) if False else b''
         if (i,n) in spec and str(i) not in os.environ.get('SKIP','').split(','):b+=encode_page(i,n,pg,spec[(i,n)],state)
