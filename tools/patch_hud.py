@@ -121,109 +121,56 @@ def patch_orbs(rom,red,blue,yellow):
     assert len(e)<=1255,len(e)
     rom[ORB:ORB+len(e)]=e
     return 'orbes %d B (max 1255)'%len(e)
-# ---- legenda TEC / MP junto as barras (tiles BG novos 215+, desenhados sobre a arte; paleta 7 propria) ----
-MAP=0x77d28   # $8E:FD28, mapa 32x16 (linhas 16-31 do mapa BG) carregado em VRAM word $7E00
+# ---- letras das barras, na camada BG3 (a mesma das barras coloridas), por cima da arte original ----
+# Antes eram tiles da BG1 com a paleta 7 refeita a cada quadro: os golpes que usam a paleta 7 pintavam quadrados
+# à volta das letras. Na BG3 as linhas 21 e 25 e os cantos da linha 1 estão sempre vazios, e as cores são as das barras.
 S35={'H':["#.#","#.#","###","#.#","#.#"],'P':["##.","#.#","##.","#..","#.."],'T':["###",".#.",".#.",".#.",".#."],
  'E':["###","#..","##.","#..","###"],'C':[".##","#..","#..","#..",".##"],'M':["#...#","##.##","#.#.#","#...#","#...#"]}
-# (texto, x, y em pixels de tela, cor 'B' azul / 'Y' amarelo)
-LABELS=[('TEC',32,170,'B'),('MP',32,201,'Y'),('TEC',213,170,'B'),('MP',215,201,'Y'),('HP',0,10,'R'),('HP',249,10,'R')]
-PAL2=0x7F503
-def get_t(d,i,fh=0,fv=0):
-    b=d[(i-FIRST)*32:(i-FIRST)*32+32];t=[[0]*8 for _ in range(8)]
-    for y in range(8):
-        for x in range(8):
-            p=0
-            for pl,o in enumerate((0,1,16,17)):p|=((b[y*2+o]>>(7-x))&1)<<pl
-            t[y][x]=p
-    return t
-def remap(t,pn):
-    # leva os pixels da arte para a paleta 7 (= pal2 com 14/15 trocados por amarelo/azul)
-    P=lambda o:[rom0[o+i]|rom0[o+i+1]<<8 for i in range(0,32,2)]
-    src=P(0x7F4E3) if pn==1 else P(PAL2)
-    dst=P(PAL2)[:13]
-    def near(c):
-        r,g,b=c&31,c>>5&31,c>>10&31
-        return min(range(13),key=lambda k:(r-(dst[k]&31))**2+(g-(dst[k]>>5&31))**2+(b-(dst[k]>>10&31))**2)
-    mp=[0]+[near(src[i]) if (pn==1 or i<14) else near(src[i]) for i in range(1,16)]
-    if pn==2:mp=[i if i<13 else near(src[i]) for i in range(16)]
-    return [[mp[p] for p in row] for row in t]
-def legend(rom):
-    global rom0;rom0=bytes(rom)
-    d=bytearray(lzp.dec(bytes(rom[BLK:BLK+0x2000])))
-    m=bytearray(lzp.dec(bytes(rom[MAP:MAP+0x400])))
-    assert len(d)==151*32 and len(m)==1024
-    cells={}   # (col,row) -> tile 8x8 (pixels no espaco do tile)
-    for text,x0,y0,col in LABELS:
-        ox=0
-        for i,ch in enumerate(text):
-            gx=ox;ox+=len(S35[ch][0])+1
-            for yy,row in enumerate(S35[ch]):
-                for xx,c in enumerate(row):
-                    if c!='#':continue
-                    px=x0+gx+xx;py=y0+yy;cc,rr=px//8,py//8
-                    if col=='R':rr=-1;py-=8     # barra de vida do topo = linha 1 do bloco (mapa 17)
-                    o=(1 if col=='R' else rr-12)*64+cc*2;w=m[o]|m[o+1]<<8
-                    if (cc,rr) not in cells:cells[(cc,rr)]=[w,remap(get_t(d,w&0x3ff),(w>>10)&7)]
-                    w,t=cells[(cc,rr)]
-                    lx=px%8;ly=py%8
-                    t[7-ly if w&0x8000 else ly][7-lx if w&0x4000 else lx]={'B':15,'Y':14,'R':13}[col]
-    # ids livres: tiles do bloco que nenhuma outra celula do mapa referencia (celulas alteradas deixam de usar os antigos)
-    repl={(rr-12 if rr!=-1 else 1)*32+cc for (cc,rr) in cells}
-    ref=set()
-    for i in range(512):
-        if i in repl:continue
-        ref.add((m[i*2]|m[i*2+1]<<8)&0x3ff)
-    free=[t for t in range(FIRST,FIRST+len(d)//32) if t not in ref]
-    top=FIRST+len(d)//32
-    slots=free+list(range(top,224))
-    nid_i=0;newtiles=[]
-    for (cc,rr),(w,t) in sorted(cells.items()):
-        b=bytearray(32)
-        for y in range(8):
-            for x in range(8):
-                p=t[y][x]
-                for pl,o in enumerate((0,1,16,17)):
-                    if (p>>pl)&1:b[y*2+o]|=1<<(7-x)
-        nid=slots[nid_i];nid_i+=1
-        if nid<top:d[(nid-FIRST)*32:(nid-FIRST)*32+32]=b
-        else:
-            assert nid==top+len([1 for k in newtiles if k]),(nid,top)
-            d+=b;newtiles.append(1)
-        o=(1 if rr==-1 else rr-12)*64+cc*2
-        nw=(w&~0x3ff&~0x1c00)|(7<<10)|nid
-        m[o:o+2]=nw.to_bytes(2,'little')
-    nid=top+len(newtiles)
-    assert nid<=224,nid
-    return d,m
-def install(rom,d,m):
-    e=lzp.enc(bytes(d));e2=lzp.enc(bytes(m))
-    A=0x6A20
-    pal=bytearray(rom[PAL2:PAL2+32]);pal[30:32]=(0x7F2C).to_bytes(2,'little');pal[28:30]=(0x1F3F).to_bytes(2,'little');pal[26:28]=(0x0C1F).to_bytes(2,'little')
-    # rotina do NMI (so na batalha): escreve a paleta 7 no CGRAM sombra ($7E:08E0) e no PPU
-    C=A+len(e)
-    tab=C+0x40
-    pre=[0x08,0xC2,0x30,0x48,0xDA,0xE2,0x20]
-    chk=[0xAF,0x94,0x00,0x7E,0xC9,0x61,0xD0,0, 0xAF,0x97,0x00,0x7E,0xC9,0x6E,0xD0,0]
-    body=[0xC2,0x10,0xA9,0x70,0x8D,0x21,0x21,0xA2,0,0,
-          0xBF,(tab+0x8000)&255,(tab+0x8000)>>8,0x80,0x9F,0xE0,0x08,0x7E,0x8D,0x22,0x21,0xE8,0xE0,0x20,0x00,0xD0,0xEF]
-    post=[0xC2,0x30,0xFA,0x68,0x28,0x9C,0x02,0x21,0x9C,0x03,0x21,0x6B]
-    chk[7]=len(chk)-8+len(body);chk[15]=len(body)
-    code=bytearray(pre+chk+body+post)
-    assert len(code)<=0x40
-    B=tab+32
-    assert set(rom[0x6A17:0x7FC0])<={0xff} and B+len(e2)<=0x7FC0,(hex(B),len(e2))
-    rom[A:A+len(e)]=e;rom[C:C+len(code)]=code;rom[tab:tab+32]=pal;rom[B:B+len(e2)]=e2
-    p=CALL-0x0b;q=0x8297-0x0b
-    assert rom[p:p+3]==bytes([0xf4,0x8e,0x8e]) and rom[q:q+9]==bytes([0xf4,0x8e,0x8e,0xab,0xab,0xa2,0x28,0xfd,0xa0]),(rom[p:p+8].hex(),rom[q:q+9].hex())
-    rom[p+1]=rom[p+2]=0x80;rom[p+6]=(A+0x8000)&255;rom[p+7]=(A+0x8000)>>8
-    rom[q+1]=rom[q+2]=0x80;rom[q+6]=(B+0x8000)&255;rom[q+7]=(B+0x8000)>>8
+T0=0x1F0                                        # tiles BG3 com os dígitos 0-F de depuração, que nunca aparecem no jogo
+BG3T,BG3M=0x1000,0x3C00                         # endereços na VRAM (palavras)
+# texto, (linha, coluna em px a partir da 1.ª célula) de cada cópia, paleta BG3 (cor 2 = letra, cor 3 = preto)
+LETRAS=[('TEC',1,((21,4),),3),('TEC',4,((21,26),),3),('MP',1,((25,4),),2),('MP',6,((25,26),),2),('HP',0,((1,0),(1,31)),1)]
+def letras(rom):
+    """tabela: endereço na VRAM, n.º de palavras, palavras"""
+    prox=T0;tab=[]
+    for txt,x0,pos,pal in LETRAS:
+        w=sum(len(S35[c][0])+1 for c in txt)-1;nc=(x0+w+7)//8
+        px=[[0]*(nc*8+2) for _ in range(10)];x=x0+1;P=[]
+        for c in txt:
+            P+=[(x+i,y+2) for y,r in enumerate(S35[c]) for i,v in enumerate(r) if v=='#'];x+=len(S35[c][0])+1
+        for a,b in P:
+            for dx in(-1,0,1):
+                for dy in(-1,0,1):px[b+dy][a+dx]=3
+        for a,b in P:px[b][a]=2
+        ids=[]
+        for k in range(nc):
+            t=[]
+            for y in range(8):
+                r=px[y+1][k*8+1:k*8+9];t.append(sum((v&1)<<(7-i) for i,v in enumerate(r))|sum((v>>1)<<(7-i) for i,v in enumerate(r))<<8)
+            tab.append((BG3T+prox*8,t));ids.append(prox);prox+=1
+        for l,c in pos:tab.append((BG3M+l*32+c,[0x2000|pal<<10|i for i in ids]))
+    assert prox<=T0+16
+    w=lambda v:v.to_bytes(2,'little')
+    C=0x6A20;P=C+0x70;D=P+2*len(tab)              # rotina, posições dos itens, itens
+    t=b''.join(w(a)+w(len(d))+b''.join(map(w,d)) for a,d in tab);pos=[];o=0
+    for _,d in tab:pos.append(o);o+=4+2*len(d)
+    L=lambda o:(w(o+0x8000)+b'\x80').hex();IDX='20fe7f'
+    # no NMI, só na cena parada da luta: dois itens por quadro, em roda (repõe tudo sozinho)
+    item=(f"af{IDX} c9{w(len(tab)).hex()} 9003 a90000 48 1a 8f{IDX} 68 0a aa bf{L(P)} aa"   # n.º do item, validado
+          f"bf{L(D)} 8d1621 bf{L(D+2)} 5a a8"                                               # endereço, n.º de palavras
+          f"bf{L(D+4)} 8d1821 e8 e8 88 d0f4 7a 88")
+    item=bytes.fromhex(item);item+=b'\xd0'+bytes([(-len(item)-2)&255])
+    corpo=bytes.fromhex('a9808d1521 c220 a00200')+item
+    t2=bytes.fromhex('af97007ec96ed0')+bytes([len(corpo)])
+    t1=bytes.fromhex('af94007ec961d0')+bytes([len(t2)+len(corpo)])
+    code=bytes.fromhex('08c23048da5ae220')+t1+t2+corpo+bytes.fromhex('c2307afa68289c02219c03216b')
+    t=b''.join(map(w,pos))+t
+    assert C+len(code)<=P and set(rom[0x6A17:P+len(t)])<={0xff},len(code)
+    rom[C:C+len(code)]=code;rom[P:P+len(t)]=t
     h=0x3BC
     assert rom[h:h+6]==bytes([0x9C,0x02,0x21,0x9C,0x03,0x21]),rom[h:h+6].hex()
-    c=C+0x8000
-    rom[h:h+6]=bytes([0x22,c&255,c>>8,0x80,0xEA,0xEA])
-    return 'legenda: bloco %d B, mapa %d B, rotina %d B'%(len(e),len(e2),len(code))
-def legend_patch(rom):
-    d,m=legend(rom);return install(rom,d,m)
+    rom[h:h+6]=bytes.fromhex('22'+L(C)+'eaea')
+    return 'letras das barras: rotina %d B, tabela %d B'%(len(code),len(t))
 def patch(rom,skill,spirit):
     d=bytearray(lzp.dec(bytes(rom[BLK:BLK+0x2000])))
     label(d,[[0x80,0x81,0x82],[0x92,0x93,0x94],[0xa3,0xa4,0xa5]],skill)
@@ -241,7 +188,7 @@ def patch(rom,skill,spirit):
     return 'relocado $C2:8000 (%d B)'%len(e)
 if __name__=='__main__':
     r=bytearray(open(sys.argv[1],'rb').read())
-    print(legend_patch(r))
+    print(letras(r))
     if len(sys.argv)>=7:print(patch_orbs(r,sys.argv[4],sys.argv[5],sys.argv[6]))
     r[0x7FDC:0x7FE0]=bytes(4);ck=sum(r)&0xFFFF
     r[0x7FDC:0x7FDE]=(ck^0xFFFF).to_bytes(2,'little');r[0x7FDE:0x7FE0]=ck.to_bytes(2,'little')
