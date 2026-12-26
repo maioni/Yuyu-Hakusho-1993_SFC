@@ -44,6 +44,9 @@ python3 tools/patch_toguro.py "$OUT/ptBR.sfc"
 # legenda do letreiro 熱闘!激闘!! / 首くくり島!!! (abertura da ilha Kubikukuri)
 python3 tools/patch_kubikukuri.py "$OUT/enUS.sfc" enUS
 python3 tools/patch_kubikukuri.py "$OUT/ptBR.sfc" ptBR
+# círculo de luz do Rei Gan sem cortes (erro do jogo original)
+python3 tools/patch_circulo.py "$OUT/enUS.sfc"
+python3 tools/patch_circulo.py "$OUT/ptBR.sfc"
 # paletas alternativas (L/R), Toguro 100% e transformações sem código, torneio com placa "Torneio"
 python3 tools/secretos/secretos93.py "$OUT/enUS.sfc" "$OUT/enUS.sfc" --enUS
 python3 tools/secretos/secretos93.py "$OUT/ptBR.sfc" "$OUT/ptBR.sfc"
