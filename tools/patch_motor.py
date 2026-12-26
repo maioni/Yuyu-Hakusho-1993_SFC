@@ -1,4 +1,4 @@
-"""Corrige dois erros do motor original (1993 e 1994).
+"""Corrige três erros do motor original (1993 e 1994).
 
 1. Cena montada pela metade: na luta, a interrupção que separa a barra do cenário lia modo, mapas e rolagem ao vivo,
    enquanto cores, sprites e gráficos só sobem com o quadro pronto ($0E = 0). Quando o jogo atrasava, metade da cena nova
@@ -11,10 +11,14 @@
 ativo no mesmo canal, o jogo muda o modo do canal HDMA no meio da tela e o resto daquele quadro sai errado
 (ex.: 1994, planta do Kurama some pela metade por um quadro).
 Os 5 pontos que ligam efeitos passam a anotar o modo; o NMI aplica junto com o $420C, entre um quadro e outro.
+
+3. Onda com a rolagem da cena anterior (1994: a aura do Bui surgia em blocos por um quadro). A tabela da onda soma a rolagem
+do fundo; se a cena troca antes de o jogo refazer a tabela, a onda fica desligada só nesse quadro.
 uso: python3 tools/patch_motor.py rom.sfc   (altera no lugar; aceita os dois jogos, com ou sem MSU-1)"""
 import sys
 
 VAR = 0x7FFE30                      # WRAM sem uso: modo pendente do canal 5 (+0) e do canal 4 (+2)
+ONDA = VAR + 4                      # 1994: rolagem usada na última tabela de onda ($1500)
 COPIA = 0x7FFFA0                    # valores de vídeo do último quadro enviado (26 bytes)
 USA = COPIA + 0x1E                  # a interrupção deve usar a cópia (quadro atrasado)
 ATRASO = COPIA + 0x1A               # 1993: a barra não enviou nada neste quadro; 1994: enviou só parte dos sprites
@@ -102,6 +106,11 @@ def patch(r):
     nmi = H('c220')
     for ch, reg in ((0, '5043'), (2, '4043')):  # LDA var / BEQ fim / STA $43x0 / LDA #0 / STA var
         nmi += b'\xaf' + le(VAR + ch, 3) + H('f00a8d' + reg + 'a90000') + b'\x8f' + le(VAR + ch, 3)
+    if jogo == 1994:
+        assert r[0x15335:0x15339] == H('221caa80')      # refaz a tabela; X = rolagem do fundo ($A2 ou $AA)
+        chama(0x15335, 4, H('48b500') + b'\x8f' + le(ONDA, 3) + H('68221caa80'))
+        # onda ligada no fundo 2 ($0580) ou 1 ($0540)? rolagem atual a 16 px ou mais da tabela -> liga os canais sem o 3
+        nmi += H('ad8005898000d00cad4005898000f01ea5a28002a5aa38') + b'\xef' + le(ONDA, 3) + H('18691000c92000900ae220a58829f78d0c426b')
     chama(d['nmi'][0], 5, nmi + H('e220' + d['nmi'][1] + '8d0c42'))
     assert not any(r[base:base + len(code)]) and len(code) < 0x8000, 'banco ocupado'
     r[base:base + len(code)] = code

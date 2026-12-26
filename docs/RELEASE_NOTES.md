@@ -1,6 +1,6 @@
 # Release notes
 
-## v3.1 (ptBR / enUS) — hotfix, in testing
+## v3.1 (ptBR / enUS)
 - Scene changes during moves no longer flash one frame of scrambled background (e.g. Kuwabara ↓+B and ↑+Y). When the game ran late, the split-screen interrupt used the new scene's settings before its colors and graphics had been sent. This was a bug in the original Japanese game.
 - Turning on a clipping effect while another one is active no longer cuts that frame in half.
 - Tool: `tools/patch_motor.py` (works on both games, with or without MSU-1).
