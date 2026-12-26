@@ -8,8 +8,8 @@ Ganchos:
   $80:A447  envio de dados ao SPC (DB:Y)  ->  msu_up: cala o MSU-1; se for música (tabela do teste de som), guarda a faixa
   $80:A362  comando cru ao SPC            ->  msu_raw: 1 = tocar, 0 = parar, A2..AA = fade (também no MSU-1)
   $80:8293  NMI                           ->  passo do fade
-Faixa MSU-1 = número da música no teste de som (1..28); 32 = Ending (não está no teste de som).
-29, 30, 31 e 33 são vinhetas só da história, sem faixa no CD: sem .pcm, tocam no SPC.
+Faixa MSU-1 = número da música no teste de som (1..28); 32 = Ending e 33 = abertura (não estão no teste de som).
+29, 30 e 31 (logo inicial) não existem no CD: sem .pcm, tocam no SPC.
 """
 import sys
 BANK, ORG = 0xEC, 0x8000
