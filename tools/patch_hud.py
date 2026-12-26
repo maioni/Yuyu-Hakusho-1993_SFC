@@ -155,12 +155,12 @@ def letras(rom):
     t=b''.join(w(a)+w(len(d))+b''.join(map(w,d)) for a,d in tab);pos=[];o=0
     for _,d in tab:pos.append(o);o+=4+2*len(d)
     L=lambda o:(w(o+0x8000)+b'\x80').hex();IDX='20fe7f'
-    # no NMI, só na cena parada da luta: dois itens por quadro, em roda (repõe tudo sozinho)
+    # no NMI, só na cena parada da luta: quatro itens por quadro, em roda (repõe tudo sozinho)
     item=(f"af{IDX} c9{w(len(tab)).hex()} 9003 a90000 48 1a 8f{IDX} 68 0a aa bf{L(P)} aa"   # n.º do item, validado
           f"bf{L(D)} 8d1621 bf{L(D+2)} 5a a8"                                               # endereço, n.º de palavras
           f"bf{L(D+4)} 8d1821 e8 e8 88 d0f4 7a 88")
     item=bytes.fromhex(item);item+=b'\xd0'+bytes([(-len(item)-2)&255])
-    corpo=bytes.fromhex('a9808d1521 c220 a00200')+item
+    corpo=bytes.fromhex('a9808d1521 c220 a00400')+item
     t2=bytes.fromhex('af97007ec96ed0')+bytes([len(corpo)])
     t1=bytes.fromhex('af94007ec961d0')+bytes([len(t2)+len(corpo)])
     code=bytes.fromhex('08c23048da5ae220')+t1+t2+corpo+bytes.fromhex('c2307afa68289c02219c03216b')

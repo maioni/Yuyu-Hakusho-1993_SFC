@@ -8,16 +8,17 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-**Current version: enUS v4.0 / ptBR v4.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Current version: enUS v4.1 / ptBR v4.1.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- English: `en/patch/YuYuHakusho1993_enUS_v4.0.ips`
-- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v4.0.ips`
-- With MSU-1 (CD music): same folders, `..._v4.0_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
+- English: `en/patch/YuYuHakusho1993_enUS_v4.1.ips`
+- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v4.1.ips`
+- With MSU-1 (CD music): same folders, `..._v4.1_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
 
 Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched ROM is 4 MB. Older patches are kept in the same folders.
 
 ### Highlights of the latest versions
+- **v4.1 — clean battle bar:** the HP / TEC / MP letters no longer get colored squares behind them during some moves.
 - **v4.0 — four Yusuke outfits:** on character select (one-on-one), L / R on Yusuke cycles through green uniform, red uniform, yellow shirt and blue shirt. A cyan frame marks the shirt. No password needed.
 - **v3.4 — text fix (Portuguese):** the team battle header now reads "Ordem de luta: CPU", matching the CPU label on screen. The English game is identical to v3.3.
 - **v3.3 — Free Battle fix:** from v2.0 to v3.2, using XXXXXXXX, BABABABA or YABAYABA without holding L + R on controller 2 froze the game after character select. All three work now. What every password does: `docs/PASSWORDS_E_CHEATS.md`.
@@ -45,16 +46,17 @@ Battle text (speech and move names), Story mode script, menus, headers, HUD labe
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
 
-**Versão atual: enUS v4.0 / ptBR v4.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Versão atual: enUS v4.1 / ptBR v4.1.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- Inglês: `en/patch/YuYuHakusho1993_enUS_v4.0.ips`
-- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v4.0.ips`
-- Com MSU-1 (música do CD): mesmas pastas, `..._v4.0_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
+- Inglês: `en/patch/YuYuHakusho1993_enUS_v4.1.ips`
+- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v4.1.ips`
+- Com MSU-1 (música do CD): mesmas pastas, `..._v4.1_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
 
 Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam nas mesmas pastas.
 
 ### Destaques das últimas versões
+- **v4.1 — barra de batalha limpa:** as letras HP / TEC / MP já não ficam com quadrados coloridos atrás durante alguns golpes.
 - **v4.0 — quatro roupas do Yusuke:** na seleção (um contra um), L / R sobre o Yusuke passa por uniforme verde, uniforme vermelho, camiseta amarela e camiseta azul. A moldura ciano marca a camiseta. Não precisa de senha.
 - **v3.4 — correção de texto (português):** o cabeçalho do combate em equipe agora diz "Ordem de luta: CPU", igual à etiqueta da tela. O jogo em inglês é idêntico ao da v3.3.
 - **v3.3 — correção no Combate Livre:** da v2.0 à v3.2, usar XXXXXXXX, BABABABA ou YABAYABA sem segurar L + R no controle 2 travava o jogo depois da escolha dos lutadores. As três funcionam agora. O que cada senha faz: `docs/PASSWORDS_E_CHEATS.md`.

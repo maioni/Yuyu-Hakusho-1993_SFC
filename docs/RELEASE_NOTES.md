@@ -1,5 +1,10 @@
 # Release notes
 
+## v4.1 (ptBR / enUS)
+- Fixed: white, blue, black or red squares appeared behind the HP / TEC / MP letters during some moves (e.g. Chu, Suzuki, Toguro). The letters used a palette that those moves replace. This was a bug of the translation, not of the Japanese game.
+- The letters are now on the same layer and in the same colors as the bars, with a black outline, and the original panel art is back underneath.
+- Tool: `tools/patch_hud.py`.
+
 ## v4.0 (ptBR / enUS)
 - Character select (one-on-one): L / R on Yusuke cycles through 4 outfits: green uniform, red uniform, yellow shirt, blue shirt. The shirt used to need the BABABABA password. Cyan frame = the other outfit; golden eyes = alternate color.
 - With BABABABA Yusuke still starts in the shirt, and L / R reaches the uniform.

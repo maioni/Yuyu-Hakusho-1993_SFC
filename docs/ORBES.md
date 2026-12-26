@@ -31,6 +31,6 @@ Notas:
 ## Experimento: legenda na faixa preta inferior (não funcionou)
 As linhas 216-223 (e as 8 primeiras) da tela de batalha ficam pretas e nenhuma camada aparece ali: nem o fundo (testado preenchendo todo o mapa), nem sprites (testado com 5 sprites OBJ via gancho no NMI $80:03BC escrevendo nos slots 123-127 do OAM sombra $7E:0A00, paleta OBJ 15; aparecem em qualquer y menos em y>=216). A máscara não é janela HDMA do canal 5 (tabela em $7E:13F0, entradas de janela) nem IRQ (batalha só usa NMI). Causa ainda não encontrada. Os tiles livres para sprites no bloco dos orbes ($8F:D8C4) são 36-43 e 52-59.
 
-## Letras das barras na BG3 (branch hud-batalha)
+## Letras das barras na BG3 (v4.1)
 As letras TEC / MP / HP eram tiles da BG1 com a paleta 7 refeita a cada quadro; os golpes que carregam a paleta 7 pintavam quadrados à volta delas. Agora ficam na BG3 (mapa $3C00, linhas 21 e 25 e cantos da linha 1, sempre vazias), com as cores das próprias barras e contorno preto, nos tiles $1F0-$1FF (dígitos de depuração sem uso). O painel e o mapa voltam a ser os originais. Rotina em $80:EA20 (gancho em $80:83BC), contador em $7F:FE20. Teste: 20 lutadores x 20 comandos no Snes9x, nenhum quadrado (antes, 27 combinações acusavam diferença).
 A barra vermelha do meio é a 闘気 (tōki, "espírito de luta").
