@@ -1,9 +1,10 @@
 # Passwords do Modo História (Yū Yū Hakusho SFC, 1993)
 
-Fonte: lista fornecida pelo autor do projeto (referências: IGN Wikis e GameFAQs). Os botões são os da tela de password (A, B, X, Y). Não verificado ainda no emulador.
+Fonte: lista fornecida pelo autor do projeto (referências: IGN Wikis e GameFAQs). Os botões são os da tela de password (A, B, X, Y). Verificado no emulador: as 11 abrem a mesma fase que na ROM japonesa.
 
 | Fase | Password |
 |---|---|
+| 1 | `AXBBYBXY` |
 | 2 (Suzaku) | `BYYABYXX` |
 | 3 (Toguro) | `XAXYAXYB` |
 | 4 (Torneio das Trevas) | `YYXXABYA` |

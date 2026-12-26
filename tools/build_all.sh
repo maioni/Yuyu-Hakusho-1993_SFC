@@ -53,3 +53,6 @@ python3 tools/secretos/secretos93.py "$OUT/ptBR.sfc" "$OUT/ptBR.sfc"
 # erros gráficos do motor original: cena pela metade quando o jogo atrasa, efeito de recorte cortado
 python3 tools/patch_motor.py "$OUT/enUS.sfc"
 python3 tools/patch_motor.py "$OUT/ptBR.sfc"
+# L/R preenche as senhas; senhas da História voltam a abrir a fase certa (depois de secretos93)
+python3 tools/patch_senhas.py "$OUT/enUS.sfc"
+python3 tools/patch_senhas.py "$OUT/ptBR.sfc"

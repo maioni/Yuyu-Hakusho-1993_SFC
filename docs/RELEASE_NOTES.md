@@ -1,5 +1,10 @@
 # Release notes
 
+## v3.2 (ptBR / enUS) — in testing
+- Password screens: L / R on controller 1 fills in the previous / next password. Story lists its 11 stage codes in order; Free Battle lists XXXXXXXX, BABABABA and YABAYABA. L + R together still moves the mascot, and L + R on controller 2 (hidden mode) is unchanged.
+- Fixed: from v2.0 to v3.1 every Story password started the game from the beginning. They open the right stage again.
+- Tool: `tools/patch_senhas.py`.
+
 ## v3.1 (ptBR / enUS)
 - Scene changes during moves no longer flash one frame of scrambled background (e.g. Kuwabara ↓+B and ↑+Y). When the game ran late, the split-screen interrupt used the new scene's settings before its colors and graphics had been sent. This was a bug in the original Japanese game.
 - Turning on a clipping effect while another one is active no longer cuts that frame in half.
