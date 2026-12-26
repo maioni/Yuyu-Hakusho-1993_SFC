@@ -21,7 +21,7 @@ TXT={ # indice da faixa: (enUS, ptBR)
  9:("Where to start?","Por onde começar?"),
  10:("Not enough fighters!","Faltam lutadores!"),
  11:("Set 1P battle order.","Ordem de luta: 1J"),
- 12:("COM battle order.","Ordem de luta: COM"),
+ 12:("COM battle order.","Ordem de luta: CPU"),
  13:("Confirm: {I} and {A}","Confirme: {I} e {A}"),
  14:("Battle order is set!","Ordem definida!"),
  15:("Results are in!","Resultado final!"),

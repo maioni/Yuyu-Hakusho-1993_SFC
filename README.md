@@ -8,16 +8,17 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-**Current version: enUS v3.3 / ptBR v3.3.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Current version: enUS v3.4 / ptBR v3.4.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- English: `en/patch/YuYuHakusho1993_enUS_v3.3.ips`
-- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v3.3.ips`
-- With MSU-1 (CD music): same folders, `..._v3.3_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
+- English: `en/patch/YuYuHakusho1993_enUS_v3.4.ips`
+- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v3.4.ips`
+- With MSU-1 (CD music): same folders, `..._v3.4_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
 
 Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched ROM is 4 MB. Older patches are kept in the same folders.
 
 ### Highlights of the latest versions
+- **v3.4 — text fix (Portuguese):** the team battle header now reads "Ordem de luta: CPU", matching the CPU label on screen. The English game is identical to v3.3.
 - **v3.3 — Free Battle fix:** from v2.0 to v3.2, using XXXXXXXX, BABABABA or YABAYABA without holding L + R on controller 2 froze the game after character select. All three work now. What every password does: `docs/PASSWORDS_E_CHEATS.md`.
 - **v3.2 — passwords:** L / R on the password screens fills in the previous / next password (11 Story stages, 3 Free Battle codes). Also fixes a bug from v2.0 to v3.1 that made every Story password start the game from the beginning.
 - **v3.1 — graphic fixes:** scene changes during moves no longer flash a frame of scrambled background (e.g. Kuwabara ↓+B and ↑+Y). This was a bug in the original Japanese game.
@@ -43,16 +44,17 @@ Battle text (speech and move names), Story mode script, menus, headers, HUD labe
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
 
-**Versão atual: enUS v3.3 / ptBR v3.3.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Versão atual: enUS v3.4 / ptBR v3.4.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- Inglês: `en/patch/YuYuHakusho1993_enUS_v3.3.ips`
-- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v3.3.ips`
-- Com MSU-1 (música do CD): mesmas pastas, `..._v3.3_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
+- Inglês: `en/patch/YuYuHakusho1993_enUS_v3.4.ips`
+- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v3.4.ips`
+- Com MSU-1 (música do CD): mesmas pastas, `..._v3.4_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
 
 Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam nas mesmas pastas.
 
 ### Destaques das últimas versões
+- **v3.4 — correção de texto (português):** o cabeçalho do combate em equipe agora diz "Ordem de luta: CPU", igual à etiqueta da tela. O jogo em inglês é idêntico ao da v3.3.
 - **v3.3 — correção no Combate Livre:** da v2.0 à v3.2, usar XXXXXXXX, BABABABA ou YABAYABA sem segurar L + R no controle 2 travava o jogo depois da escolha dos lutadores. As três funcionam agora. O que cada senha faz: `docs/PASSWORDS_E_CHEATS.md`.
 - **v3.2 — senhas:** L / R nas telas de senha preenche a senha anterior / seguinte (11 fases da História, 3 códigos do Combate Livre). Também corrige um erro da v2.0 à v3.1 que fazia toda senha da História começar o jogo do zero.
 - **v3.1 — correções gráficas:** a troca de cena dos golpes não pisca mais um quadro de fundo embaralhado (ex.: Kuwabara ↓+B e ↑+Y). Era um erro do jogo japonês original.

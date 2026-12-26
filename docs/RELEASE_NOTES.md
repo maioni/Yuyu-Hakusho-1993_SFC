@@ -1,5 +1,8 @@
 # Release notes
 
+## v3.4 (ptBR / enUS)
+- ptBR: team battle header "Ordem de luta: COM" -> "Ordem de luta: CPU", matching the CPU label. enUS: same game as v3.3, new number only.
+
 ## v3.3 (ptBR / enUS)
 - Fixed: in Free Battle, XXXXXXXX, BABABABA or YABAYABA without L + R held on controller 2 froze the game after character select (v2.0 to v3.2). One-on-one and team battles load with all three.
 - Docs: what every password does (`docs/PASSWORDS_E_CHEATS.md`).
