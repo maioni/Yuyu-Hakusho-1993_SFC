@@ -135,6 +135,7 @@ for ch in need:
     font[(c-0x10)*16:(c-0x10)*16+16]=glyph(ch)
 # glifos livres que sobraram nao precisam ser limpos
 
+json.dump({**{v:k for k,v in cmap.items()}},open(os.environ.get('STORY_MAP',os.path.join(os.path.dirname(os.path.abspath(sys.argv[2])),'mapa_%s.json'%LANG)),'w'))   # para tools/check_story.py
 # ---------- codificacao
 def enc_chars(s):
     return bytes(cmap[c] for c in s)
@@ -148,11 +149,9 @@ def wrap(text,indent,startcol=0):
         cand=w if not cur else cur+' '+w
         if len(cand)<=width:cur=cand
         else:
-            if cur:lines.append(cur)
-            cur=w
-            while len(cur)>(COLS-startcol if not lines else COLS-indent):
-                wd=COLS-startcol if not lines else COLS-indent
-                lines.append(cur[:wd]);cur=cur[wd:]
+            if cur or startcol:lines.append(cur)      # palavra inteira para a linha de baixo (nunca partida, nem a pontuacao colada a ela)
+            cur=w.lstrip(' ')
+            assert len(cur)<=COLS-indent,cur
     lines.append(cur)
     return lines
 def delay_bytes(nchars,floor=0):
@@ -211,7 +210,14 @@ def encode_page(i,n,pg,text,state):
         text=' '+text  # continuacao na mesma linha: separa da pagina anterior
     state['last']=text[-1:]
     sc=state.get('col',0) if (state.get('midline') and state['lines']>0 and not m) else 0
+    if sc and state.get('ind') and state['lines']-1+len(wrap(text,1,sc))<=4:indent=1      # continuacao da fala: mantem o recuo
     lines=wrap(text,indent,sc)
+    if state['lines'] and state['lines']+min(4,len(lines))-(1 if sc else 0)>4:   # nao cabe: janela nova, quebrada de novo a partir da coluna 0
+        limpa=True;sc=0;text=text.lstrip(' ')
+        if not m:indent=0
+        lines=wrap(text,indent,0)
+    else:limpa=False
+    state['ind']=indent
     # duracao da pagina original (esperas + digitacao): a traducao nunca fica mais rapida que o japones
     spd0=state.get('jpspd',4);njp=0;wjp=0
     for u in us:
@@ -237,7 +243,7 @@ def encode_page(i,n,pg,text,state):
     chunks=[lines[k:k+4] for k in range(0,len(lines),4)]
     out=bytearray()
     # janela: se estoura 4 linhas, limpa antes
-    if state['lines'] and state['lines']+len(chunks[0])-(1 if sc else 0)>4:
+    if limpa:
         out+=bytes([1]);state['lines']=0
     for c in pre:out+=c
     if speed:out+=speed
@@ -252,12 +258,14 @@ def encode_page(i,n,pg,text,state):
             stats['multi']+=1
         else:
             out+=delay_bytes(nch,floor) if not lim else bytes([6,min(255,max(4,min(lim,max(30+3*nch,floor))))])
+            nl=any(c[0]==4 for c in others)
+            if state['lines']-(1 if sc else 0)+len(ch)>=4:others=[c for c in others if c[0]!=4]   # 5a linha vazia faria a janela rolar
             for c in others:out+=c
             out+=term
             state['col']=len(ch[-1])+(indent if len(ch)>1 and ci==0 else 0)+(state.get('col',0) if (len(ch)==1 and ci==0 and sc) else 0)
-            state['midline']=(term[0]!=1 and not any(c[0]==4 for c in others))
+            state['midline']=(term[0]!=1 and not nl)
             if term[0]==1:state['lines']=0
-            else:state['lines']+=len(ch)
+            else:state['lines']+=len(ch)-(1 if sc and ci==0 else 0)
     stats['pages']+=1
     return bytes(out)
 def encode_credit(i,n,pg,cl):

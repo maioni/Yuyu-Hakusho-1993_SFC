@@ -3,6 +3,7 @@
 A paleta 2 é a variante que o jogo já usa no espelho (dois jogadores com o mesmo lutador):
 flag $1012 (lutador da esquerda, $1000) / $1192 (direita, $1180) -> tabela $81:858C + 0x20.
 Mesmo lutador com a mesma paleta: o da direita recebe a outra, como no original.
+No modo história, as telas "Quem luta?" também aceitam L/R (só o lutador do jogador).
 Com secretos=True: qualquer senha no Combate Livre libera todos os lutadores e o modo super
 (o mesmo efeito de YABAYABA com L+R no controle 2), sem digitar código.
 
@@ -236,9 +237,27 @@ def build(r, secretos=False, lang='ptBR'):
     a(L('vs3'), 'a90001 c5bc', ('b', 0xb0, 'vs4'), '85bc')
     a(L('vs4'), 'a94001 c5be', ('b', 0x90, 'vs5'), '85be')
     a(L('vs5'), '68 8542 68 8540 a01a03 a25592 6b')
-    a(L('cp'), '5a aa bf19b98b aa bf00008b 18 692000 8540 bf02008b 29ff00 8542',
-      'fa a00000')
+    a(L('cp'), '5a aa bf19b98b aa bf00008b 18 692000', ('b', 0x80, 'cp2'))
+    a(L('cp0'), '5a aa bf19b98b aa bf00008b')                         # cores normais
+    a(L('cp2'), '8540 bf02008b 29ff00 8542 fa a00000')
     a(L('cpl'), 'b740 9f00007e e8 e8 c8 c8 c02000', ('b', 0xd0, 'cpl'), '60')
+    # ---- modo história, telas "Quem luta?" ($8B:B3F6): L/R alternam as cores do lutador sob o cursor
+    # T_H = 0/FFFF: escolha em curso; vai para $1012 ao confirmar e volta a 0 ao mover, confirmar ou abrir a tela
+    th = le(0x7FFE1A, 3).hex()
+    a(L('hent'), 'a90000 8f' + th + ' a90200 8506 9c4a02 6b')
+    a(L('hlr'), 'ad7800 893000', ('b', 0xd0, 'hlr1'))
+    a(L('hmv'), 'ad7800 890003', ('b', 0xf0, 'hfim'), 'a90000 8f' + th)
+    a(L('hfim'), 'ad7800 890002 6b')                                   # LDA $0078 / BIT #$0200 originais
+    a(L('hlr1'), 'ad7800 29cfff 8d7800 ad7000 29cfff 8d7000',
+      'bd1800', ('b', 0xd0, 'hmv'),                                    # retrato escurecido (já lutou): não muda
+      'af' + th + ' 49ffff 8f' + th + ' 20', ('w', 'hpin'), ('b', 0x80, 'hmv'))
+    a(L('hpin'), 'da 5a a540 48 a542 48 af' + th + ' f00b ad1810 a00009 20', ('w', 'cp'), ('b', 0x80, 'hcg'),
+      'ad1810 a00009 20', ('w', 'cp0'))
+    a(L('hcg'), 'a90001 c5bc', ('b', 0xb0, 'hc1'), '85bc')
+    a(L('hc1'), 'a92001 c5be', ('b', 0x90, 'hc2'), '85be')
+    a(L('hc2'), '68 8542 68 8540 7a fa 60')
+    # confirmar passa por $8B:B481, que recarrega as cores normais: pinta de novo
+    a(L('hok'), '20', ('w', 'hpin'), 'af' + th + ' 8d1210 a90000 8f' + th + ' 9c0610 6b')
     a(L('vsq'), 'ad9211', ('b', 0xf0, 'vsz'), 'ad9811 cd1810', ('b', 0xd0, 'vsz'),
       'a90100 6b')                                                   # mesmo lutador: caminho do espelho (Z=0)
     a(L('vsz'), 'ad9811 cd9811 6b')                                  # retrato próprio: A=$1198, Z=1
@@ -268,6 +287,11 @@ def build(r, secretos=False, lang='ptBR'):
     o = fo(0x8b, 0xae93)
     assert r[o:o + 8] == bytes.fromhex('ad9211d01dad9811')
     r[o:o + 8] = bytes([0x22]) + le(lab['vsq']) + bytes([BANK]) + bytes.fromhex('d01ceaea')
+    for addr, orig, alvo in ((0xb3e2, 'a9020085069c4a02', 'hent'), (0xb439, 'ad7800890002', 'hlr'),
+                             (0xb4cd, '9c12109c0610', 'hok')):
+        o, orig = fo(0x8b, addr), bytes.fromhex(orig)
+        assert r[o:o + len(orig)] == orig, hex(addr)
+        r[o:o + len(orig)] = (bytes([0x22]) + le(lab[alvo]) + bytes([BANK])).ljust(len(orig), b'\xea')
     if secretos:
         # $8B:D1A4 (INICIAR no Combate Livre): vai direto ao ramo do código YABAYABA+L+R
         # ($7E:FFF8 = FFFF, $021A = $12: todos os lutadores) qualquer que seja a senha
