@@ -36,3 +36,4 @@ As letras TEC / MP / HP eram tiles da BG1 com a paleta 7 refeita a cada quadro; 
 A barra vermelha do meio é a 闘気 (tōki, "espírito de luta").
 
 Nomes escolhidos (v4.2, os mesmos nos dois jogos): topo VIDA / LIFE; vermelha GARRA / GUTS (branco); azul TÉCNICA / TECHNIQUE (1994: PRUMO / STANCE); amarela ENERGIA / ENERGY. A cor 1 da paleta 1 da BG3 passa a branco.
+Cuidado: a cor 11 do CGRAM (BG3, paleta 2, cor 3) tinge o cenário quando há aura ativa (ex.: ↑+A do Shishi) e pulsa. Não usar na barra; o contorno de ENERGIA usa a cor 9, escurecida. Nas lutas testadas só mudaram as cores 0 e 11 (1994: 0 e 31).

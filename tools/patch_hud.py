@@ -186,7 +186,7 @@ def letras(rom,lang):
     pecas={'vida':('VIDA' if pt else 'LIFE',2,0,1,3),                                   # vermelho
         'g1':('GARRA',3,1,1,3,1) if pt else ('GUTS',2,1,1,3,1),'g2':('GARRA',3,4,1,3,1) if pt else ('GUTS',2,0,1,3,1),   # 闘気 (força do golpe), branco
         'tec':('Técnica',4,1,3,3) if pt else ('TecHniqUe',5,1,3,3),                                                        # azul
-        'ene':('EnErgia',4,1,2,3) if pt else ('ENERGY',3,0,2,3)}                                                          # amarelo
+        'ene':('EnErgia',4,1,2,1) if pt else ('ENERGY',3,0,2,1)}                                                          # amarelo
     f=lambda n,c:c-pecas[n][1]
     mapa=[(1,15,['vida']),(19,1,['g1']),(19,f('g2',31),['g2']),
         (21,4,['tec']),(21,f('tec',28),['tec']),(25,4,['ene']),(25,f('ene',28),['ene'])]
@@ -196,6 +196,10 @@ def letras(rom,lang):
     # cor 1 da paleta 1 da BG3 (só o sombreado da estrela vermelha) passa a branco, para GARRA / GUTS
     assert rom[0x7F4CD:0x7F4CF]==(0x1094).to_bytes(2,'little'),rom[0x7F4C3:0x7F4E3].hex(' ')
     rom[0x7F4CD:0x7F4CF]=(0x7FFF).to_bytes(2,'little')
+    # contorno de ENERGIA na cor 9 (sombra laranja da barra amarela), escurecida. A cor 11 não serve: é a que tinge
+    # o cenário quando há aura ativa, e pulsa (o contorno ficava verde depois do ↑+A do Shishi)
+    assert rom[0x7F4D5:0x7F4D7]==(0x19FB).to_bytes(2,'little'),rom[0x7F4C3:0x7F4E3].hex(' ')
+    rom[0x7F4D5:0x7F4D7]=(8|3<<5).to_bytes(2,'little')
     rom[0x6A20:0x6A20+len(d)]=d;h=0x3BC
     assert rom[h:h+6]==bytes([0x9C,0x02,0x21,0x9C,0x03,0x21]),rom[h:h+6].hex()
     rom[h:h+6]=bytes.fromhex('2220ea80eaea')

@@ -222,10 +222,11 @@ def build(r, secretos=False, lang='ptBR'):
     a(L('qoff'), '20', ('w', 'qrest'))
     a(L('qend'), '7a fa 60')
     a(L('qon'), 'b250 1a 1a cf' + tq, ('b', 0xd0, 'qnew'), ('J', 'qend'))
+    # $F0 e não $F1: com a camiseta o retrato já está nos tiles $1xx, e esse bit somado levava a outro desenho
     a(L('qnew'), '20', ('w', 'qrest'),
       'b250 0a 0a 0a 0a aa bdca04 8f' + tqa,
       'b250 aa bf', ('w', 'qofs'), bytes([BANK]), '8f' + tqo,
-      'b250 0a 0a 0a 0a aa af' + tqa + ' 2900f1 090006 18 6f' + tqo + ' 9dca04',
+      'b250 0a 0a 0a 0a aa af' + tqa + ' 2900f0 090006 18 6f' + tqo + ' 9dca04',
       'e220 a901 8d0043 a918 8d0143 a980 8d1001 a9%02x 8d0443 a901 0488 c220' % BANK,
       'a90003 8d0543 a90036 8dd000 a9', ('w', 'tilq'), '8d0243',             # tiles -> VRAM $3600 (tile $160)
       'b250 1a 1a 8f' + tq,
