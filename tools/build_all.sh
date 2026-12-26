@@ -7,8 +7,8 @@ python3 tools/build_battle_en.py "$JP" "$OUT/b_pt.sfc" pt/battle_pt.tsv
 python3 tools/build_story.py "$OUT/b_en.sfc" "$OUT/enUS.sfc" en "$JP"
 python3 tools/build_story.py "$OUT/b_pt.sfc" "$OUT/ptBR.sfc" pt "$JP"
 # rotulos do HUD (barras 技/霊) e orbes (HP / TEC / MP)
-python3 tools/patch_hud.py "$OUT/enUS.sfc" x x HP TEC MP
-python3 tools/patch_hud.py "$OUT/ptBR.sfc" x x HP TEC MP
+python3 tools/patch_hud.py "$OUT/enUS.sfc" enUS - HP TEC MP
+python3 tools/patch_hud.py "$OUT/ptBR.sfc" ptBR - HP TEC MP
 # telas iniciais (Produzido por / Apresentando o ... PROJETO): so ptBR; enUS mantem o original
 python3 tools/patch_intro.py "$OUT/ptBR.sfc"
 # placas dos menus (botoes do modo de jogo)

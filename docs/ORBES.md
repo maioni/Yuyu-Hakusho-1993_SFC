@@ -34,3 +34,5 @@ As linhas 216-223 (e as 8 primeiras) da tela de batalha ficam pretas e nenhuma c
 ## Letras das barras na BG3 (v4.1)
 As letras TEC / MP / HP eram tiles da BG1 com a paleta 7 refeita a cada quadro; os golpes que carregam a paleta 7 pintavam quadrados à volta delas. Agora ficam na BG3 (mapa $3C00, linhas 21 e 25 e cantos da linha 1, sempre vazias), com as cores das próprias barras e contorno preto, nos tiles $1F0-$1FF (dígitos de depuração sem uso). O painel e o mapa voltam a ser os originais. Rotina em $80:EA20 (gancho em $80:83BC), contador em $7F:FE20. Teste: 20 lutadores x 20 comandos no Snes9x, nenhum quadrado (antes, 27 combinações acusavam diferença).
 A barra vermelha do meio é a 闘気 (tōki, "espírito de luta").
+
+Nomes escolhidos (v4.2, os mesmos nos dois jogos): topo VIDA / LIFE; vermelha GARRA / GUTS (branco); azul TÉCNICA / TECHNIQUE (1994: PRUMO / STANCE); amarela ENERGIA / ENERGY. A cor 1 da paleta 1 da BG3 passa a branco.

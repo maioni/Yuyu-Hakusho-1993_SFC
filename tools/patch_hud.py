@@ -5,7 +5,7 @@ Os gráficos do painel ficam no bloco LZ em $8E:8000 (arquivo 0x70000), carregad
 na VRAM word $7400 (tile 64 da base $E000) pela chamada em 0x8288.
 技 = tiles 0x80-0x82/0x92-0x94/0xa3-0xa5 ; 霊 = tiles 0xb2-0xb4/0xbe-0xc0/0xcc-0xce
 (3x3 tiles de 8x8, 4bpp; índice 8 = preto, 9 = mais claro ... 15 = mais escuro).
-Uso: patch_hud.py rom.sfc TEC MP [HP TEC MP]  (rótulos das barras 技/霊 e dos orbes vermelho/azul/amarelo)   (rom 4 MB; em out-of-place usa $C2:8000)
+Uso: patch_hud.py rom.sfc ptBR|enUS - [HP TEC MP]  (nomes das barras por idioma; siglas dos orbes vermelho/azul/amarelo)   (rom 4 MB; em out-of-place usa $C2:8000)
 """
 import sys,os
 sys.path.insert(0,os.path.dirname(__file__))
@@ -125,52 +125,81 @@ def patch_orbs(rom,red,blue,yellow):
 # Antes eram tiles da BG1 com a paleta 7 refeita a cada quadro: os golpes que usam a paleta 7 pintavam quadrados
 # à volta das letras. Na BG3 as linhas 21 e 25 e os cantos da linha 1 estão sempre vazios, e as cores são as das barras.
 S35={'H':["#.#","#.#","###","#.#","#.#"],'P':["##.","#.#","##.","#..","#.."],'T':["###",".#.",".#.",".#.",".#."],
- 'E':["###","#..","##.","#..","###"],'C':[".##","#..","#..","#..",".##"],'M':["#...#","##.##","#.#.#","#...#","#...#"]}
-T0=0x1F0                                        # tiles BG3 com os dígitos 0-F de depuração, que nunca aparecem no jogo
-BG3T,BG3M=0x1000,0x3C00                         # endereços na VRAM (palavras)
-# texto, (linha, coluna em px a partir da 1.ª célula) de cada cópia, paleta BG3 (cor 2 = letra, cor 3 = preto)
-LETRAS=[('TEC',1,((21,4),),3),('TEC',4,((21,26),),3),('MP',1,((25,4),),2),('MP',6,((25,26),),2),('HP',0,((1,0),(1,31)),1)]
-def letras(rom):
-    """tabela: endereço na VRAM, n.º de palavras, palavras"""
-    prox=T0;tab=[]
-    for txt,x0,pos,pal in LETRAS:
-        w=sum(len(S35[c][0])+1 for c in txt)-1;nc=(x0+w+7)//8
-        px=[[0]*(nc*8+2) for _ in range(10)];x=x0+1;P=[]
-        for c in txt:
-            P+=[(x+i,y+2) for y,r in enumerate(S35[c]) for i,v in enumerate(r) if v=='#'];x+=len(S35[c][0])+1
+ 'E':["###","#..","##.","#..","###"],'C':[".##","#..","#..","#..",".##"],'I':["###",".#.",".#.",".#.","###"],
+ 'A':[".#.","#.#","###","#.#","#.#"],'N':["##.","#.#","#.#","#.#","#.#"],'S':[".##","#..",".#.","..#","##."],
+ 'O':["###","#.#","#.#","#.#","###"],'R':["##.","#.#","##.","#.#","#.#"],'K':["#.#","#.#","##.","#.#","#.#"],
+ 'L':["#..","#..","#..","#..","###"],'G':[".##","#..","#.#","#.#",".##"],'U':["#.#","#.#","#.#","#.#","###"],
+ 'B':["##.","#.#","##.","#.#","##."],'M':["#...#","##.##","#.#.#","#...#","#...#"],'Y':["#.#","#.#",".#.",".#.",".#."]}
+# letras com 1 pixel a mais (minúsculas na tabela): a palavra enche a largura até ao quadro do kanji
+S35.update({'c':[".###","#...","#...","#...",".###"],'a':[".##.","#..#","####","#..#","#..#"],'é':["####","#...","###.","#...","####"],
+ 'n':["#..#","##.#","#.##","#..#","#..#"],'r':["###.","#..#","###.","#.#.","#..#"],'g':[".###","#...","#.##","#..#",".###"],'i':["#"]*5,
+ 'e':["####","#...","###.","#...","####"],'q':[".##.","#..#","#..#","#.#.",".#.#"],
+ 'V':["#.#","#.#","#.#","#.#",".#."],'D':["##.","#.#","#.#","#.#","##."],'F':["###","#..","##.","#..","#.."]})
+def desenha(txt,nc,x0):
+    """nc tiles de 8x8 em 2 bits: 2 = letra, 1 ou 3 (escolhido depois) = contorno"""
+    P=[]
+    for c in txt:
+        P+=[(x0+i,y+2) for y,r in enumerate(S35[c]) for i,v in enumerate(r) if v=='#']
+        if c=='é':P.append((x0+2,1))
+        x0+=len(S35[c][0])+1
+    px=[[0]*(nc*8) for _ in range(8)]
+    for v,D in((3,(-1,0,1)),(2,(0,))):
         for a,b in P:
-            for dx in(-1,0,1):
-                for dy in(-1,0,1):px[b+dy][a+dx]=3
-        for a,b in P:px[b][a]=2
-        ids=[]
+            for dx in D:
+                for dy in D:
+                    if 0<=a+dx<nc*8 and 0<=b+dy<8:px[b+dy][a+dx]=v
+    assert max(a for a,_ in P)<nc*8,txt
+    return px
+def tabela(pecas,mapa,livres):
+    """pecas: nome -> (texto, n.º de tiles, x inicial, paleta BG3, cor do contorno[, cor da letra]); mapa: (linha, coluna, nomes)"""
+    ids={};tab=[];livres=list(livres)
+    for n,(txt,nc,x0,pal,cont,*cor) in pecas.items():
+        px=desenha(txt,nc,x0);L=[]
         for k in range(nc):
             t=[]
             for y in range(8):
-                r=px[y+1][k*8+1:k*8+9];t.append(sum((v&1)<<(7-i) for i,v in enumerate(r))|sum((v>>1)<<(7-i) for i,v in enumerate(r))<<8)
-            tab.append((BG3T+prox*8,t));ids.append(prox);prox+=1
-        for l,c in pos:tab.append((BG3M+l*32+c,[0x2000|pal<<10|i for i in ids]))
-    assert prox<=T0+16
-    w=lambda v:v.to_bytes(2,'little')
-    C=0x6A20;P=C+0x70;D=P+2*len(tab)              # rotina, posições dos itens, itens
+                r=[cont if v==3 else (cor or [2])[0] if v else 0 for v in px[y][k*8:k*8+8]]
+                t.append(sum((v&1)<<(7-i) for i,v in enumerate(r))|sum((v>>1)<<(7-i) for i,v in enumerate(r))<<8)
+            i=livres.pop(0);tab.append((0x1000+i*8,t));L.append(0x2000|pal<<10|i)
+        ids[n]=L
+    for l,c,ns in mapa:tab.append((0x3C00+l*32+c,[v for n in ns for v in ids[n]]))
+    return tab
+def codigo(tab,base,ender,s1,s2):
+    """rotina do NMI + tabelas para o endereço SNES 'ender' (arquivo 'base'); s1/s2 = sombras de $2101/$2107"""
+    w=lambda v:v.to_bytes(2,'little');P=0x70;D=P+2*len(tab);IDX='20fe7f'
     t=b''.join(w(a)+w(len(d))+b''.join(map(w,d)) for a,d in tab);pos=[];o=0
     for _,d in tab:pos.append(o);o+=4+2*len(d)
-    L=lambda o:(w(o+0x8000)+b'\x80').hex();IDX='20fe7f'
-    # no NMI, só na cena parada da luta: quatro itens por quadro, em roda (repõe tudo sozinho)
-    item=(f"af{IDX} c9{w(len(tab)).hex()} 9003 a90000 48 1a 8f{IDX} 68 0a aa bf{L(P)} aa"   # n.º do item, validado
+    L=lambda o:(ender+o).to_bytes(3,'little').hex()
+    # só na cena parada da luta: quatro itens por quadro, em roda (repõe tudo sozinho)
+    item=bytes.fromhex(f"af{IDX} c9{w(len(tab)).hex()} 9003 a90000 48 1a 8f{IDX} 68 0a aa bf{L(P)} aa"   # n.º do item, validado
           f"bf{L(D)} 8d1621 bf{L(D+2)} 5a a8"                                               # endereço, n.º de palavras
           f"bf{L(D+4)} 8d1821 e8 e8 88 d0f4 7a 88")
-    item=bytes.fromhex(item);item+=b'\xd0'+bytes([(-len(item)-2)&255])
+    item+=b'\xd0'+bytes([(-len(item)-2)&255])
     corpo=bytes.fromhex('a9808d1521 c220 a00400')+item
-    t2=bytes.fromhex('af97007ec96ed0')+bytes([len(corpo)])
-    t1=bytes.fromhex('af94007ec961d0')+bytes([len(t2)+len(corpo)])
+    t2=bytes.fromhex(f'af{s2:02x}007ec96ed0')+bytes([len(corpo)])
+    t1=bytes.fromhex(f'af{s1:02x}007ec961d0')+bytes([len(t2)+len(corpo)])
     code=bytes.fromhex('08c23048da5ae220')+t1+t2+corpo+bytes.fromhex('c2307afa68289c02219c03216b')
-    t=b''.join(map(w,pos))+t
-    assert C+len(code)<=P and set(rom[0x6A17:P+len(t)])<={0xff},len(code)
-    rom[C:C+len(code)]=code;rom[P:P+len(t)]=t
-    h=0x3BC
+    assert len(code)<=P
+    return code.ljust(P,b'\xff')+b''.join(map(w,pos))+t
+def letras(rom,lang):
+    pt=lang=='ptBR'
+    pecas={'vida':('VIDA' if pt else 'LIFE',2,0,1,3),                                   # vermelho
+        'g1':('GARRA',3,1,1,3,1) if pt else ('GUTS',2,1,1,3,1),'g2':('GARRA',3,4,1,3,1) if pt else ('GUTS',2,0,1,3,1),   # 闘気 (força do golpe), branco
+        'tec':('Técnica',4,1,3,3) if pt else ('TecHniqUe',5,1,3,3),                                                        # azul
+        'ene':('EnErgia',4,1,2,3) if pt else ('ENERGY',3,0,2,3)}                                                          # amarelo
+    f=lambda n,c:c-pecas[n][1]
+    mapa=[(1,15,['vida']),(19,1,['g1']),(19,f('g2',31),['g2']),
+        (21,4,['tec']),(21,f('tec',28),['tec']),(25,4,['ene']),(25,f('ene',28),['ene'])]
+    # tiles BG3 livres: dígitos 0-F de depuração, que nunca aparecem no jogo, e um sempre vazio
+    d=codigo(tabela(pecas,mapa,[*range(0x1F0,0x200),0x1EE]),0x6A20,0x80EA20,0x94,0x97)
+    assert set(rom[0x6A17:0x6A20+len(d)])<={0xff}
+    # cor 1 da paleta 1 da BG3 (só o sombreado da estrela vermelha) passa a branco, para GARRA / GUTS
+    assert rom[0x7F4CD:0x7F4CF]==(0x1094).to_bytes(2,'little'),rom[0x7F4C3:0x7F4E3].hex(' ')
+    rom[0x7F4CD:0x7F4CF]=(0x7FFF).to_bytes(2,'little')
+    rom[0x6A20:0x6A20+len(d)]=d;h=0x3BC
     assert rom[h:h+6]==bytes([0x9C,0x02,0x21,0x9C,0x03,0x21]),rom[h:h+6].hex()
-    rom[h:h+6]=bytes.fromhex('22'+L(C)+'eaea')
-    return 'letras das barras: rotina %d B, tabela %d B'%(len(code),len(t))
+    rom[h:h+6]=bytes.fromhex('2220ea80eaea')
+    return 'letras das barras: %d B'%len(d)
 def patch(rom,skill,spirit):
     d=bytearray(lzp.dec(bytes(rom[BLK:BLK+0x2000])))
     label(d,[[0x80,0x81,0x82],[0x92,0x93,0x94],[0xa3,0xa4,0xa5]],skill)
@@ -188,7 +217,7 @@ def patch(rom,skill,spirit):
     return 'relocado $C2:8000 (%d B)'%len(e)
 if __name__=='__main__':
     r=bytearray(open(sys.argv[1],'rb').read())
-    print(letras(r))
+    print(letras(r,sys.argv[2]))
     if len(sys.argv)>=7:print(patch_orbs(r,sys.argv[4],sys.argv[5],sys.argv[6]))
     r[0x7FDC:0x7FE0]=bytes(4);ck=sum(r)&0xFFFF
     r[0x7FDC:0x7FDE]=(ck^0xFFFF).to_bytes(2,'little');r[0x7FDE:0x7FE0]=ck.to_bytes(2,'little')
