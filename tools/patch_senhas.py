@@ -4,7 +4,7 @@ História: os 11 códigos das fases, na ordem. Combate Livre: XXXXXXXX, BABABABA
 A troca acontece ao soltar L ou R sozinho: L + R juntos continua movendo o mascote. O controle 2 não é lido aqui,
 e a checagem original do L + R dele (modo super) continua igual.
 Também corrige um erro da v2.0 a v3.1: o atalho dos personagens secretos (INICIAR com qualquer senha) valia para as duas
-telas, e toda senha da História começava o jogo do zero. Agora ele só vale no Combate Livre.
+telas, e toda senha da História começava o jogo do zero. Agora ele só vale no Combate Livre, e lá não trava mais a seleção quando a senha é uma das três do jogo.
 uso: python3 tools/patch_senhas.py rom.sfc   (altera no lugar; com ou sem MSU-1)"""
 import sys
 
@@ -60,7 +60,11 @@ def patch(r):
     troca(0x5D09B, '2058d3a6066202007ca7d060', chama(rotina(livre, 0x8000 + len(code))) + H('2058d3a6067ca7d0'))
     if r[0x5D1A4:0x5D1A7] == H('4ce5d1'):       # ROM com o atalho de tools/paletas/paletas93.py
         # $04 = 6 na tela da História: caminho original (procura a fase); senão volta em $8B:D1E5, o ramo do modo super
-        c = H('a504c90600f006a9e4d183016ba900008ff8ff7e22d797802287d28b6b')
+        # sem L + R no controle 2 o jogo põe $021C = 8 (recusado), que não existe nas tabelas de $8B:A4FC e $8B:BA75 e trava
+        # a seleção de lutadores: troca pelo valor da própria senha (X 2, BABABABA 4, YABAYABA 6)
+        valor = H('ad1c02c90800d01aa20200') + b'\xaf' + le(SENHA, 3) + H('c9aaaaf00ba20400c91111f003a206008e1c02')
+        livre_ = valor + H('a9e4d183016b')
+        c = H('a504c90600f0') + bytes([len(livre_)]) + livre_ + H('a900008ff8ff7e22d797802287d28b6b')
         troca(0x5D1A4, '4ce5d18ff8ff7e22d797802287d28b', chama(c) + H('8009'))
     assert not any(r[base:base + len(code)]), 'banco ocupado'
     r[base:base + len(code)] = code

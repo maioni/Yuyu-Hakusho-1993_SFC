@@ -1,5 +1,9 @@
 # Release notes
 
+## v3.3 (ptBR / enUS)
+- Fixed: in Free Battle, XXXXXXXX, BABABABA or YABAYABA without L + R held on controller 2 froze the game after character select (v2.0 to v3.2). One-on-one and team battles load with all three.
+- Docs: what every password does (`docs/PASSWORDS_E_CHEATS.md`).
+
 ## v3.2 (ptBR / enUS)
 - Password screens: L / R on controller 1 fills in the previous / next password. Story lists its 11 stage codes in order; Free Battle lists XXXXXXXX, BABABABA and YABAYABA. L + R together still moves the mascot, and L + R on controller 2 (hidden mode) is unchanged.
 - Fixed: from v2.0 to v3.1 every Story password started the game from the beginning. They open the right stage again.

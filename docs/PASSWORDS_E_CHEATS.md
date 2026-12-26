@@ -1,26 +1,46 @@
-# Passwords do Modo História (Yū Yū Hakusho SFC, 1993)
+# Passwords (Yū Yū Hakusho SFC, 1993) / Senhas
 
-Fonte: lista fornecida pelo autor do projeto (referências: IGN Wikis e GameFAQs). Os botões são os da tela de password (A, B, X, Y). Verificado no emulador: as 11 abrem a mesma fase que na ROM japonesa.
+Conferido no emulador (Snes9x), na ROM japonesa e na tradução. / Checked in Snes9x on the Japanese ROM and on the translation.
 
-| Fase | Password |
-|---|---|
-| 1 | `AXBBYBXY` |
-| 2 (Suzaku) | `BYYABYXX` |
-| 3 (Toguro) | `XAXYAXYB` |
-| 4 (Torneio das Trevas) | `YYXXABYA` |
-| 5 (Rinku, Zeru e Juu) | `BBBXYBYY` |
-| 6 (Touya, Jin e Risho) | `AYXXXYBA` |
-| 7 (Shishiwakamaru e Suzuki) | `XAYBABYX` |
-| 8 (preparação antes da ronda final) | `AXBXYBYA` |
-| 9 (Garasu, Bui e Toguro Mais Velho) | `BBXAYBAB` |
-| 10 (Toguro a 80% e 100%) | `XYABBAYX` |
-| 11 / Final e Créditos | `BABYBABY` |
+Desde a v3.2, **L / R no controle 1** preenche a senha anterior / seguinte. / Since v3.2, **L / R on controller 1** fills in the previous / next password.
 
-## Códigos especiais
-- Desbloquear todas as personagens: `B A B Y B A B Y` na tela de password.
-- Super Personagens: `B A B A B A B A` na tela de password, segurando L + R no controle 2.
+## Modo História / Story mode
 
-Uso no projeto: chegar às cenas de texto de cada fase no emulador para capturar os diálogos e as tabelas de fonte carregadas (kanji ainda sem identificação).
+Menu: História > Senha. Cada senha começa a História naquele ponto. / Each password starts the Story at that point.
+
+| # | Senha | Onde começa | Starts at |
+|---|---|---|---|
+| 1 | `AXBBYBXY` | Koenma manda o Yusuke atrás do Kurama; luta contra o Kurama | Koenma sends Yusuke after Kurama; Kurama fight |
+| 2 | `BYYABYXX` | Botan conta do demônio fugitivo; luta contra o Suzaku | Botan reports the escaped demon; Suzaku fight |
+| 3 | `XAXYAXYB` | Sakyo faz a proposta ao Yusuke; luta contra o Toguro | Sakyo's offer to Yusuke; Toguro fight |
+| 4 | `YYXXABYA` | "Dois meses depois": viagem de barco até a ilha do torneio | "Two months later": boat trip to the tournament island |
+| 5 | `BBBXYBYY` | Começa o Torneio das Trevas; primeira luta contra o Rinku | Dark Tournament begins; first fight against Rinku |
+| 6 | `AYXXXYBA` | Luta contra os ninjas; primeiro o Touya | Fights against the ninjas; Touya first |
+| 7 | `XAYBABYX` | Semifinal; Genkai passa a Esfera de Luz Espiritual ao Yusuke | Semifinal; Genkai passes the Spirit Light Orb to Yusuke |
+| 8 | `AXBXYBYA` | Antes da final; encontro da Genkai com o Toguro | Before the final; Genkai meets Toguro |
+| 9 | `BBXAYBAB` | Começa a final do torneio | The tournament final begins |
+| 10 | `XYABBAYX` | Luta final: Yusuke contra o Toguro | Final fight: Yusuke against Toguro |
+| 11 | `BABYBABY` | Depois da luta final: a arena explode e vem o encerramento | After the final fight: the arena blows up, then the ending |
+
+## Combate Livre / Free Battle
+
+Menu: Combate Livre.
+
+| Senha | O que faz | What it does |
+|---|---|---|
+| `XXXXXXXX` | Libera os 18 lutadores | Unlocks all 18 fighters |
+| `BABABABA` | Libera os 18 e troca o Yusuke pela versão de camiseta amarela; na ROM japonesa também troca o Toguro mais novo pela forma 100% | Unlocks all 18 and swaps Yusuke for his yellow-shirt version; on the Japanese ROM it also swaps Younger Toguro for his 100% form |
+| `YABAYABA` | Libera os 18 e liga o modo super, que dá acesso ao torneio escondido | Unlocks all 18 and turns on super mode, which gives access to the hidden tournament |
+
+**Na ROM japonesa** é preciso segurar **L + R no controle 2** ao confirmar; sem isso o jogo recusa a senha. / **On the Japanese ROM**, hold **L + R on controller 2** while confirming, or the game rejects the password.
+
+**Na tradução (v2.0 em diante)** não é preciso segurar nada: qualquer senha, até `AAAAAAAA`, libera os 18 lutadores e o modo super. Na prática só `BABABABA` muda algo a mais (o Yusuke de amarelo). O Toguro 100% se escolhe com L / R sobre o Toguro mais novo. / **In the translation (v2.0 on)** nothing needs to be held: any password, even `AAAAAAAA`, unlocks all 18 fighters and super mode. In practice only `BABABABA` adds something (yellow-shirt Yusuke). Toguro 100% is picked with L / R on Younger Toguro.
+
+**Torneio escondido / hidden tournament:** Um contra Um, 1J vs CPU, mesmo lutador com a mesma paleta dos dois lados. / One-on-one, 1P vs CPU, same fighter with the same palette on both sides.
+
+**Mascote / mascot** (de guias, não conferido / from guides, not checked)**:** na tela de senha, segurar L + R no controle 1 e usar o direcional move o mascote. / On the password screen, hold L + R on controller 1 and use the D-pad to move the mascot.
+
+**Aviso / warning:** da v2.0 à v3.1 as senhas da História começavam o jogo do zero, e da v2.0 à v3.2 as três senhas do Combate Livre travavam depois da escolha dos lutadores (sem L + R no controle 2). Use a v3.3. / From v2.0 to v3.1 Story passwords restarted the game, and from v2.0 to v3.2 the three Free Battle codes froze after character select (without L + R on controller 2). Use v3.3.
 
 # Códigos Game Genie / Pro Action Replay (fornecidos, não verificados)
 Fonte indicada: almarsguides.com (Game Genie e Pro Action Replay de Yū Yū Hakusho).
