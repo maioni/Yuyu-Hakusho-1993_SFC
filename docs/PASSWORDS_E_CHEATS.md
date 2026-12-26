@@ -36,6 +36,8 @@ Menu: Combate Livre.
 
 **Na tradução (v2.0 em diante)** não é preciso segurar nada: qualquer senha, até `AAAAAAAA`, libera os 18 lutadores e o modo super. Na prática só `BABABABA` muda algo a mais (o Yusuke de amarelo). O Toguro 100% se escolhe com L / R sobre o Toguro mais novo. / **In the translation (v2.0 on)** nothing needs to be held: any password, even `AAAAAAAA`, unlocks all 18 fighters and super mode. In practice only `BABABABA` adds something (yellow-shirt Yusuke). Toguro 100% is picked with L / R on Younger Toguro.
 
+**Desde a v3.5** a camiseta também se escolhe com L / R sobre o Yusuke, sem senha; com `BABABABA` ele já começa de camiseta. / **Since v3.5** the shirt can also be picked with L / R on Yusuke, no password needed; with `BABABABA` he starts in the shirt.
+
 **Torneio escondido / hidden tournament:** Um contra Um, 1J vs CPU, mesmo lutador com a mesma paleta dos dois lados. / One-on-one, 1P vs CPU, same fighter with the same palette on both sides.
 
 **Mascote / mascot** (de guias, não conferido / from guides, not checked)**:** na tela de senha, segurar L + R no controle 1 e usar o direcional move o mascote. / On the password screen, hold L + R on controller 1 and use the D-pad to move the mascot.

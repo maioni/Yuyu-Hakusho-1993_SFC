@@ -63,6 +63,7 @@ RETRATOS = 0x7F2B9                 # paletas de objeto 0-4 dos retratos da sele�
 ATTR = [0x36] * 7 + [0x34, 0x38, 0x34, 0x36, 0x38, 0x38, 0x30, 0x36, 0x32, 0x36, 0x36]   # atributo dos objetos $04CB+$20k
 TILE9 = [0x00, 0x08, 0x20, 0x28, 0x40, 0x48, 0x60, 0x68, 0x80, 0x88, 0xa0, 0xa8, 0xc0, 0xc8, 0xe0, 0xe8,
          0x100, 0x108]   # 1º tile (9 bits) das peças de cada retrato
+CIANO = 0x7F80                     # moldura do Yusuke com a outra roupa
 MOLDURA = 0x3BBF                   # moldura do retrato (cor 1, branca) em dourado claro: sinal da paleta 2
 
 
@@ -120,8 +121,9 @@ def build(r, secretos=False, lang='ptBR'):
     a(L('px'), 'b250 df' + c, ('b', 0xf0, 'mesma'),
       '9f' + c + ' a90000 9f' + v)                                   # célula nova: paleta 1
     # estado: bit 0 = paleta 2; bit 1 = Toguro 100% (só a célula $22, só com o segredo ativo)
-    a(L('mesma'), 'b250 c92200', ('b', 0xd0, 'simples'), '20', ('w', 'seg'), ('b', 0xf0, 'simples'),
-      'bf' + v + ' 1a 290300', ('b', 0x80, 'guarda'))
+    # Yusuke (célula 0): bit 1 = a outra roupa (uniforme / camiseta), sempre disponível
+    a(L('mesma'), 'b250', ('b', 0xf0, 'quatro'), 'c92200', ('b', 0xd0, 'simples'), '20', ('w', 'seg'), ('b', 0xf0, 'simples'))
+    a(L('quatro'), 'bf' + v + ' 1a 290300', ('b', 0x80, 'guarda'))
     a(L('simples'), 'bf' + v + ' 490100')
     a(L('guarda'), '9f' + v, '20', ('w', 'qrest'), 'b250 20', ('w', 'pinta'), 'fa',
       'a552 c95802', ('b', 0xd0, 'gnp'), '20', ('w', 'replate'))
@@ -139,7 +141,10 @@ def build(r, secretos=False, lang='ptBR'):
     st4 = 'e220 9dcb04 9eca04 c220'                                   # atributo + base de tile 0
     a(L('pinta'), '48 da af' + tc, ('b', 0xf0, 'pnova'),
       '3a 3a 0a 0a 0a 0a aa af' + ta, st4, 'a90000 8f' + tc)              # devolve a anterior
-    a(L('pnova'), 'a301 aa bf' + v, ('b', 0xf0, 'psai'), '290200', ('b', 0xf0, 'pnorm'), ('J', 'p100'))
+    a(L('pnova'), 'a301 aa bf' + v, ('b', 0xf0, 'psai0'), 'a303', ('b', 0xd0, 'poutro'),
+      'bf' + v + ' 290200', ('b', 0xf0, 'poutro'), ('J', 'pyus'))
+    a(L('psai0'), ('J', 'psai'))
+    a(L('poutro'), 'bf' + v + ' 290200', ('b', 0xf0, 'pnorm'), ('J', 'p100'))
     a(L('pnorm'), 'bf' + v, ('b', 0xf0, 'psai'),
       'a303 0a 0a 0a 0a aa bdcb04 29ff00 8f' + ta,
       'a303 0a 0a 0a 0a aa a0a009')
@@ -159,11 +164,27 @@ def build(r, secretos=False, lang='ptBR'):
       'a90003 8d0543 a90032 8dd000 a9', ('w', 'til100'), '8d0243',
       'a303 0a 0a 0a 0a aa af' + ta + ' 29f100 090a00 e220 9dcb04 a918 9dca04 c220',
       'a303 1a 1a 8f' + tc, ('J', 'psai'))
+    # Yusuke com a outra roupa: o mesmo retrato com a moldura ciano, numa cor só dela (15) para não mudar os olhos.
+    # Usa os tiles livres do Toguro 100% e a paleta 5; com a cor alternativa, também as cores do retrato dourado.
+    a(L('pyus'), 'adcb04 29ff00 8f' + ta, 'bf' + v + ' 290100 0a 0a 0a 0a 0a aa a0a009')
+    a(L('pycp'), 'bf', ('w', 'palyus'), bytes([BANK]), 'da bb 9f00007e fa e8 e8 c8 c8 c0c009', ('b', 0xd0, 'pycp'),
+      'a9a001 c5bc', ('b', 0xb0, 'pyd1'), '85bc')
+    a(L('pyd1'), 'a9c001 c5be', ('b', 0x90, 'pyd2'), '85be')
+    a(L('pyd2'), 'a9', ('w', 'tilyus'), '8d0243',
+      'e220 a901 8d0043 a918 8d0143 a980 8d1001 a9%02x 8d0443 a901 0488 c220' % BANK, 'a90003 8d0543 a90032 8dd000',
+      'af' + ta + ' 29f000 090b00 e220 8dcb04 a920 8dca04 c220 a90200 8f' + tc, ('J', 'psai'))
+    # baba: inverte o bit 1 com a senha BABABABA ($021C = 4), em que o Yusuke começa de camiseta
+    a(L('baba'), '48 ad1c02 c90400', ('b', 0xd0, 'bab1'), '68 490200 60')
+    a(L('bab1'), '68 60')
+    # yusid: estado em $7F:FE12 -> A = lutador $00 (uniforme) ou $24 (camiseta)
+    a(L('yusid'), 'af12fe7f 20', ('w', 'baba'), '290200', ('b', 0xf0, 'yus0'), 'a92400')
+    a(L('yus0'), '60')
     # ---- $8B:ADDE (um contra um, depois de $1018/$1198): flags de paleta + regra do espelho
     a(L('conf'))
     a(L('c1'), 'ad4e02 cf' + le(VAR + 4, 3).hex(), ('b', 0xd0, 'c1x'), 'af' + le(VAR + 0, 3).hex(), ('b', 0x80, 'c1y'))
     a(L('c1x'), 'a90000')
-    a(L('c1y'), '8f12fe7f ad4e02 c92200', ('b', 0xd0, 'c1f'), '20', ('w', 'seg'), ('b', 0xf0, 'c1f'),
+    a(L('c1y'), '8f12fe7f ad4e02', ('b', 0xd0, 'c1t'), '20', ('w', 'yusid'), ('b', 0x80, 'c1i'))
+    a(L('c1t'), 'c92200', ('b', 0xd0, 'c1f'), '20', ('w', 'seg'), ('b', 0xf0, 'c1f'),
       'af12fe7f 290200', ('b', 0xf0, 'c1n'), 'a92600', ('b', 0x80, 'c1i'))
     a(L('c1n'), 'a92200')
     a(L('c1i'), '8d1a10 8d1810')                                   # Toguro: normal ($22) ou 100% ($26)
@@ -172,14 +193,19 @@ def build(r, secretos=False, lang='ptBR'):
     a(L('c1w'), '8d1210')
     a(L('c2'), 'ad5802 cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'c2x'), 'af' + le(VAR + 2, 3).hex(), ('b', 0x80, 'c2y'))
     a(L('c2x'), 'a90000')
-    a(L('c2y'), '8f12fe7f ad5802 c92200', ('b', 0xd0, 'c2f'), '20', ('w', 'seg'), ('b', 0xf0, 'c2f'),
+    a(L('c2y'), '8f12fe7f ad5802', ('b', 0xd0, 'c2t'), '20', ('w', 'yusid'), ('b', 0x80, 'c2i'))
+    a(L('c2t'), 'c92200', ('b', 0xd0, 'c2f'), '20', ('w', 'seg'), ('b', 0xf0, 'c2f'),
       'af12fe7f 290200', ('b', 0xf0, 'c2n'), 'a92600', ('b', 0x80, 'c2i'))
     a(L('c2n'), 'a92200')
     a(L('c2i'), '8d9a11 8d9811')                                   # Toguro: normal ($22) ou 100% ($26)
     a(L('c2f'), 'af12fe7f 290100', ('b', 0xf0, 'c2z'), 'a9ffff', ('b', 0x80, 'c2w'))
     a(L('c2z'), 'a90000')
     a(L('c2w'), '8d9211')
-    a('ad9811 cd1810', ('b', 0xd0, 'fim'),
+    # torneio (2ª escolha = célula da 1ª, a placa mostra "Torneio"): vale mesmo que o 1P use outra roupa ou o Toguro 100%
+    a('aff8ff7e', ('b', 0xf0, 'cmpid'), 'ad0202', ('b', 0xd0, 'cmpid'), 'ad5802 cd4e02', ('b', 0xd0, 'cmpid'),
+      'cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'copia'), 'af' + le(VAR + 2, 3).hex(), ('b', 0xd0, 'cmpid'))
+    a(L('copia'), 'ad1a10 8d9a11 ad1810 8d9811')
+    a(L('cmpid'), 'ad9811 cd1810', ('b', 0xd0, 'fim'),
       'ad1210 49ffff 8d9211',                                        # mesmo lutador: o outro tom
       'ad5802 cf' + le(VAR + 6, 3).hex(), ('b', 0xd0, 'torn'), 'af' + le(VAR + 2, 3).hex(), ('b', 0xd0, 'fim'))
     a(L('torn'), 'ad9811 cd1810')                                    # Z=1: torneio do modo super (original)
@@ -264,6 +290,9 @@ def build(r, secretos=False, lang='ptBR'):
     a(L('rtbl'), retratos_pal2(r))
     t100 = open(os.path.join(os.path.dirname(__file__), 'toguro100_retrato94.bin'), 'rb').read()
     a(L('til100'), t100[:0x300], L('pal100'), t100[0x300:])
+    a(L('tilyus'), open(os.path.join(os.path.dirname(__file__), 'yusuke_retrato93.bin'), 'rb').read())
+    pn = RETRATOS + 32 * ((ATTR[0] >> 1) & 7)
+    a(L('palyus'), bytes(r[pn:pn + 30]) + le(CIANO), retratos_pal2(r)[:30] + le(CIANO))
     a(L('tilt'), texto_placa(lang))
     a(L('tilq'), open(os.path.join(os.path.dirname(__file__), 'aleatorio_retrato94.bin'), 'rb').read())
     a(L('qofs'), b''.join(le(0x160 - t) for t in TILE9))

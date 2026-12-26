@@ -1,5 +1,11 @@
 # Release notes
 
+## v3.5 (ptBR / enUS)
+- Character select (one-on-one): L / R on Yusuke cycles through 4 outfits: green uniform, red uniform, yellow shirt, blue shirt. The shirt used to need the BABABABA password. Cyan frame = the other outfit; golden eyes = alternate color.
+- With BABABABA Yusuke still starts in the shirt, and L / R reaches the uniform.
+- Hidden tournament: choosing the same portrait on both sides now starts it even if player 1 picked Yusuke's shirt or Toguro 100%.
+- Tool: `tools/paletas/paletas93.py`.
+
 ## v3.4 (ptBR / enUS)
 - ptBR: team battle header "Ordem de luta: COM" -> "Ordem de luta: CPU", matching the CPU label. enUS: same game as v3.3, new number only.
 
