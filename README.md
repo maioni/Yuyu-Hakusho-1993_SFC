@@ -8,15 +8,20 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-**Current version: enUS v2.0 / ptBR v2.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Current version: enUS v3.0 / ptBR v3.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- English: `en/patch/YuYuHakusho1993_enUS_v2.0.ips`
-- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v2.0.ips`
+- English: `en/patch/YuYuHakusho1993_enUS_v3.0.ips`
+- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v3.0.ips`
+- With MSU-1 (CD music): same folders, `..._v3.0_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
 
 Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched ROM is 4 MB. Older patches are kept in the same folders.
 
 ### Highlights of the latest versions
+- **v3.0 — MSU-1:** optional patch that plays the CD music (original or remix set). A missing track falls back to the SNES music.
+- **v3.0 — alternate colors in Story mode:** L / R also works on every "Who will fight?" screen; the color shows on the portrait, VS screen and fight.
+- **v3.0 — light circle fixed:** the growing circle of the Rei Gan and about 40 other moves no longer tears. This was a bug in the original Japanese game.
+- **v3.0 — Story text:** lines stay in sync with the scene after the Kurama fight; no word or punctuation is split between lines; stray quotes fixed.
 - **v2.0 — alternate palettes:** on character select, L / R on the cursor switches the fighter between palette 1 and 2 (gold frame on the portrait); the choice shows on the VS screen and in the fight. Same fighter with different palettes is a normal match.
 - **v2.0 — Toguro 100% and transformations without the secret code:** Toguro has four options on select (normal, alternate, 100%, 100% alternate), with the 1994 portrait for the 100% form.
 - **v2.0 — hidden tournament mode:** picking the same fighter (same palette) against the CPU starts the hidden tournament of the original; the CPU plate reads "Torneio"/"Tourney" and the cell gets the 1994 "?" icon. Opponent order follows the original logic.
@@ -35,15 +40,20 @@ Battle text (speech and move names), Story mode script, menus, headers, HUD labe
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
 
-**Versão atual: enUS v2.0 / ptBR v2.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Versão atual: enUS v3.0 / ptBR v3.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- Inglês: `en/patch/YuYuHakusho1993_enUS_v1.9.ips`
-- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v1.16.ips`
+- Inglês: `en/patch/YuYuHakusho1993_enUS_v3.0.ips`
+- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v3.0.ips`
+- Com MSU-1 (música do CD): mesmas pastas, `..._v3.0_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
 
 Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam nas mesmas pastas.
 
 ### Destaques das últimas versões
+- **v3.0 — MSU-1:** patch opcional que toca a música do CD (conjunto original ou remix). Faixa em falta volta à música do SNES.
+- **v3.0 — cores alternativas no modo História:** L / R também funcionam em todas as telas "Quem luta?"; a cor aparece no retrato, no VS e na luta.
+- **v3.0 — círculo de luz corrigido:** o círculo que cresce no Rei Gan e em cerca de 40 golpes não sai mais cortado. Era um erro do jogo japonês original.
+- **v3.0 — textos da História:** falas em sincronia com a cena depois da luta com o Kurama; nenhuma palavra ou pontuação partida entre linhas; aspas soltas corrigidas.
 - **v2.0 — paletas alternativas:** na seleção, L / R sobre o cursor alternam o lutador entre a paleta 1 e a 2 (moldura dourada no retrato); a escolha aparece na tela VS e na luta. Mesmo lutador com paletas diferentes é uma luta normal.
 - **v2.0 — Toguro 100% e transformações sem o código secreto:** o Toguro tem quatro opções na seleção (normal, alternativo, 100%, 100% alternativo), com o retrato do 100% vindo do jogo de 1994.
 - **v2.0 — modo torneio escondido:** escolher o mesmo lutador (mesma paleta) contra a CPU inicia o torneio escondido do original; a placa da CPU mostra "Torneio"/"Tourney" e a célula recebe o ícone "?" do 1994. A ordem dos adversários segue a lógica original.

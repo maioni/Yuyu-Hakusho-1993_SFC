@@ -270,3 +270,11 @@ Primeira versão do patch IPS em inglês: `en/patch/YuYuHakusho1993_enUS_v0.1.ip
 - PRESSIONE START centralizado na tela de título (ptBR).
 - Cabeçalho 大会の記録がちがいませんか? traduzido: "Registro errado?" / "Record mismatch?".
 - Preview do repositório atualizado com as novidades.
+
+## 1993 ptBR v3.0 / enUS v3.0
+- MSU-1 (patch à parte, `..._v3.0_MSU-1.ips`): músicas do CD, incluindo a abertura. Guias em `docs/msu1/` (pt/en, versões original e remix); código em `tools/msu1/`. Sem os `.pcm` toca a música do SNES. O repositório não inclui áudio.
+- Modo História: L / R alternam as cores nas 12 telas "Quem luta?" (retrato, VS e luta); a cor volta ao normal ao mudar de lutador.
+- Círculo de luz do Rei Gan e de cerca de 40 golpes sem cortes: erro do original, que gravava a troca de buffer em $13F1 em vez de $13F4 (`tools/patch_circulo.py`).
+- Cena depois da luta com o Kurama (cena 4): falas em sincronia com as imagens.
+- Quebras de linha da História revistas nas duas línguas (`tools/check_story.py`) e aspas soltas corrigidas.
+- Testado no Snes9x: História completa automatizada nas duas línguas (19 lutas, nenhuma fala perdida).
