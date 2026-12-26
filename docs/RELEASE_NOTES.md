@@ -1,5 +1,11 @@
 # Release notes
 
+## v4.2 (ptBR / enUS)
+- Battle bars named: LIFE / VIDA (top), GUTS / GARRA (red bar, 闘気: the longer you hold, the stronger the action), TECHNIQUE / TÉCNICA (blue), ENERGY / ENERGIA (yellow). They replace HP / TEC / MP next to the bars.
+- Fixed: on character select, picking Yusuke in the shirt and staying on him showed a wrong face under the 1P tag (v4.0 and v4.1). The tournament symbol shows again.
+- The letters keep their colors during moves and auras.
+- Tools: `tools/patch_hud.py`, `tools/paletas/paletas93.py`.
+
 ## v4.1 (ptBR / enUS)
 - Fixed: white, blue, black or red squares appeared behind the HP / TEC / MP letters during some moves (e.g. Chu, Suzuki, Toguro). The letters used a palette that those moves replace. This was a bug of the translation, not of the Japanese game.
 - The letters are now on the same layer and in the same colors as the bars, with a black outline, and the original panel art is back underneath.

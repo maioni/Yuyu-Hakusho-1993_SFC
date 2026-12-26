@@ -8,16 +8,17 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-**Current version: enUS v4.1 / ptBR v4.1.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Current version: enUS v4.2 / ptBR v4.2.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- English: `en/patch/YuYuHakusho1993_enUS_v4.1.ips`
-- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v4.1.ips`
-- With MSU-1 (CD music): same folders, `..._v4.1_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
+- English: `en/patch/YuYuHakusho1993_enUS_v4.2.ips`
+- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v4.2.ips`
+- With MSU-1 (CD music): same folders, `..._v4.2_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
 
 Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched ROM is 4 MB. Older patches are kept in the same folders.
 
 ### Highlights of the latest versions
+- **v4.2 — named bars:** every battle bar now has its name next to it: LIFE, GUTS (how strong the next action is), TECHNIQUE and ENERGY.
 - **v4.1 — clean battle bar:** the HP / TEC / MP letters no longer get colored squares behind them during some moves.
 - **v4.0 — four Yusuke outfits:** on character select (one-on-one), L / R on Yusuke cycles through green uniform, red uniform, yellow shirt and blue shirt. A cyan frame marks the shirt. No password needed.
 - **v3.4 — text fix (Portuguese):** the team battle header now reads "Ordem de luta: CPU", matching the CPU label on screen. The English game is identical to v3.3.
@@ -36,6 +37,14 @@ Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched R
 - **1J / 2J / CPU tags (ptBR v1.10–v1.12):** the J has a serif top bar like the original "1" and "P"; the CPU tag uses the same letter shapes as the 1994 game. Applies to tags, cursor banners and the "1J VS CPU / 1J VS 2J" plates. enUS keeps the original 1P / 2P / COM.
 - Title screen credit line "PT-BR MAIONI-2026" / "EN-US MAIONI-2026", centered copyright lines (v1.3–v1.6).
 
+### Battle bars
+| Bar | English | Portuguese | What it is |
+|---|---|---|---|
+| Yellow / red (top) | LIFE | VIDA | 体力: at zero you lose the fight |
+| Red (middle) | GUTS | GARRA | 闘気 (*tōki*, fighting spirit): hold a direction to fill it; the fuller it is, the better the action works |
+| Blue | TECHNIQUE | TÉCNICA | 技: spent by ↑ + button moves. The button labels and the round items call it TEC |
+| Yellow | ENERGY | ENERGIA | 霊: spent by ↓ + button spirit attacks. The button labels and the round items call it MP |
+
 ### What is translated
 Battle text (speech and move names), Story mode script, menus, headers, HUD labels, title/intro screens, ending credits, password screen labels. Details per version in `docs/RELEASE_NOTES.md`.
 
@@ -46,16 +55,17 @@ Battle text (speech and move names), Story mode script, menus, headers, HUD labe
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
 
-**Versão atual: enUS v4.1 / ptBR v4.1.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Versão atual: enUS v4.2 / ptBR v4.2.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- Inglês: `en/patch/YuYuHakusho1993_enUS_v4.1.ips`
-- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v4.1.ips`
-- Com MSU-1 (música do CD): mesmas pastas, `..._v4.1_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
+- Inglês: `en/patch/YuYuHakusho1993_enUS_v4.2.ips`
+- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v4.2.ips`
+- Com MSU-1 (música do CD): mesmas pastas, `..._v4.2_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
 
 Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam nas mesmas pastas.
 
 ### Destaques das últimas versões
+- **v4.2 — barras com nome:** cada barra da luta tem agora o nome ao lado: VIDA, GARRA (a força do próximo golpe), TÉCNICA e ENERGIA.
 - **v4.1 — barra de batalha limpa:** as letras HP / TEC / MP já não ficam com quadrados coloridos atrás durante alguns golpes.
 - **v4.0 — quatro roupas do Yusuke:** na seleção (um contra um), L / R sobre o Yusuke passa por uniforme verde, uniforme vermelho, camiseta amarela e camiseta azul. A moldura ciano marca a camiseta. Não precisa de senha.
 - **v3.4 — correção de texto (português):** o cabeçalho do combate em equipe agora diz "Ordem de luta: CPU", igual à etiqueta da tela. O jogo em inglês é idêntico ao da v3.3.
@@ -73,6 +83,14 @@ Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam 
 - **Toguro 100% recolorido (ptBR v1.9+ / enUS v1.9):** a forma transformada, de veias, agora tem a pele cinza do jogo de 1994 (antes a paleta avermelhada do original japonês); com dois jogadores no mesmo personagem, o jogador 2 recebe a paleta alternativa bege, como em 1994. Só o 100% muda — o Toguro normal (80%) mantém as cores originais. Veja os quadros antes/depois na imagem de preview.
 - **Etiquetas 1J / 2J / CPU (ptBR v1.10–v1.12):** o J tem a barra de cima com serifa como o "1" e o "P" originais; a etiqueta CPU usa as mesmas formas de letra do jogo de 1994. Vale para etiquetas, banners do cursor e placas "1J VS CPU / 1J VS 2J". O enUS mantém 1P / 2P / COM originais.
 - Crédito "PT-BR MAIONI-2026" / "EN-US MAIONI-2026" na tela de título e linhas de copyright centralizadas (v1.3–v1.6).
+
+### Barras da luta
+| Barra | Português | Inglês | O que é |
+|---|---|---|---|
+| Amarela / vermelha (topo) | VIDA | LIFE | 体力: ao chegar a zero, perde a luta |
+| Vermelha (meio) | GARRA | GUTS | 闘気 (*tōki*, espírito de luta): enche enquanto se segura uma direção; quanto mais cheia, melhor sai a ação |
+| Azul | TÉCNICA | TECHNIQUE | 技: gasta nos golpes de ↑ + botão. Nos botões e nos itens redondos aparece como TEC |
+| Amarela | ENERGIA | ENERGY | 霊: gasta nos ataques espirituais de ↓ + botão. Nos botões e nos itens redondos aparece como MP |
 
 ### O que está traduzido
 Textos de batalha (falas e golpes), roteiro do modo História, menus, cabeçalhos, rótulos do HUD, telas de título/abertura, créditos do encerramento e rótulos da tela de senha. Detalhes por versão em `docs/RELEASE_NOTES.md`.

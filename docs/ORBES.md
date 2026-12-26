@@ -14,26 +14,21 @@ Barras (retangulares): 技 em cima e 霊 embaixo. Já traduzido como "Técnica" 
 
 Estado: feito (v0.12/v0.7). Orbes: bloco LZ $8F:D8C4 (arquivo 0x7D8C4), sprites 16x16 (quadrado e redondo); tools/patch_hud.py troca o glifo por HP/TEC/MP.
 
-## Legendas do HUD (1993 SFC)
-
-Mesmo padrão do Tokubetsu-hen (kanji + palavra + sigla, nas cores das barras), com uma diferença: a barra azul é Técnica, e não Prumo.
-
-| Barra (cor) | Kanji | Rótulo PT-BR | Sigla |
+## Nomes das barras (desde a v4.2)
+| Barra | Japonês | PT-BR | EN |
 |---|---|---|---|
-| Vermelha | 体力 | Vida | HP |
-| Azul | 技 | Técnica | TEC |
-| Amarela | 霊 | Energia | MP |
+| Topo | 体力 | VIDA (vermelho) | LIFE |
+| Vermelha | 闘気 (*tōki*, espírito de luta) | GARRA (branco) | GUTS |
+| Azul | 技 | TÉCNICA | TECHNIQUE |
+| Amarela | 霊 | ENERGIA | ENERGY |
 
-Notas:
-- A sigla da barra azul fica como "TEC", para não confundir com "BP" do Tokubetsu-hen.
-- Feito: bloco do painel $8E:8000 (tiles em VRAM $E800, ids 64-214) e mapa $8E:FD28 (linhas 16-31, VRAM $FC00); a legenda usa a linha 30 do mapa e os tiles 215-222. Os bancos $C0+ não funcionam como origem do descompressor $80:A5DC, por isso os blocos novos ficam em $80:EA20 e $80:FD00. Cores disponíveis no BG: paleta 2 índice 1 (vermelho), paleta 1 índice 6 (azul-claro), paleta 2 índice 9 (claro).
+Os orbes e a configuração de botões continuam com as siglas HP / TEC / MP. Os kanji 技 e 霊 do painel são os originais.
 
-## Experimento: legenda na faixa preta inferior (não funcionou)
-As linhas 216-223 (e as 8 primeiras) da tela de batalha ficam pretas e nenhuma camada aparece ali: nem o fundo (testado preenchendo todo o mapa), nem sprites (testado com 5 sprites OBJ via gancho no NMI $80:03BC escrevendo nos slots 123-127 do OAM sombra $7E:0A00, paleta OBJ 15; aparecem em qualquer y menos em y>=216). A máscara não é janela HDMA do canal 5 (tabela em $7E:13F0, entradas de janela) nem IRQ (batalha só usa NMI). Causa ainda não encontrada. Os tiles livres para sprites no bloco dos orbes ($8F:D8C4) são 36-43 e 52-59.
+Como funciona (`tools/patch_hud.py`, função `letras`):
+- As letras ficam na BG3, a camada das barras coloridas, por cima do painel original: mapa $3C00, linha 1 (VIDA), 19 (GARRA), 21 (TÉCNICA) e 25 (ENERGIA).
+- Tiles $1F0-$1FF (dígitos de depuração que o jogo não mostra) e $1EE. As barras usam até $1ED com energia até 25; acima de 28, valor que não ocorre em jogo, leriam os tiles das letras.
+- Rotina em $80:EA20 (gancho em $80:83BC), contador em $7F:FE20: na cena parada da luta repõe quatro itens da tabela por quadro.
+- Cores: a 5 (sombra da estrela vermelha) passa a branco; a 9 (sombra laranja da barra amarela) passa a castanho escuro, contorno de ENERGIA.
+- **Não usar a cor 11** (paleta 2 da BG3, cor 3): tinge o cenário quando há aura ativa (ex.: ↑ + A do Shishi) e pulsa. Em lutas reais só mudaram as cores 0 e 11.
 
-## Letras das barras na BG3 (v4.1)
-As letras TEC / MP / HP eram tiles da BG1 com a paleta 7 refeita a cada quadro; os golpes que carregam a paleta 7 pintavam quadrados à volta delas. Agora ficam na BG3 (mapa $3C00, linhas 21 e 25 e cantos da linha 1, sempre vazias), com as cores das próprias barras e contorno preto, nos tiles $1F0-$1FF (dígitos de depuração sem uso). O painel e o mapa voltam a ser os originais. Rotina em $80:EA20 (gancho em $80:83BC), contador em $7F:FE20. Teste: 20 lutadores x 20 comandos no Snes9x, nenhum quadrado (antes, 27 combinações acusavam diferença).
-A barra vermelha do meio é a 闘気 (tōki, "espírito de luta").
-
-Nomes escolhidos (v4.2, os mesmos nos dois jogos): topo VIDA / LIFE; vermelha GARRA / GUTS (branco); azul TÉCNICA / TECHNIQUE (1994: PRUMO / STANCE); amarela ENERGIA / ENERGY. A cor 1 da paleta 1 da BG3 passa a branco.
-Cuidado: a cor 11 do CGRAM (BG3, paleta 2, cor 3) tinge o cenário quando há aura ativa (ex.: ↑+A do Shishi) e pulsa. Não usar na barra; o contorno de ENERGIA usa a cor 9, escurecida. Nas lutas testadas só mudaram as cores 0 e 11 (1994: 0 e 31).
+Histórico: até a v4.0 eram tiles da BG1 com a paleta 7 refeita a cada quadro. Os golpes que carregam essa paleta pintavam quadrados à volta das letras.
