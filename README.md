@@ -15,7 +15,23 @@ Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super F
 - Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v4.2.ips`
 - With MSU-1 (CD music): same folders, `..._v4.2_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
 
-Apply the IPS to the Japanese ROM (Lunar IPS, Floating IPS, etc.). The patched ROM is 4 MB. Older patches are kept in the same folders.
+Older patches are kept in the same folders.
+
+### How to apply the patch
+1. Use your own Japanese ROM: 2 MB (2,097,152 bytes), no header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`. If the file has 2,097,664 bytes, remove the 512-byte header first.
+2. Open Floating IPS or Lunar IPS, choose **one** `.ips` and then the ROM. Always patch the clean Japanese ROM, never an already translated one.
+3. **Do not expand the ROM yourself.** The patch already carries the expansion: it takes the 2 MB ROM to 4 MB on its own. If you did expand it to 4 MB before, the patch still works.
+4. Check the result: 4,194,304 bytes and one of these MD5 (v4.2):
+
+| Patch | MD5 of the patched ROM |
+|---|---|
+| PT-BR | `cdcfce3a84572ef4e33d31d1347b5b8f` |
+| PT-BR MSU-1 | `fe14e4502d90d60a3b3f8a4b0bf15031` |
+| EN-US | `30358e91737ab051275b4dfbb6079649` |
+| EN-US MSU-1 | `cb6275c0361619331e4d88602e90e37f` |
+
+- **Still 2 MB, black screen or freeze?** The program did not expand the file. Patch again with Floating IPS or Lunar IPS.
+- **Emulator that patches by itself (`.ips` next to the ROM)?** If it fails, make the patched file first and open that one.
 
 ### Highlights of the latest versions
 - **v4.2 — named bars:** every battle bar now has its name next to it: LIFE, GUTS (how strong the next action is), TECHNIQUE and ENERGY.
@@ -62,7 +78,23 @@ Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super 
 - Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v4.2.ips`
 - Com MSU-1 (música do CD): mesmas pastas, `..._v4.2_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
 
-Aplique o IPS na ROM japonesa. A ROM resultante tem 4 MB. Patches antigos ficam nas mesmas pastas.
+Patches antigos ficam nas mesmas pastas.
+
+### Como aplicar o patch
+1. Use a sua ROM japonesa: 2 MB (2.097.152 bytes), sem cabeçalho, MD5 `7c1b4a78dca0a2cd3acd23b419213601`. Se o arquivo tiver 2.097.664 bytes, retire antes o cabeçalho de 512 bytes.
+2. Abra o Floating IPS ou o Lunar IPS, escolha **um** `.ips` e depois a ROM. Aplique sempre na ROM japonesa limpa, nunca em uma já traduzida.
+3. **Não expanda a ROM por conta própria.** O patch já traz a expansão: leva a ROM de 2 MB para 4 MB sozinho. Se você já a expandiu para 4 MB, o patch também funciona.
+4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v4.2):
+
+| Patch | MD5 da ROM com o patch |
+|---|---|
+| PT-BR | `cdcfce3a84572ef4e33d31d1347b5b8f` |
+| PT-BR MSU-1 | `fe14e4502d90d60a3b3f8a4b0bf15031` |
+| EN-US | `30358e91737ab051275b4dfbb6079649` |
+| EN-US MSU-1 | `cb6275c0361619331e4d88602e90e37f` |
+
+- **Continua com 2 MB, tela preta ou trava?** O programa não expandiu o arquivo. Aplique de novo com o Floating IPS ou o Lunar IPS.
+- **Emulador que aplica sozinho (`.ips` ao lado da ROM)?** Se falhar, gere antes o arquivo já com o patch e abra esse.
 
 ### Destaques das últimas versões
 - **v4.2 — barras com nome:** cada barra da luta tem agora o nome ao lado: VIDA, GARRA (a força do próximo golpe), TÉCNICA e ENERGIA.
