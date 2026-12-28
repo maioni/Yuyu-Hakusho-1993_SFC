@@ -56,3 +56,5 @@ python3 tools/patch_motor.py "$OUT/ptBR.sfc"
 # L/R preenche as senhas; senhas da História voltam a abrir a fase certa (depois de secretos93)
 python3 tools/patch_senhas.py "$OUT/enUS.sfc"
 python3 tools/patch_senhas.py "$OUT/ptBR.sfc"
+# bola do Rei Gan visível o voo todo
+for l in enUS ptBR; do python3 tools/patch_voo.py "$OUT/$l.sfc" "$OUT/$l.sfc"; done

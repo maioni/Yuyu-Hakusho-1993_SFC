@@ -104,17 +104,36 @@ def ruby_glyph(chunk):
     return bytes([x>>8 for x in rows])+bytes([x&255 for x in rows])
 rfont=bytearray(lzp.dec(bytes(rom[RUBY_OFF:])))
 rcodes={};rchunks=[]
-SYL=re.compile(r"[BCDFGHJKMNPRSTWYZ]*[AEIOU]+(?:N(?![AEIOU])|T(?=[KPTC]))?|.")
-def ruby_chunks(t):
-    """quebra o romaji em silabas e junta ate 4 letras por celula de 16 px (chunks repetidos compartilham glifos)"""
-    out=[];cur=''
-    for w in t.split(' '):
-        for sy in SYL.findall(w):
-            if len(cur)+len(sy)<=4: cur+=sy
-            else: out.append(cur);cur=sy
-        if len(cur)<4: cur+=' '
-    if cur.strip(): out.append(cur.rstrip())
-    return out
+def ruby_opcoes(t,maxc):
+    """cortes possiveis em celulas de 4 letras: nunca ha folga dentro de uma palavra, so 1 a 4 espacos entre elas"""
+    ws=t.split(' ');op=['']
+    for k,w in enumerate(ws):
+        op=[o+(' '*g)+w for o in op for g in ((0,1) if k==0 else (1,2,3,4))]
+    op={tuple(o[i:i+4].rstrip() for i in range(0,len(o),4)) for o in op if len(o)<=4*maxc}
+    return sorted(op,key=lambda c:(len(c),c)) or [tuple(t[i:i+4].rstrip() for i in range(0,len(t),4))]
+def ruby_plano(ts):
+    """escolhe um corte por leitura para caber em 208 glifos (busca local)"""
+    from collections import Counter
+    import random
+    op={t:ruby_opcoes(t,max(-(-len(t)//4)+1,2)) for t in sorted(set(ts))};best=None
+    for semente in range(40):
+        rnd=random.Random(semente);es={t:rnd.choice(o) if semente else o[0] for t,o in op.items()}
+        n=Counter(c for x in es.values() for c in set(x) if c);ordem=list(op)
+        for _ in range(12):
+            mud=0;rnd.shuffle(ordem)
+            for t in ordem:
+                for c in set(es[t]):
+                    if c:n[c]-=1
+                m=min(op[t],key=lambda x:(sum(n[c]==0 for c in set(x) if c),len(x),x[0][:1] in ('',' '),x))
+                mud+=m!=es[t];es[t]=m
+                for c in set(m):
+                    if c:n[c]+=1
+            if not mud:break
+        g=sum(v>0 for v in n.values())
+        if best is None or g<best[0]:best=(g,dict(es))
+    return best[1]
+RPLANO=ruby_plano([x.lstrip('@') for x in rubyt.values()])
+def ruby_chunks(t): return list(RPLANO[t])
 def ruby_cell(ch):
     if ch not in rcodes:
         rcodes[ch]=len(rcodes);assert len(rcodes)<=208,'glifos de ruby demais'

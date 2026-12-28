@@ -212,14 +212,14 @@
 211	<<Aura da morte envolve!!>>
 212	Suzuki {L}Corpo de Ferro!{R}
 213	{S}Manto da Morte
-214	Suzuki {L}Ilusão das Coroas!{R}
+214	Suzuki {L}Ilusão de Palhaço!{R}
 215	{S}Espada Mortal
 216	Suzuki {L}Ciclone Arco-íris{R}
 217	Suzuki {L}Onda Ciclone!{R}
 218	Suzuki {L}Haaaa!{R}
 219	Suzuki {L}Toma essa!{R}
 220	Suzuki {L}Morte à feiura!{R}
-221	Suzuki {L}Eu faço músculos!!{R}
+221	Suzuki {L}Eu crio lendas!!{R}
 222	Suzuki {L}Sou lindo!!!!!{R}
 223	Suzuki {L}É isso!!!{R}
 224	Suzuki {L}Ge !!!{R}
@@ -232,11 +232,11 @@
 231	{S}Bomba de Luz
 232	{S}Bomba Subterrânea
 233	{S}Bomba Perseguidora
-234	Mine {L}Te peguei..{R}
+234	Mina {L}Te peguei..{R}
 235	Karasu {L}Heh..{R}
 236	Karasu {L}Koooooh!!{R}
-237	Mine {L}Kikikiki..{R}
-238	Bomb {L}Gigigigi!!{R}
+237	Mina {L}Kikikiki..{R}
+238	Bomba {L}Gigigigi!!{R}
 239	Karasu {L}Heh.. tolo..{R}
 240	Karasu {L}Hup!{R}
 241	Karasu {L}Haa!{R}
@@ -244,7 +244,7 @@
 243	{S}Dança da Morte
 244	<<Mina explode!!>>
 245	<<Mina grudou!>>
-246	Bomb {L}Giiiiiss!!{R}
+246	Bomba {L}Giiiiiss!!{R}
 247	Bui {L}Nuoooooooh!!!!{R}
 248	Bui {L}Nuooh!!!{R}
 249	Bui {L}Hmph!!{R}

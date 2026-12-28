@@ -7,7 +7,7 @@ Which CD track (MP3/FLAC) matches each game .pcm file
 All files go in the SAME folder and share the SAME base name as the ROM:
 
     RomName.sfc        <- ROM with the MSU-1 patch applied
-    RomName.msu        <- fighter voices (v4.3); empty = SNES voices
+    RomName.msu        <- fighter voices (v4.3 or later); empty = SNES voices
     RomName-1.pcm      <- track 1
     RomName-2.pcm      <- track 2
     ...

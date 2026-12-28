@@ -58,3 +58,11 @@ Fonte indicada: almarsguides.com (Game Genie e Pro Action Replay de Yū Yū Haku
 | Jogar como Yusuke (P1) | PAR `7E024E:24` |
 
 Nota técnica: `$7E:024E` parece guardar o personagem do jogador 1 (valor par = índice x 2). No emulador, escrever nesse endereço permite forçar a luta com qualquer lutador, útil para capturar o texto e as tabelas de fonte de cada golpe. Os códigos Game Genie podem servir para localizar a rotina de energia/dano na ROM.
+
+# Menu dos desenvolvedores / Developer menu ("STORY CONTE CHECK")
+
+Existe na ROM japonesa e na tradução, mas nenhum caminho normal conhecido chega nele. Lista as cenas da História e o encerramento. / It is in the Japanese ROM and in the translation, but no known normal path leads to it. It lists the Story scenes and the staff roll.
+
+Para abrir no emulador / to open it in an emulator: `$7E:0000 = 18`, `$7E:0002 = 00` (uma vez / once). Direcional escolhe, Start toca / D-pad selects, Start plays. Código / code: `$87:F337`.
+
+Outros endereços / other addresses: `$7E:0128` = arena (0 estádio / stadium, 1 floresta / forest, 2 domo / dome). `$7E:024E` aceita valores até `36` (10 variantes além dos 18 lutadores / 10 variants beyond the 18 fighters).
