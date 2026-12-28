@@ -7,7 +7,7 @@ Which CD track (MP3/FLAC) matches each game .pcm file
 All files go in the SAME folder and share the SAME base name as the ROM:
 
     RomName.sfc        <- ROM with the MSU-1 patch applied
-    RomName.msu        <- empty file (0 bytes), it just has to exist
+    RomName.msu        <- fighter voices (v4.3); empty = SNES voices
     RomName-1.pcm      <- track 1
     RomName-2.pcm      <- track 2
     ...
@@ -17,6 +17,7 @@ Rules:
   (never "-01").
 - If you rename the ROM, rename the .msu and every .pcm the same way.
 - A missing .pcm track falls back to the original SNES (SPC) music.
+- The .msu file must exist, even if empty.
 
 In the provided packs the base name is already:
     1993: YuYuHakusho1993_MSU1  (e.g. YuYuHakusho1993_MSU1-12.pcm)

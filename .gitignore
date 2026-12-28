@@ -2,3 +2,5 @@ rom/
 *.sfc
 *.smc
 __pycache__/
+*.msu
+*.pcm

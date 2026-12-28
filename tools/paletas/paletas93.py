@@ -123,7 +123,9 @@ def build(r, secretos=False, lang='ptBR'):
     # estado: bit 0 = paleta 2; bit 1 = Toguro 100% (só a célula $22, só com o segredo ativo)
     # Yusuke (célula 0): bit 1 = a outra roupa (uniforme / camiseta), sempre disponível
     a(L('mesma'), 'b250', ('b', 0xf0, 'quatro'), 'c92200', ('b', 0xd0, 'simples'), '20', ('w', 'seg'), ('b', 0xf0, 'simples'))
-    a(L('quatro'), 'bf' + v + ' 1a 290300', ('b', 0x80, 'guarda'))
+    a(L('quatro'), 'a303 892000', ('b', 0xd0, 'volta'), 'bf' + v + ' 1a', ('b', 0x80, 'qmask'))   # R avança, L volta
+    a(L('volta'), 'bf' + v + ' 3a')
+    a(L('qmask'), '290300', ('b', 0x80, 'guarda'))
     a(L('simples'), 'bf' + v + ' 490100')
     a(L('guarda'), '9f' + v, '20', ('w', 'qrest'), 'b250 20', ('w', 'pinta'), 'fa',
       'a552 c95802', ('b', 0xd0, 'gnp'), '20', ('w', 'replate'))

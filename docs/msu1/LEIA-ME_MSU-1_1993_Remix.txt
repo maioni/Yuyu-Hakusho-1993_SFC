@@ -7,7 +7,7 @@ Equivalência entre as faixas do CD (MP3) e os arquivos .pcm do jogo
 Todos os arquivos ficam na MESMA pasta e com o MESMO nome base da ROM:
 
     NomeDaRom.sfc        <- ROM com o patch MSU-1 aplicado
-    NomeDaRom.msu        <- arquivo vazio (0 bytes), só precisa existir
+    NomeDaRom.msu        <- vozes dos lutadores (v4.3); vazio = vozes do SNES
     NomeDaRom-1.pcm      <- faixa 1
     NomeDaRom-2.pcm      <- faixa 2
     ...
@@ -15,6 +15,7 @@ Todos os arquivos ficam na MESMA pasta e com o MESMO nome base da ROM:
 Regras:
 - O número vem depois de um hífen, sem zeros à esquerda: "-1", "-2", "-10"
   (nunca "-01").
+- O arquivo .msu tem de existir, mesmo vazio.
 - Se a ROM for renomeada, o .msu e todos os .pcm têm de ser renomeados igual.
 - Uma faixa .pcm que não existir toca a música original do SNES (SPC).
 

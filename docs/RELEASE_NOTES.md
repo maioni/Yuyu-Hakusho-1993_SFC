@@ -1,5 +1,13 @@
 # Release notes
 
+## v4.3 (ptBR / enUS)
+- MSU-1 patch: the 119 fighter voices play in better quality from the `.msu` file, on the SNES sound chip, while MSU-1 plays the music. Sources: 24 from the CD (16 kHz), 27 from the 1994 cartridge (10.7 kHz), 68 from the 1993 cartridge with a fixed tone adjustment (8 kHz). They are the same recordings in all three.
+- With an empty `.msu`, or without MSU-1, the original voices play. The sound test was not checked with the new voices.
+- Character select: R goes to the next outfit / color / form, L goes back.
+- Measured in Snes9x: the voice data never ran out in the fights tested; a voice starts 2 to 5 frames after the game asks for it, up to 13 in some power-up moves. Checked in one-on-one, team, hidden tournament and Story. Not tested on MiSTer or a console.
+- ptBR shows CPU and enUS shows COM, as in the Japanese original.
+- Tools: `tools/msu1/msu93_voz.py`, `tools/msu1/vozes93.py`, `tools/msu1/mkvoz93.py`, `tools/paletas/paletas93.py`. How it works: `docs/msu1/VOZES.md`.
+
 ## v4.2 (ptBR / enUS)
 - Battle bars named: LIFE / VIDA (top), GUTS / GARRA (red bar, 闘気: the longer you hold, the stronger the action), TECHNIQUE / TÉCNICA (blue), ENERGY / ENERGIA (yellow). They replace HP / TEC / MP next to the bars.
 - Fixed: on character select, picking Yusuke in the shirt and staying on him showed a wrong face under the 1P tag (v4.0 and v4.1). The tournament symbol shows again.
