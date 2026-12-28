@@ -1,5 +1,12 @@
 # Release notes
 
+## v4.5 (ptBR / enUS)
+- No more blue block for one frame at the scene change of younger Toguro's Void Fist (↓+X, MSU-1 patch). When the game finished its work early, it wrote the positions of the new scene before the old one was drawn. The screen now uses the values sent with the graphics. / Sem o bloco azul de um quadro na troca de cena do Punho Vazio do Toguro mais novo (↓+X, patch MSU-1).
+- Same cause, both patches: Genkai's ↓+A no longer loses the background for one frame. / Mesma causa, nos dois patches: o ↓+A da Genkai não perde mais o fundo por um quadro.
+- The MSU-1 files (`.msu`, `.pcm`) are the same as in v4.3. / Os arquivos do MSU-1 são os mesmos da v4.3.
+- Checked in Snes9x: 8 moves of each of the 18 fighters against v4.4. Not tested on MiSTer or a console. / Testado só no Snes9x.
+- Tool / ferramenta: `tools/patch_motor.py`.
+
 ## v4.4 (ptBR / enUS)
 - Energy ball of Yusuke's and Genkai's Rei Gan and Chu's Booze Bullet: in the Japanese game it left the screen on frame 81 of 141 and the rest of the scene was empty. It now stays visible for the whole flight. The move takes the same time. Tool: `tools/patch_voo.py`.
 - Readings (romaji) over the battle text: 76 corrected or spaced by word. Wrong ones: Kuesutaa Main (was "Ruura Main"), Toreesu Ai, Maddi Bomu, Shura Toppuugeki, Shura Reppuuzan, Senpuuken, Shuureppa, Ressenshou, Hissatsu. No gaps inside words any more.
@@ -7,7 +14,7 @@
 - ptBR: the names "Bomb" and "Mine" are now "Bomba" and "Mina".
 - The MSU-1 files (`.msu`, `.pcm`) are the same as in v4.3.
 - Checked in Snes9x: 8 moves of each of the 18 fighters against the Japanese ROM. Not tested on MiSTer or a console.
-- Known issue, MSU-1 patch only: one frame (1/60 s) of a blue block when Toguro's Finger Bullet changes scene.
+- Known issue, MSU-1 patch only: one frame (1/60 s) of a blue block at the scene change of younger Toguro's Void Fist (↓+X). Fixed in v4.5.
 
 ## v4.3 (ptBR / enUS)
 - MSU-1 patch: the 119 fighter voices play in better quality from the `.msu` file, on the SNES sound chip, while MSU-1 plays the music. Sources: 24 from the CD (16 kHz), 27 from the 1994 cartridge (10.7 kHz), 68 from the 1993 cartridge with a fixed tone adjustment (8 kHz). They are the same recordings in all three.
