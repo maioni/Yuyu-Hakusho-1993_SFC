@@ -1,5 +1,13 @@
 # Release notes
 
+## v4.6 (ptBR / enUS)
+- No more scrambled bodies for one frame at more than 30 scene changes, such as Genkai's ↓+A. The console sends 6 KB of graphics per frame and these scenes need more, so in the Japanese game the rest of the body was still the previous picture. The body now waits one frame. / Sem corpos embaralhados por um quadro em mais de 30 trocas de cena, como o ↓+A da Genkai. O console envia 6 KB de desenhos por quadro e essas cenas precisam de mais; no jogo japonês o resto do corpo ainda era a imagem anterior. Agora o corpo espera um quadro.
+- HD mode: smoothing filters and guide in `hd/`. The ROM does not change. / Modo HD: filtros e guia em `hd/`. A ROM não muda.
+- How to open the hidden Story menu with cheat codes: `docs/PASSWORDS_E_CHEATS.md`. / Como abrir o menu escondido da História com códigos: mesmo arquivo.
+- The MSU-1 files (`.msu`, `.pcm`) are the same as in v4.3. / Os arquivos do MSU-1 são os mesmos da v4.3.
+- Checked in Snes9x: 8 moves of each of the 18 fighters. Not tested on MiSTer or a console. / Testado só no Snes9x.
+- Tool / ferramenta: `tools/patch_motor.py`.
+
 ## v4.5 (ptBR / enUS)
 - No more blue block for one frame at the scene change of younger Toguro's Void Fist (↓+X, MSU-1 patch). When the game finished its work early, it wrote the positions of the new scene before the old one was drawn. The screen now uses the values sent with the graphics. / Sem o bloco azul de um quadro na troca de cena do Punho Vazio do Toguro mais novo (↓+X, patch MSU-1).
 - Same cause, both patches: Genkai's ↓+A no longer loses the background for one frame. / Mesma causa, nos dois patches: o ↓+A da Genkai não perde mais o fundo por um quadro.

@@ -24,6 +24,8 @@ no jogo japonês). Numa ROM que já tem o resto, o script aplica só esta parte.
 6. Só 1993 (v4.5), função corrida: quando o jogo termina cedo, ele grava as posições da cena nova entre o envio dos gráficos e a
 interrupção que as usa, e um quadro sai com a cena nova sobre os gráficos da antiga (bloco azul no ↓+X do Toguro, com MSU-1).
 Se os mapas ($97) já não são os do último envio, a interrupção usa a cópia. Numa ROM que já tem o resto, só esta parte entra.
+7. Só 1993 (v4.6), função chegada: desenhos novos de sprites que não cabem num envio só: os sprites esperam um quadro
+(o corpo da Genkai saía embaralhado no ↓+A, e em outros golpes, também no jogo japonês). Numa ROM que já tem o resto, só esta parte entra.
 uso: python3 tools/patch_motor.py rom.sfc   (altera no lugar; aceita os dois jogos, com ou sem MSU-1)"""
 import sys
 
@@ -126,6 +128,40 @@ def ajustes(r):
     return 1994, fim - base
 
 
+AMOSTRA = 0x4C, 0x112, 0x1E8, 0x2D2, 0x40C, 0x4E8, 0x5D2, 0x68C
+# soma da amostra e dos mapas do cenário ($97) nas cenas em que o corpo saía embaralhado (18 lutadores x 8 golpes, vistos na tela); nas outras a parte
+# atrasada não aparece, e esconder os sprites faria o lutador piscar
+CORPOS = (0x3DCC, 0x6682, 0x984C, 0xEAEF, 0x66DA, 0xDFBA, 0x4811, 0x64F4, 0x08D3, 0x863C, 0x67F4, 0x0C71, 0x651A,
+          0xD707, 0x735C, 0x76F6, 0x25B8, 0x27C5, 0x4612, 0x636E, 0x44AB, 0xFCDF, 0x2F31, 0x356A, 0xBFEE, 0x764E, 0x09B2,
+          0x2682, 0x36CC, 0xA298, 0xC9D9, 0x27BA, 0xCFC7)
+
+
+def chegada(r):
+    base = (JOGOS[1993]['banco'] & 0x7F) << 15
+    fim = base + 0x8000
+    while r[fim - 1] == 0: fim -= 1
+    velho = b'\x8f' + le(USA, 3) + H('a9012d1242')
+    o = r.index(velho, base, fim); assert r.find(velho, o + 1, fim) < 0
+    r[o:o + 4] = b'\x22' + le(0x8000 + fim - base, 2) + bytes([JOGOS[1993]['banco']])
+    amostra, tm = le(COPIA + 0x20, 3), le(COPIA + 2, 3)     # soma de 8 palavras da parte que fica para o 2º envio
+    some = b'\xaf' + tm + H('29efef') + b'\x8f' + tm + H('e220a901') + b'\x8f' + le(USA, 3) + H('6b')
+    rotina = b'\x8f' + le(USA, 3) + H('f0046be2206b')      # quadro atrasado: sai
+    nao = len(rotina) - 3
+    # 1º item da fila ($0C80: tamanho, origem, destino) maior que $1800, de $7F:A000 para $2000 (os sprites)
+    for teste in H('c220ad800cc9011890'), H('ad850cc90020d0'), H('ad820cc900a0d0'), \
+            H('a90000') + b''.join(b'\x18\x6f' + le(0x7FB800 + a, 3) for a in AMOSTRA) + b'\xcf' + amostra + b'\xf0':
+        rotina += teste + bytes([nao - len(rotina) - len(teste) - 1 & 0xFF])
+    rotina += b'\x8f' + amostra + H('186597')
+    antes, depois = CORPOS[:20], CORPOS[20:]
+    for i, c in enumerate(antes): rotina += b'\xc9' + le(c, 2) + b'\xf0' + bytes([5 * (len(antes) - 1 - i) + 2])
+    rotina += b'\x80' + bytes([len(some)]) + some
+    for i, c in enumerate(depois): rotina += b'\xc9' + le(c, 2) + b'\xf0' + bytes([-(5 * (i + 1) + len(some)) & 0xFF])
+    rotina += H('e2206b')
+    r[fim:fim + len(rotina)] = rotina
+    soma_rom(r)
+    return 1993, fim + len(rotina) - base
+
+
 def corrida(r):
     base = (JOGOS[1993]['banco'] & 0x7F) << 15
     fim = base + 0x8000
@@ -136,12 +172,11 @@ def corrida(r):
     r[base:fim] = r[base:fim].replace(velho, chama + velho[4:])
     rotina = b'\xaf' + le(USA, 3) + H('d006a597cf') + le(COPIA, 3) + H('6b')     # Z = 0: usa a cópia
     r[fim:fim + len(rotina)] = rotina
-    soma_rom(r)
-    return 1993, fim + len(rotina) - base
+    return chegada(r)
 
 
 def patch(r):
-    if r[JOGOS[1993]['nmi'][0]] == 0x22: return corrida(r)
+    if r[JOGOS[1993]['nmi'][0]] == 0x22: return corrida(r) if b'\xaf' + le(USA, 3) + H('d00382') in r else chegada(r)
     if r[JOGOS[1994]['nmi'][0]] == 0x22: return ajustes(r)
     jogo = next(j for j, d in JOGOS.items() if r[d['nmi'][0]:d['nmi'][0] + 5] == H(d['nmi'][1] + '8d0c42'))
     d = JOGOS[jogo]; banco = d['banco']; base = (banco & 0x7F) << 15

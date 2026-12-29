@@ -63,6 +63,13 @@ Nota técnica: `$7E:024E` parece guardar o personagem do jogador 1 (valor par = 
 
 Existe na ROM japonesa e na tradução, mas nenhum caminho normal conhecido chega nele. Lista as cenas da História e o encerramento. / It is in the Japanese ROM and in the translation, but no known normal path leads to it. It lists the Story scenes and the staff roll.
 
-Para abrir no emulador / to open it in an emulator: `$7E:0000 = 18`, `$7E:0002 = 00` (uma vez / once). Direcional escolhe, Start toca / D-pad selects, Start plays. Código / code: `$87:F337`.
+**Passo a passo no Snes9x / step by step in Snes9x**
+1. Chegue à tela "Qual modo de jogo?". / Go to the game mode screen.
+2. Cheat > Game Genie, Pro-Action Replay Codes: adicione `7E000018` e `7E000200` e marque os dois. / Add both codes and tick them.
+3. Volte ao jogo: a tela fica preta. / Return to the game: the screen goes black.
+4. Desmarque os dois códigos. O menu aparece. / Untick both codes. The menu appears.
+5. Direcional escolhe a cena, Start toca. Para sair, reinicie o jogo. / D-pad picks a scene, Start plays it. To leave, reset the game.
+
+Direto na memória / straight in memory: `$7E:0000 = 18`, `$7E:0002 = 00` (uma vez / once). Direcional escolhe, Start toca / D-pad selects, Start plays. Código / code: `$87:F337`.
 
 Outros endereços / other addresses: `$7E:0128` = arena (0 estádio / stadium, 1 floresta / forest, 2 domo / dome). `$7E:024E` aceita valores até `36` (10 variantes além dos 18 lutadores / 10 variants beyond the 18 fighters).

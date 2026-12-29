@@ -8,12 +8,12 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-**Current version: enUS v4.5 / ptBR v4.5.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Current version: enUS v4.6 / ptBR v4.6.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- English: `en/patch/YuYuHakusho1993_enUS_v4.5.ips`
-- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v4.5.ips`
-- With MSU-1 (CD music): same folders, `..._v4.5_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
+- English: `en/patch/YuYuHakusho1993_enUS_v4.6.ips`
+- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v4.6.ips`
+- With MSU-1 (CD music): same folders, `..._v4.6_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
 
 Older patches are kept in the same folders.
 
@@ -21,19 +21,21 @@ Older patches are kept in the same folders.
 1. Use your own Japanese ROM: 2 MB (2,097,152 bytes), no header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`. If the file has 2,097,664 bytes, remove the 512-byte header first.
 2. Open Floating IPS or Lunar IPS, choose **one** `.ips` and then the ROM. Always patch the clean Japanese ROM, never an already translated one.
 3. **Do not expand the ROM yourself.** The patch already carries the expansion: it takes the 2 MB ROM to 4 MB on its own. If you did expand it to 4 MB before, the patch still works.
-4. Check the result: 4,194,304 bytes and one of these MD5 (v4.5):
+4. Check the result: 4,194,304 bytes and one of these MD5 (v4.6):
 
 | Patch | MD5 of the patched ROM |
 |---|---|
-| PT-BR | `778c90a6e8606f86f864dbb112fcf7cd` |
-| PT-BR MSU-1 | `a3bb415b492a7bbebb09fde6186937d1` |
-| EN-US | `34a74c30562bf7420896670ef794de63` |
-| EN-US MSU-1 | `6eb6bc7e81f16054040e44a5b69b8343` |
+| PT-BR | `a3dbe4189a1ea7f2d411b83c1ce31a5c` |
+| PT-BR MSU-1 | `060b9391e6f4d3115d193d9beeb20db4` |
+| EN-US | `9296054bb77ab43b0821e1ec4d97318f` |
+| EN-US MSU-1 | `66e1f25c0625edcdd44d96019d11d0a7` |
 
 - **Still 2 MB, black screen or freeze?** The program did not expand the file. Patch again with Floating IPS or Lunar IPS.
 - **Emulator that patches by itself (`.ips` next to the ROM)?** If it fails, make the patched file first and open that one.
 
 ### Highlights of the latest versions
+- **v4.6 — scrambled bodies:** in more than 30 move scenes of the Japanese game, a fighter's body shows up scrambled for one frame (e.g. Genkai's ↓+A, Suzaku's flute, Kuwabara's sword). The body now appears once its graphics are complete.
+- **HD mode (optional):** smoothing filters for Snes9x and RetroArch on Windows, Linux and Mac, with a step-by-step guide in [`hd/`](hd/README.md).
 - **v4.5 — scene changes:** no more blue block for one frame in younger Toguro's ↓+X (MSU-1 patch). The same fix brings back the background that vanished for one frame in moves such as Genkai's ↓+A.
 - **v4.4 — Spirit Gun ball:** in the Japanese game the energy ball left the screen halfway through its flight and the camera kept panning over an empty crowd. It now stays visible until the scene changes, for Yusuke, Genkai and Chu.
 - **v4.4 — text fixes:** more than 70 Japanese readings above the battle text were corrected or properly spaced (e.g. Kuesutaa Main, Shura Reppuuzan, Hissatsu). Two Suzuki lines were wrong: "I make legends!!" and "Clown's Illusion!".
@@ -79,12 +81,12 @@ Battle text (speech and move names), Story mode script, menus, headers, HUD labe
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
 
-**Versão atual: enUS v4.5 / ptBR v4.5.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Versão atual: enUS v4.6 / ptBR v4.6.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- Inglês: `en/patch/YuYuHakusho1993_enUS_v4.5.ips`
-- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v4.5.ips`
-- Com MSU-1 (música do CD): mesmas pastas, `..._v4.5_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
+- Inglês: `en/patch/YuYuHakusho1993_enUS_v4.6.ips`
+- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v4.6.ips`
+- Com MSU-1 (música do CD): mesmas pastas, `..._v4.6_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
 
 Patches antigos ficam nas mesmas pastas.
 
@@ -92,19 +94,21 @@ Patches antigos ficam nas mesmas pastas.
 1. Use a sua ROM japonesa: 2 MB (2.097.152 bytes), sem cabeçalho, MD5 `7c1b4a78dca0a2cd3acd23b419213601`. Se o arquivo tiver 2.097.664 bytes, retire antes o cabeçalho de 512 bytes.
 2. Abra o Floating IPS ou o Lunar IPS, escolha **um** `.ips` e depois a ROM. Aplique sempre na ROM japonesa limpa, nunca em uma já traduzida.
 3. **Não expanda a ROM por conta própria.** O patch já traz a expansão: leva a ROM de 2 MB para 4 MB sozinho. Se você já a expandiu para 4 MB, o patch também funciona.
-4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v4.5):
+4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v4.6):
 
 | Patch | MD5 da ROM com o patch |
 |---|---|
-| PT-BR | `778c90a6e8606f86f864dbb112fcf7cd` |
-| PT-BR MSU-1 | `a3bb415b492a7bbebb09fde6186937d1` |
-| EN-US | `34a74c30562bf7420896670ef794de63` |
-| EN-US MSU-1 | `6eb6bc7e81f16054040e44a5b69b8343` |
+| PT-BR | `a3dbe4189a1ea7f2d411b83c1ce31a5c` |
+| PT-BR MSU-1 | `060b9391e6f4d3115d193d9beeb20db4` |
+| EN-US | `9296054bb77ab43b0821e1ec4d97318f` |
+| EN-US MSU-1 | `66e1f25c0625edcdd44d96019d11d0a7` |
 
 - **Continua com 2 MB, tela preta ou trava?** O programa não expandiu o arquivo. Aplique de novo com o Floating IPS ou o Lunar IPS.
 - **Emulador que aplica sozinho (`.ips` ao lado da ROM)?** Se falhar, gere antes o arquivo já com o patch e abra esse.
 
 ### Destaques das últimas versões
+- **v4.6 — corpos embaralhados:** em mais de 30 cenas de golpes do jogo japonês, o corpo do lutador aparece embaralhado por um quadro (ex.: ↓+A da Genkai, flauta do Suzaku, espada do Kuwabara). Agora o corpo só aparece com os desenhos completos.
+- **Modo HD (opcional):** filtros de suavização para Snes9x e RetroArch no Windows, Linux e Mac, com passo a passo em [`hd/`](hd/README.md).
 - **v4.5 — trocas de cena:** sem o bloco azul de um quadro no ↓+X do Toguro mais novo (patch MSU-1). O mesmo conserto traz de volta o fundo que sumia por um quadro em golpes como o ↓+A da Genkai.
 - **v4.4 — bola do Rei Gan:** no jogo japonês, a bola de energia saía da tela no meio do voo e a câmera seguia pela arquibancada vazia. Agora ela aparece até a troca de cena, com Yusuke, Genkai e Chu.
 - **v4.4 — correções de texto:** mais de 70 leituras japonesas sobre os textos da luta foram corrigidas ou separadas direito (ex.: Kuesutaa Main, Shura Reppuuzan, Hissatsu). Duas falas do Suzuki estavam erradas: "Eu crio lendas!!" e "Ilusão de Palhaço!". "Bomb" e "Mine" agora são "Bomba" e "Mina".
