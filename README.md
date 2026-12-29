@@ -61,7 +61,7 @@ Older patches are kept in the same folders.
 - Title screen credit line "PT-BR MAIONI-2026" / "EN-US MAIONI-2026", centered copyright lines (v1.3–v1.6).
 
 ### Guide
-Move list, secret forms, passwords and a feature guide for the 1993 and 1994 games, in PDF: [English](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC/blob/main/docs/guide/Guide_YuYuHakusho_1993_1994_enUS.pdf) · [Português](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC/blob/main/docs/guide/Guia_YuYuHakusho_1993_1994_ptBR.pdf).
+Move list, secret forms, passwords and a feature guide for the 1993 and 1994 games, in PDF: [English](docs/guide/Guide_YuYuHakusho_1993_1994_enUS.pdf) · [Português](docs/guide/Guia_YuYuHakusho_1993_1994_ptBR.pdf).
 
 ### Battle bars
 | Bar | English | Portuguese | What it is |
