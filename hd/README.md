@@ -2,6 +2,18 @@
 
 [English](#english) · [Português](#português)
 
+## Examples / Exemplos
+
+Click an image to see it full size. / Clique na imagem para ver em tamanho real.
+
+**Fight / Luta**
+
+![Fight / Luta: no filter, 1, 2 and 3](img/fight.png)
+
+**Story mode / Modo História**
+
+![Story mode / Modo História: no filter, 1, 2 and 3](img/story.png)
+
 ## English
 
 Three filters that smooth the picture while the game runs. They work with the 1993 and the 1994 game, with or without MSU-1. They do not change the ROM, the patch or your saves, and they can be turned off at any time.
