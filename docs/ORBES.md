@@ -32,3 +32,18 @@ Como funciona (`tools/patch_hud.py`, função `letras`):
 - **Não usar a cor 11** (paleta 2 da BG3, cor 3): tinge o cenário quando há aura ativa (ex.: ↑ + A do Shishi) e pulsa. Em lutas reais só mudaram as cores 0 e 11.
 
 Histórico: até a v4.0 eram tiles da BG1 com a paleta 7 refeita a cada quadro. Os golpes que carregam essa paleta pintavam quadrados à volta das letras.
+
+## Como funcionam em jogo (medido no Snes9x em 30/12/2026, v4.7)
+1. O orb surge na esfera do meio do painel.
+2. Fica com ele quem acertar o próximo golpe; passa para a esfera daquele lado.
+3. Usa-se com **Y ou A sem direção**. X, B, L e R não o usam.
+
+| Orb | Redondo | Quadrado |
+|---|---|---|
+| HP | "HP recuperado!!" | "HP muito recuperado!!" |
+| TEC | +6 na TÉCNICA | +12 na TÉCNICA |
+| MP | +6 na ENERGIA | +12 na ENERGIA |
+
+Luzes em volta da esfera: seis para cada jogador (esquerda 1J, direita 2J), acendem com a troca de golpes. Sem direção, X gasta uma e dá 1 de TÉCNICA; B gasta uma e dá 1 de ENERGIA. As duas barras vão até 20.
+
+Memória: vida `$101E` (1J) e `$119E` (2J); TÉCNICA `$1022` / `$11A2`; ENERGIA `$1024` / `$11A4`.
