@@ -9,7 +9,7 @@ pede uma pelo número $10-$1F (ou $3E/$3F, versão curta da primeira) numa das p
 a voz é enviada para aquele espaço no tempo livre do quadro e começa a tocar depois de THR bytes.
 Ganchos na CPU:
   $80:A447  envio de dados ao SPC   ->  banco  anota de quem são as vozes; música nova = nenhuma
-  portas 1-3 (6 rotinas)            ->  porta  pedido de voz vira envio; o resto segue igual
+  portas 1-3 (6 rotinas + $8B:D7F6)  ->  porta  pedido de voz vira envio; o resto segue igual
   $80:8E13  espera do quadro        ->  livre  envia blocos de 96 bytes
 Programa do SPC (cópia em $E4:8000): recepção rápida em $1D00, chamada na espera do temporizador ($087C).
 """
@@ -207,6 +207,7 @@ def build(r):
     for p, pts in ((1, (0xA37A, 0xA3C1)), (2, (0xA38F, 0xA3E2)), (3, (0xA3A0, 0xA3FF))):
         for ad in pts: w(ad, f'8f4{p}2100', b'\x22' + adr(f'p{p}'))
     w(0x8E13, 'a50ef0fc', b'\x22' + adr('livre'))
+    q = fo(0x8B, 0xD7F6); assert r[q:q + 8] == bytes.fromhex('8f4221008f432100'); r[q:q + 8] = b'\x22' + adr('p2') + b'\x22' + adr('p3')      # teste de som (v4.7)
     q = fo(bk, msu93.ORG); n = 0
     while (q := r.find(bytes.fromhex('8f402100286b'), q, fo(bk, ORG))) >= 0: r[q:q + 4] = b'\x22' + adr('w0'); n += 1
     q = r.find(bytes.fromhex('8f402100286b'), fo(bk, msu93.ORG)); assert n == 2, n

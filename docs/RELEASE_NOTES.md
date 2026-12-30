@@ -1,5 +1,12 @@
 # Release notes
 
+## v4.7 (ptBR / enUS)
+- Sound test (OPTIONS > SOUND), MSU-1 patch: VOICE plays the improved voices from the `.msu` file, as in fights. It used to play the cartridge ones. / Teste de som (OPÇÕES > SOM), patch MSU-1: VOZ toca as vozes melhoradas do `.msu`, como na luta. Antes tocava as do cartucho.
+- The standard patch is identical to v4.6. / O patch normal é idêntico ao da v4.6.
+- The MSU-1 files (`.msu`, `.pcm`) are the same as in v4.3. / Os arquivos do MSU-1 são os mesmos da v4.3.
+- Tested in Snes9x only: all 68 voices, random buttons with music, and a fight. / Testado só no Snes9x: as 68 vozes, botões ao acaso com música e uma luta.
+- Tool / ferramenta: `tools/msu1/msu93_voz.py`.
+
 ## v4.6 (ptBR / enUS)
 - No more scrambled bodies for one frame at more than 30 scene changes, such as Genkai's ↓+A. The console sends 6 KB of graphics per frame and these scenes need more, so in the Japanese game the rest of the body was still the previous picture. The body now waits one frame. / Sem corpos embaralhados por um quadro em mais de 30 trocas de cena, como o ↓+A da Genkai. O console envia 6 KB de desenhos por quadro e essas cenas precisam de mais; no jogo japonês o resto do corpo ainda era a imagem anterior. Agora o corpo espera um quadro.
 - HD mode: smoothing filters and guide in `hd/`. The ROM does not change. / Modo HD: filtros e guia em `hd/`. A ROM não muda.
