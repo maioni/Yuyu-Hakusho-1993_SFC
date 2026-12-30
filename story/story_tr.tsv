@@ -156,8 +156,8 @@
 13.0	Koto: "Now then, the Dark Tournament will begin!"	Koto: "E agora, começa o Torneio das Trevas!"
 13.1	Koto: "The rule: the team that first defeats all opposing players wins. 'Last team standing'!!"	Koto: "A regra: vence a equipe que primeiro derrotar todos os adversários. A regra 'quem sobrar vence'!!"
 13.2	Koto: "The first match: this tournament's guests, 'Team Urameshi', versus 'Team Rokuyukai'!"	Koto: "A primeira luta: os convidados deste torneio, 'Equipe Urameshi', contra a 'Equipe Rokuyukai'!"
-13.4	Suzuku: "Shall I play with you?"	Suzuku: "Quer brincar comigo?"
-14.0	Suzuku: "Can you keep up with my moves?!"	Suzuku: "Consegue acompanhar meus movimentos?!"
+13.4	Rinku: "Shall I play with you?"	Rinku: "Quer brincar comigo?"
+14.0	Rinku: "Can you keep up with my moves?!"	Rinku: "Consegue acompanhar meus movimentos?!"
 15.0	Koto: "Now then, next player, step forward!!"	Koto: "Então, próximo lutador, à frente!!"
 15.2	Zeru: "My flames burn everything to ash......"	Zeru: "Minhas chamas queimam tudo até virar cinzas......"
 16.0	Zeru: "Hmph! I'll turn you into cinders!!"	Zeru: "Hmph! Vou reduzir você a carvão!!"
@@ -168,7 +168,7 @@
 18.0	Chu: "I'll show you...... my Ultra Technique!"	Chu: "Vou te mostrar...... minha Ultra Técnica!"
 18.2	Kurama: "I sense a strange, unfathomable demonic aura...... That one needs watching......!"	Kurama: "Sinto uma energia demoníaca estranha e insondável...... Esse requer cuidado......!"
 19.0	Koto: "Team Urameshi advances to the second round!"	Koto: "A Equipe Urameshi avança para a segunda rodada!"
-19.2	Suzuku: "Chu!	Suzuku: "Chu!
+19.2	Rinku: "Chu!	Rinku: "Chu!
 19.3	......Oh no, he's totally down!"	......Ih, ele caiu de vez!"
 19.5	Toguro: "It's getting interesting......"	Toguro: "Está ficando interessante......"
 20.0	Koto: "Team Urameshi, after Gama,	Koto: "A Equipe Urameshi, depois de Gama,
@@ -367,7 +367,7 @@
 46.2	Toguro: "Urameshi...... I didn't even need to fight......"	Toguro: "Urameshi...... Eu nem precisei lutar......"
 47.0	Juri: "My, my! What's happened!! Team Urameshi lost!"	Juri: "Nossa! O que aconteceu!! A Equipe Urameshi perdeu!"
 47.2	Toguro: "...... I told you not to disappoint me......"	Toguro: "...... Eu disse para não me decepcionar......"
-48.0	Suzuku: "Aw, the weakest-looking guy came out!"	Suzuku: "Ah, saiu o que parece mais fraco!"
+48.0	Rinku: "Aw, the weakest-looking guy came out!"	Rinku: "Ah, saiu o que parece mais fraco!"
 49.0	Zeru: "Ku.... A shady jagan master like you is no opponent for me."	Zeru: "Ku.... Um mestre do Jagan dissimulado como você não é páreo para mim."
 50.0	Chu: "Good eyes...... The eyes of a battle maniac, aren't they."	Chu: "Bons olhos...... Olhos de maníaco por lutas, não é."
 50.2	Kurama: "I sense a strange, unfathomable demonic aura...... That one needs watching......!"	Kurama: "Sinto uma energia demoníaca estranha e insondável...... Esse requer cuidado......!"
@@ -391,7 +391,7 @@
 57.16	  Hiei\n            Nobuyuki Hiyama	  Hiei\n            Nobuyuki Hiyama
 57.17	  Genkai\n             Hisako Kyoda	  Genkai\n             Hisako Kyoda
 57.18	  Suzaku\n             Nobuo Tobita	  Suzaku\n             Nobuo Tobita
-57.19	  Suzuku\n             Reiko Kondo	  Suzuku\n             Reiko Kondo
+57.19	  Rinku\n             Reiko Kondo	  Rinku\n             Reiko Kondo
 57.20	  Murugu\n             Reiko Kondo	  Murugu\n             Reiko Kondo
 57.21	  Zeru\n         Toshiyuki Morikawa	  Zeru\n         Toshiyuki Morikawa
 57.22	  Chu\n             Norio Wakamoto	  Chu\n             Norio Wakamoto

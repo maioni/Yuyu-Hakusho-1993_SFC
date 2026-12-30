@@ -6,10 +6,6 @@ Atualizado em 30/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 
 | # | Jogo | Onde | O que acontece | Observação |
 |---|---|---|---|---|
-| 11 | 1993 | Game Over | A tela ainda está em japonês: "あなたは GAME OVER ですわ", つづける (continuar) e おわる (sair) | Visto no ptBR; falta olhar o enUS |
-| 12 | 1993 ptBR e enUS | História e créditos | O Rinku aparece como "Suzuku" em 4 falas e no crédito da dubladora. O nome japonês é o mesmo (鈴駒), foi lido errado | O menu e as lutas já dizem "Rinku" |
-| 13 | 1993 | Começo da luta | No lugar de GARRA aparecem números ("234" e "567") por até 2 segundos | São tiles de teste do cartucho; os nomes das barras chegam depois |
-| 14 | 1993 ptBR | Fim do torneio secreto | "FIN" em vez de "FIM" | |
 | 10 | 1994 enUS | Resultado do Torneio | "If you" e "of your" quase colados | |
 | 15 | 1994 | Caixas de diálogo de 4 linhas (tutorial) | A quarta linha aparece com um risco horizontal nas letras | Antigo, da lista do PLAN |
 | 16 | 1994 ptBR e enUS | Mina do Dominador | A leitura japonesa em cima do nome fica sobreposta | Antigo, da lista do PLAN |
@@ -34,3 +30,7 @@ Atualizado em 30/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 | 7 | 1994 enUS | Resultado do Torneio | Letra do Rank escondida atrás dos números | v13.2 |
 | 8 | 1994 enUS | Apresentação de golpes | Nomes na ordem japonesa, com o sobrenome primeiro | v13.2 |
 | 9 | 1994 ptBR | Apresentação de golpes | "Youko" em vez de "Yōko"; palavras coladas em nomes de golpes | v13.2 |
+| 11 | 1993 | Game Over | Tela em japonês: あなたは, ですわ。, つづける e おわる | v4.8 (teste) |
+| 12 | 1993 | História e créditos | O Rinku aparecia como "Suzuku" (鈴駒) | v4.8 (teste) |
+| 13 | 1993 | Começo da luta | Números de teste do cartucho no lugar de GARRA por até 2 segundos | v4.8 (teste) |
+| 14 | 1993 ptBR | Fim do torneio secreto | "FIN" em vez de "FIM" | v4.8 (teste) |

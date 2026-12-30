@@ -58,3 +58,5 @@ python3 tools/patch_senhas.py "$OUT/enUS.sfc"
 python3 tools/patch_senhas.py "$OUT/ptBR.sfc"
 # bola do Rei Gan visível o voo todo
 for l in enUS ptBR; do python3 tools/patch_voo.py "$OUT/$l.sfc" "$OUT/$l.sfc"; done
+# v4.8: Rinku, nomes das barras desde o começo da luta, FIM; tela de Game Over
+for l in enUS ptBR; do python3 tools/patch_v48.py "$OUT/$l.sfc" $l; python3 tools/patch_gameover.py "$OUT/$l.sfc" $l; done
