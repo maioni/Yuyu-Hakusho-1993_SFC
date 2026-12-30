@@ -6,6 +6,7 @@
 - The MSU-1 files (`.msu`, `.pcm`) are the same as in v4.3. / Os arquivos do MSU-1 são os mesmos da v4.3.
 - Tested in Snes9x only: all 68 voices, random buttons with music, and a fight. / Testado só no Snes9x: as 68 vozes, botões ao acaso com música e uma luta.
 - Tool / ferramenta: `tools/msu1/msu93_voz.py`.
+- PDF guide: how to tell MSU-1 and the voices are working in the 1994 game (blue frame), and what its S, A, B and C ratings mean. / Guia em PDF: como saber se o MSU-1 e as vozes funcionam no jogo de 1994 (moldura azul) e o que são as notas S, A, B e C.
 
 ## v4.6 (ptBR / enUS)
 - No more scrambled bodies for one frame at more than 30 scene changes, such as Genkai's ↓+A. The console sends 6 KB of graphics per frame and these scenes need more, so in the Japanese game the rest of the body was still the previous picture. The body now waits one frame. / Sem corpos embaralhados por um quadro em mais de 30 trocas de cena, como o ↓+A da Genkai. O console envia 6 KB de desenhos por quadro e essas cenas precisam de mais; no jogo japonês o resto do corpo ainda era a imagem anterior. Agora o corpo espera um quadro.
