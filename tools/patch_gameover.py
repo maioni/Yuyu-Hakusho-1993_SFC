@@ -13,7 +13,7 @@ TILES, MAPA, CARGA = 0x18c6ec, 0x1ad13c, 0x626c
 CODIGO, LIVRE2 = 0x6d00, 0x5f560                                  # espaços vazios nos bancos $80 e $8B
 FONTE = os.environ.get('FONTE_GO', '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf')
 # (texto, x, linha de tiles, alinhado à direita)
-TXT = {'ptBR': (('Lamento, é', 16, 4, 0), ('para você.', 125, 10, 1), ('Continuar', 57, 23, 0), ('Sair', 162, 23, 0)),
+TXT = {'ptBR': (('Lamento, mas é', 12, 4, 0), ('para você.', 125, 10, 1), ('Continuar', 57, 23, 0), ('Sair', 162, 23, 0)),
        'enUS': (('I’m afraid it’s', 16, 4, 0), ('for you.', 125, 10, 1), ('Continue', 57, 23, 0), ('Quit', 162, 23, 0))}
 
 TITULO = ('FIM DE JOGO', int(os.environ.get('TAM_TIT', 19))); FONTE_T = os.environ.get('FONTE_TIT', '/usr/share/fonts/truetype/freefont/FreeSerif.ttf')
