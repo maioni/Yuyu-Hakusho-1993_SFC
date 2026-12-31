@@ -44,3 +44,4 @@ Atualizado em 31/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 | 20 | 1994 ptBR e enUS | Karasu, Flash Bomb | "Karasu" encostado na abertura da fala | v13.3 (teste) |
 | 21 | 1994 ptBR e enUS | Introdução | Vão depois do ponto em "www. youtube. com" e "etc. )" | v13.3 (teste) |
 | 27 | 1994 ptBR e enUS | Nomes de golpe sem o nome do lutador (Dance of Death e outros) | Em inglês o texto ficava até 48 pixels à esquerda; nos dois idiomas a leitura azul não acompanhava o centro | v13.3 (teste): 33 falas por idioma |
+| 28 | 1993 | Fim da História | O Yusuke dizia "Reigan!" em português e "Spirit Gun!" em inglês; nas lutas é "Rei Gan" | v4.8 (teste) |

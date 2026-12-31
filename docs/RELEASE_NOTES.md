@@ -4,6 +4,7 @@
 - Game Over screen translated (it was still in Japanese). / Tela de Game Over traduzida (ainda estava em japonês).
 - Portuguese: the hidden tournament now ends with "Parabéns!!" and "FIM" (they were "Congratulations!!" and "FIN"). / Em português, o torneio secreto termina com "Parabéns!!" e "FIM" (eram "Congratulations!!" e "FIN").
 - Story and credits: Rinku was called "Suzuku". / História e créditos: o Rinku aparecia como "Suzuku".
+- End of the Story: Yusuke now says "Rei Gan!", as in fights (it was "Spirit Gun!" / "Reigan!"). / Fim da História: o Yusuke diz "Rei Gan!", como nas lutas.
 - Fights start with the bar names in place; the cartridge showed test digits for up to 2 seconds. / A luta já começa com os nomes das barras; o cartucho mostrava números de teste por até 2 segundos.
 - The MSU-1 files are the same as in v4.3. Tested in Snes9x only. / Os arquivos do MSU-1 são os mesmos da v4.3. Testado só no Snes9x.
 - Tools / ferramentas: `tools/patch_v48.py`, `tools/patch_gameover.py`, `tools/patch_parabens.py`.
