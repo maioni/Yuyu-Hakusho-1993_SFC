@@ -6,9 +6,7 @@ Atualizado em 31/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 
 | # | Jogo | Onde | O que acontece | Observação |
 |---|---|---|---|---|
-| 19 | 1994 ptBR | Karasu ganha poder | A leitura "yōryokutaka" sai sem espaço; em inglês sai "yōryoku taka" | Só visual |
-| 20 | 1994 ptBR e enUS | Karasu, Flash Bomb | O nome "Karasu" encosta na abertura da fala: Karasu「Flash Bomb」 | Só visual |
-| 21 | 1994 ptBR e enUS | Introdução (o personagem que explica a tradução) | O ponto deixa um vão grande dentro do endereço: "www. youtube. com" e "etc. )" | Vem da largura do ponto na fonte |
+| 27 | 1994 enUS | Karasu, Dance of Death | O nome do golpe aparece mais à esquerda; em português fica no centro | Só visual |
 
 ## Não é da tradução
 
@@ -42,3 +40,6 @@ Atualizado em 31/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 | 24 | 1994 ptBR e enUS | Créditos do final | "Ryutoku" numa tela e "Ryūtoku" na outra (mesma pessoa) | v13.3 (teste) |
 | 25 | 1994 ptBR e enUS | Cabeçalho da ROM | Soma de verificação (checksum) errada desde a v13.2; não afeta o jogo | v13.3 (teste) |
 | 26 | 1993 ptBR | Vitória no torneio secreto | "Congratulations!!" em inglês; agora "Parabéns!!", com a arte do Daniel | v4.8 (teste) |
+| 19 | 1994 ptBR e enUS | Falas que começam com o nome do lutador | Leituras coladas, separadas ou sobrepostas conforme o nome ("yōryokutaka") | v13.3 (teste): 21 falas recalculadas para os 17 nomes |
+| 20 | 1994 ptBR e enUS | Karasu, Flash Bomb | "Karasu" encostado na abertura da fala | v13.3 (teste) |
+| 21 | 1994 ptBR e enUS | Introdução | Vão depois do ponto em "www. youtube. com" e "etc. )" | v13.3 (teste) |
