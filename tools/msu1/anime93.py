@@ -1,6 +1,9 @@
-# as escolhas do Daniel (31/12/2026): gera os .pcm. uso: escolhas93.py pasta_das_músicas pasta_msu_anime94 pasta_pcm_original saida [n ...]
+"""Músicas do anime (.pcm) para a versão MSU-1 de 1993, a partir dos seus CDs. / Anime music set, from your own CDs.
+uso: python3 anime93.py pasta_das_músicas pasta_pcm_original saida [n ...]
+pasta_das_músicas tem uma pasta por CD: "... Original Soundtrack", "... Vol. 2 ..." e "Yu Yu Hakusho Smile Bomb".
+A lista está em docs/msu1/LEIA-ME_MSU-1_1993_Anime.txt."""
 import sys,os,glob,struct,subprocess,numpy as np
-U,TL,O,S=sys.argv[1:5];sys.path.insert(0,TL);import anime94 as A;from mkremix import features,SR,XF,H
+TL=os.path.dirname(os.path.abspath(__file__));U,O,S=sys.argv[1:4];import anime94 as A;from mkremix import features,SR,XF,H
 V={1:glob.glob(U+'/*Original Soundtrack')[0],2:glob.glob(U+'/*Vol. 2*')[0],3:U+'/Yu Yu Hakusho Smile Bomb'}
 # .pcm: (CD, faixa, início em s, once|loop)
 F={3:(2,'06',0,'loop'),33:(1,'07',0,'once'),1:(2,'12',30,'loop'),4:(1,'09',118,'loop'),18:(2,'07',148.87,'loop'),17:(1,'09',30,'loop'),25:(1,'10',120,'once'),27:(1,'02',32.4,'loop'),11:(1,'02',0,'intro'),20:(1,'12',0,'loop'),26:(1,'11',0,'once'),9:(2,'04',0,'loop'),
@@ -16,7 +19,7 @@ def intro(a,p,ref):     # só os primeiros 30 s (a parte calma) e volta: procura
     u=a[S0:S0+SR].mean(1);y=a[E-2*H:E+2*H+SR].mean(1);E=E-2*H+int(np.correlate(y[:SR+4*H],u,'valid').argmax());w=np.linspace(0,1,XF,dtype='f4')[:,None];b=a[:E].copy();b[-XF:]=a[E-XF:E]*np.sqrt(1-w)+a[S0-XF:S0]*np.sqrt(w)
     r=np.fromfile(ref,np.int16,offset=8).astype('f4');g=min(np.sqrt((r**2).mean())/np.sqrt((b**2).mean()),32000/np.abs(b).max());open(p,'wb').write(b'MSU1'+struct.pack('<I',S0)+np.rint(b*g).astype('<i2').tobytes());return f'0 a {E/SR:.1f}s, volta para {S0/SR:.1f}s, semelhança {q:.2f}, ganho {g:.2f}'
 if __name__=='__main__':
-    for n in map(int,sys.argv[5:] or F):
+    for n in map(int,sys.argv[4:] or F):
         c,k,t,m=F[n];p=f'{S}/YuYuHakusho1993_MSU1-{n}.pcm';ref=f'{O}/YuYuHakusho1993_MSU1-{16 if n==34 else n}.pcm';f=sorted(glob.glob(f'{glob.escape(V[c])}/{k}[-. ]*'),key=lambda x:not x.endswith('.flac'))[0];r=''
         if m=='intro':r=intro(np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','2','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout,'<i2').reshape(-1,2).astype('f4'),p,ref)
         if m=='loop' and t:

@@ -8,12 +8,12 @@
 
 Fan translation (English and Brazilian Portuguese) of *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Sister project of [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (the 1994 game uses the same text engine). Move names are kept consistent between both games.
 
-**Current version: enUS v4.7 / ptBR v4.7.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Current version: enUS v5.0 / ptBR v5.0.** This repository does **not** contain the ROM. You need your own Japanese ROM (2 MB, headerless, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- English: `en/patch/YuYuHakusho1993_enUS_v4.7.ips`
-- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v4.7.ips`
-- With MSU-1 (CD music): same folders, `..._v4.7_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
+- English: `en/patch/YuYuHakusho1993_enUS_v5.0.ips`
+- Brazilian Portuguese: `pt/patch/YuYuHakusho1993_ptBR_v5.0.ips`
+- With MSU-1 (CD music): same folders, `..._v5.0_MSU-1.ips`. Apply it alone, straight to the Japanese ROM. The audio is **not** included; see `docs/msu1/` for the track table and how to make the `.pcm` files.
 
 Older patches are kept in the same folders.
 
@@ -21,19 +21,24 @@ Older patches are kept in the same folders.
 1. Use your own Japanese ROM: 2 MB (2,097,152 bytes), no header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`. If the file has 2,097,664 bytes, remove the 512-byte header first.
 2. Open Floating IPS or Lunar IPS, choose **one** `.ips` and then the ROM. Always patch the clean Japanese ROM, never an already translated one.
 3. **Do not expand the ROM yourself.** The patch already carries the expansion: it takes the 2 MB ROM to 4 MB on its own. If you did expand it to 4 MB before, the patch still works.
-4. Check the result: 4,194,304 bytes and one of these MD5 (v4.7):
+4. Check the result: 4,194,304 bytes and one of these MD5 (v5.0):
 
 | Patch | MD5 of the patched ROM |
 |---|---|
-| PT-BR | `a3dbe4189a1ea7f2d411b83c1ce31a5c` |
-| PT-BR MSU-1 | `493a67edf4e01edc1dc7d7238256d0db` |
-| EN-US | `9296054bb77ab43b0821e1ec4d97318f` |
-| EN-US MSU-1 | `0658d139ae4a251accb5122bc7487f26` |
+| PT-BR | `91ac130c142412623d178df6f13740c4` |
+| PT-BR MSU-1 | `49a2a9662cce22d497ed32d2596732f3` |
+| EN-US | `5bc3bbd9974bf05d0ad474013e964c88` |
+| EN-US MSU-1 | `1a392ad1fa2881b07e1cf7ed84cbb7ce` |
 
 - **Still 2 MB, black screen or freeze?** The program did not expand the file. Patch again with Floating IPS or Lunar IPS.
 - **Emulator that patches by itself (`.ips` next to the ROM)?** If it fails, make the patched file first and open that one.
 
 ### Highlights of the latest versions
+- **v5.0 — energy balls:** yellow-shirt Yusuke's Rei Gan used to vanish halfway and come back as scrambled blocks; it now crosses the whole screen. Jin's wind blade also flies across the whole scene.
+- **v5.0 — faster scenes:** 33% fewer lost frames across all moves, and no more cut pictures at the start of moves such as Kurama's ↓+B.
+- **v5.0 — last Japanese screens:** Game Over is translated; in Portuguese the hidden tournament ends with "Parabéns!!" and "FIM".
+- **v5.0 — MSU-1:** the hidden tournament credits can have their own music (optional track 34).
+- **MSU-1 Anime set:** songs from the anime soundtrack for every scene, together with the improved voices, with the same v5.0 MSU-1 patch. Track list and the script that makes the `.pcm` files from your own CDs: [`README_MSU-1_1993_Anime.txt`](docs/msu1/README_MSU-1_1993_Anime.txt).
 - **v4.7 — sound test:** with the MSU-1 patch, VOICE in the sound options now plays the improved voices, as in fights. The standard patch is the same as v4.6.
 - **v4.6 — scrambled bodies:** in more than 30 move scenes of the Japanese game, a fighter's body shows up scrambled for one frame (e.g. Genkai's ↓+A, Suzaku's flute, Kuwabara's sword). The body now appears once its graphics are complete.
 - **HD mode (optional):** smoothing filters for Snes9x and RetroArch on Windows, Linux and Mac, with a step-by-step guide in [`hd/`](hd/README.md).
@@ -82,12 +87,12 @@ Battle text (speech and move names), Story mode script, menus, headers, HUD labe
 
 Tradução de fãs (inglês e português do Brasil) de *Yū Yū Hakusho* (Super Famicom, 22/12/1993). Projeto irmão do [Yuyu-Hakusho-Tokubetsuhen_SFC](https://github.com/maioni/Yuyu-Hakusho-Tokubetsuhen_SFC) (o jogo de 1994 usa o mesmo motor de texto). Os nomes dos golpes são os mesmos nos dois jogos.
 
-**Versão atual: enUS v4.7 / ptBR v4.7.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
+**Versão atual: enUS v5.0 / ptBR v5.0.** O repositório **não** contém a ROM. Use a sua ROM japonesa (2 MB, sem header, MD5 `7c1b4a78dca0a2cd3acd23b419213601`).
 
 ### Patches
-- Inglês: `en/patch/YuYuHakusho1993_enUS_v4.7.ips`
-- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v4.7.ips`
-- Com MSU-1 (música do CD): mesmas pastas, `..._v4.7_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
+- Inglês: `en/patch/YuYuHakusho1993_enUS_v5.0.ips`
+- Português do Brasil: `pt/patch/YuYuHakusho1993_ptBR_v5.0.ips`
+- Com MSU-1 (música do CD): mesmas pastas, `..._v5.0_MSU-1.ips`. Aplique só ele, direto na ROM japonesa. O áudio **não** está incluído; veja em `docs/msu1/` a tabela de faixas e como gerar os `.pcm`.
 
 Patches antigos ficam nas mesmas pastas.
 
@@ -95,19 +100,24 @@ Patches antigos ficam nas mesmas pastas.
 1. Use a sua ROM japonesa: 2 MB (2.097.152 bytes), sem cabeçalho, MD5 `7c1b4a78dca0a2cd3acd23b419213601`. Se o arquivo tiver 2.097.664 bytes, retire antes o cabeçalho de 512 bytes.
 2. Abra o Floating IPS ou o Lunar IPS, escolha **um** `.ips` e depois a ROM. Aplique sempre na ROM japonesa limpa, nunca em uma já traduzida.
 3. **Não expanda a ROM por conta própria.** O patch já traz a expansão: leva a ROM de 2 MB para 4 MB sozinho. Se você já a expandiu para 4 MB, o patch também funciona.
-4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v4.7):
+4. Confira o resultado: 4.194.304 bytes e um destes MD5 (v5.0):
 
 | Patch | MD5 da ROM com o patch |
 |---|---|
-| PT-BR | `a3dbe4189a1ea7f2d411b83c1ce31a5c` |
-| PT-BR MSU-1 | `493a67edf4e01edc1dc7d7238256d0db` |
-| EN-US | `9296054bb77ab43b0821e1ec4d97318f` |
-| EN-US MSU-1 | `0658d139ae4a251accb5122bc7487f26` |
+| PT-BR | `91ac130c142412623d178df6f13740c4` |
+| PT-BR MSU-1 | `49a2a9662cce22d497ed32d2596732f3` |
+| EN-US | `5bc3bbd9974bf05d0ad474013e964c88` |
+| EN-US MSU-1 | `1a392ad1fa2881b07e1cf7ed84cbb7ce` |
 
 - **Continua com 2 MB, tela preta ou trava?** O programa não expandiu o arquivo. Aplique de novo com o Floating IPS ou o Lunar IPS.
 - **Emulador que aplica sozinho (`.ips` ao lado da ROM)?** Se falhar, gere antes o arquivo já com o patch e abra esse.
 
 ### Destaques das últimas versões
+- **v5.0 — bolas de energia:** o Rei Gan do Yusuke de amarelo sumia no meio e voltava em blocos embaralhados; agora cruza a tela inteira. A lâmina de vento do Jin também atravessa a cena toda.
+- **v5.0 — cenas mais rápidas:** 33% menos quadros perdidos no total dos golpes, e sem imagens cortadas no começo de golpes como o ↓+B do Kurama.
+- **v5.0 — últimas telas em japonês:** o Game Over foi traduzido; em português, o torneio secreto termina com "Parabéns!!" e "FIM".
+- **v5.0 — MSU-1:** os créditos do torneio secreto podem ter música própria (faixa 34, opcional).
+- **Conjunto MSU-1 Anime:** músicas da trilha do anime em todas as cenas, junto com as vozes melhoradas, com o mesmo patch MSU-1 da v5.0. Lista das faixas e o script que gera os `.pcm` a partir dos seus CDs: [`LEIA-ME_MSU-1_1993_Anime.txt`](docs/msu1/LEIA-ME_MSU-1_1993_Anime.txt).
 - **v4.7 — teste de som:** com o patch MSU-1, VOZ nas opções de som agora toca as vozes melhoradas, como na luta. O patch normal é igual ao da v4.6.
 - **v4.6 — corpos embaralhados:** em mais de 30 cenas de golpes do jogo japonês, o corpo do lutador aparece embaralhado por um quadro (ex.: ↓+A da Genkai, flauta do Suzaku, espada do Kuwabara). Agora o corpo só aparece com os desenhos completos.
 - **Modo HD (opcional):** filtros de suavização para Snes9x e RetroArch no Windows, Linux e Mac, com passo a passo em [`hd/`](hd/README.md).

@@ -1,23 +1,20 @@
 # Release notes
 
-## v4.9 (ptBR / enUS) - test, not released
+## v5.0 (ptBR / enUS)
 - Yellow-shirt Yusuke's Rei Gan (↓+X, and the Story's last fight): the ball vanished halfway and came back as scrambled blocks. It now crosses the whole screen. / Rei Gan do Yusuke de amarelo (↓+X e a última luta da História): a bola sumia no meio e voltava em blocos embaralhados. Agora cruza a tela inteira.
 - Jin's wind blade (↓+X) crosses the whole scene. / A lâmina de vento do Jin (↓+X) atravessa a cena toda.
 - No more one-frame cut pictures at the start of moves such as Kurama's ↓+B and Shishiwakamaru's ↓+X, nor the purple half screen in Toguro's aura (↑+B). / Sem quadros cortados no começo de golpes como o ↓+B do Kurama e o ↓+X do Shishiwakamaru, nem a meia tela roxa na aura do Toguro (↑+B).
-- Faster scenes: 33% fewer lost frames across all moves, compared with v4.8. / Cenas mais rápidas: 33% menos quadros perdidos no total dos golpes, em relação à v4.8.
+- Faster scenes: 33% fewer lost frames across all moves, compared with v4.7. / Cenas mais rápidas: 33% menos quadros perdidos no total dos golpes, em relação à v4.7.
 - MSU-1 patch: the secret tournament credits can have their own music, track 34. Without `-34.pcm` they play track 16, as before. / Patch MSU-1: os créditos do torneio secreto podem ter música própria, a faixa 34. Sem o `-34.pcm`, tocam a 16, como antes.
-- The MSU-1 files are the same as in v4.3. Tested in Snes9x only. / Os arquivos do MSU-1 são os mesmos da v4.3. Testado só no Snes9x.
-- PDF guide: every changed screen, Japanese and translated, side by side; how to tell round and square orbs apart. / Guia em PDF: todas as telas mudadas, japonês e tradução lado a lado; diferença entre os orbs redondos e quadrados.
-- Tools / ferramentas: `tools/patch_voo.py`, `tools/patch_veloz.py`, `tools/patch_mascara.py`, `tools/msu1/creditos93.py`.
-
-## v4.8 (ptBR / enUS) - test, not released
+- MSU-1 Anime set: songs from the anime for this same patch (`docs/msu1/README_MSU-1_1993_Anime.txt`, `tools/msu1/anime93.py`). The audio is not included. / Conjunto MSU-1 Anime: músicas do anime para este mesmo patch. O áudio não está incluído.
 - Game Over screen translated (it was still in Japanese). / Tela de Game Over traduzida (ainda estava em japonês).
 - Portuguese: the hidden tournament now ends with "Parabéns!!" and "FIM" (they were "Congratulations!!" and "FIN"). / Em português, o torneio secreto termina com "Parabéns!!" e "FIM" (eram "Congratulations!!" e "FIN").
 - Story and credits: Rinku was called "Suzuku". / História e créditos: o Rinku aparecia como "Suzuku".
 - End of the Story: Yusuke now says "Rei Gan!", as in fights (it was "Spirit Gun!" / "Reigan!"). / Fim da História: o Yusuke diz "Rei Gan!", como nas lutas.
 - Fights start with the bar names in place; the cartridge showed test digits for up to 2 seconds. / A luta já começa com os nomes das barras; o cartucho mostrava números de teste por até 2 segundos.
 - The MSU-1 files are the same as in v4.3. Tested in Snes9x only. / Os arquivos do MSU-1 são os mesmos da v4.3. Testado só no Snes9x.
-- Tools / ferramentas: `tools/patch_v48.py`, `tools/patch_gameover.py`, `tools/patch_parabens.py`.
+- PDF guide: every changed screen, Japanese and translated, side by side; how to tell round and square orbs apart. / Guia em PDF: todas as telas mudadas, japonês e tradução lado a lado; diferença entre os orbs redondos e quadrados.
+- Tools / ferramentas: `tools/patch_voo.py`, `tools/patch_veloz.py`, `tools/patch_mascara.py`, `tools/patch_v48.py`, `tools/patch_gameover.py`, `tools/patch_parabens.py`, `tools/msu1/creditos93.py`.
 
 ## v4.7 (ptBR / enUS)
 - Sound test (OPTIONS > SOUND), MSU-1 patch: VOICE plays the improved voices from the `.msu` file, as in fights. It used to play the cartridge ones. / Teste de som (OPÇÕES > SOM), patch MSU-1: VOZ toca as vozes melhoradas do `.msu`, como na luta. Antes tocava as do cartucho.

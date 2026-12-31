@@ -1,0 +1,72 @@
+YU YU HAKUSHO (1993) (SFC) - MSU-1 ANIME
+Músicas do anime no lugar das do jogo
+=====================================================================
+
+1. O QUE É
+----------
+É o mesmo patch MSU-1 da v5.0 (o mesmo .sfc e o mesmo .msu, com as vozes
+melhoradas). Só as músicas mudam: os .pcm vêm da trilha sonora do anime.
+O áudio NÃO está incluído. Você gera os .pcm a partir dos seus CDs.
+
+
+2. AS MÚSICAS
+-------------
+  OST1 = Yu Yu Hakusho Original Soundtrack
+  OST2 = Yu Yu Hakusho Original Soundtrack Vol. 2 ~Makai no Tobira-hen~
+  SB   = Yu Yu Hakusho Smile Bomb (canções)
+
+  .pcm  Onde toca               Música                      CD    Faixa  Desde   Tipo
+  --------------------------------------------------------------------------------------
+  -1    Menus e seleção         Give Me an Unbalanced Kiss  OST2  12     0:30    loop
+  -2    Segunda arena           A Time to Fight             OST1  03     2:05    loop
+  -3    Lutas do começo         The Battle's Beginning      OST2  06     0:00    loop
+  -4    Primeira arena          Time Limit                  OST1  09     1:58    loop
+  -6    Luta contra o Hiei      Hiei's Theme                OST1  04     0:00    loop
+  -7    Luta contra o Kurama    Kurama's Theme              OST1  05     0:00    loop
+  -8    Correria                Door of the Demon World     OST2  02     1:10    loop
+  -9    Conversas sérias        I Can't Forgive You!        OST2  04     0:00    loop
+  -10   Perigo                  Confrontation               OST2  07     2:00    loop
+  -11   Tensão                  Yusuke's Theme              OST1  02     0:00    loop (0:30)
+  -12   Mistério                The Battle's Beginning      OST2  06     0:40    loop
+  -13   Tristeza                It's All Over               OST2  10     0:00    loop
+  -14   Lembrança               Kurama's Theme              OST1  05     0:50    loop
+  -15   Viagem para a ilha      Risking One's Life          OST2  08     0:00    loop
+  -16   Botan no barco          Botan's Theme               OST1  08     0:00    loop
+  -17   Cenas do Torneio        Time Limit                  OST1  09     0:30    loop
+  -18   Antes da luta           Confrontation               OST2  07     2:29    loop
+  -19   Kuwabara                Kuwabara's Theme            OST1  06     0:00    loop
+  -20   Suzuki                  The Homework Never Ends     OST1  12     0:00    loop
+  -21   Toguro 100%             The Fight's End             OST2  09     2:30    loop
+  -25   Torneio secreto         Monster Suite               OST1  10     2:00    toca 1 vez
+  -26   Game Over               Romantic                    OST1  11     0:00    toca 1 vez
+  -27   Vitória no secreto      Yusuke's Theme              OST1  02     0:32    loop
+  -32   Fim da História         Sayonara Bye Bye            SB    04     0:00    toca 1 vez
+  -33   Abertura                Koenma's Theme              OST1  07     0:00    toca 1 vez
+  -34   Créditos do secreto     The Homework Never Ends     OST1  12     0:00    loop
+
+"Desde" é o ponto da faixa em que a música começa no jogo. As faixas que não estão na
+lista (vinhetas curtas) são as do conjunto original.
+
+
+3. COMO GERAR OS .PCM
+---------------------
+Precisa de Python 3 com numpy, do ffmpeg e das faixas em FLAC, WAV ou MP3, com
+o número da faixa no começo do nome (ex.: "09. Time Limit.flac"), uma pasta por CD.
+
+    python3 tools/msu1/anime93.py pasta_das_musicas pasta_original saida
+
+pasta_original é o conjunto original (LEIA-ME_MSU-1_1993.txt): dele sai o volume de
+referência. Depois, copie de lá os .pcm que faltarem. Os pontos foram marcados nessas
+edições dos CDs; em outra edição, confira os tempos.
+
+
+4. ARQUIVOS
+-----------
+Tudo na MESMA pasta e com o MESMO nome base:
+
+    YuYuHakusho1993_MSU1.sfc       ROM com o patch MSU-1
+    YuYuHakusho1993_MSU1.msu       vozes
+    YuYuHakusho1993_MSU1-1.pcm     faixa 1, e assim por diante até a -34
+
+Sem um .pcm, toca a música do SNES (sem a -34, os créditos do torneio secreto tocam a -16).
+Só com o .sfc e o .msu, você tem as vozes melhoradas com a música do cartucho.
