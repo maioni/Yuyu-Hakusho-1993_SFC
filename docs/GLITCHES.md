@@ -6,7 +6,7 @@ Atualizado em 31/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 
 | # | Jogo | Onde | O que acontece | Observação |
 |---|---|---|---|---|
-| 27 | 1994 enUS | Karasu, Dance of Death | O nome do golpe aparece mais à esquerda; em português fica no centro | Só visual |
+| | | | Nenhum no momento | |
 
 ## Não é da tradução
 
@@ -43,3 +43,4 @@ Atualizado em 31/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 | 19 | 1994 ptBR e enUS | Falas que começam com o nome do lutador | Leituras coladas, separadas ou sobrepostas conforme o nome ("yōryokutaka") | v13.3 (teste): 21 falas recalculadas para os 17 nomes |
 | 20 | 1994 ptBR e enUS | Karasu, Flash Bomb | "Karasu" encostado na abertura da fala | v13.3 (teste) |
 | 21 | 1994 ptBR e enUS | Introdução | Vão depois do ponto em "www. youtube. com" e "etc. )" | v13.3 (teste) |
+| 27 | 1994 ptBR e enUS | Nomes de golpe sem o nome do lutador (Dance of Death e outros) | Em inglês o texto ficava até 48 pixels à esquerda; nos dois idiomas a leitura azul não acompanhava o centro | v13.3 (teste): 33 falas por idioma |
