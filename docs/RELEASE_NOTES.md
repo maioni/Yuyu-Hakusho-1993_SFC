@@ -5,9 +5,10 @@
 - Jin's wind blade (↓+X) crosses the whole scene. / A lâmina de vento do Jin (↓+X) atravessa a cena toda.
 - No more one-frame cut pictures at the start of moves such as Kurama's ↓+B and Shishiwakamaru's ↓+X, nor the purple half screen in Toguro's aura (↑+B). / Sem quadros cortados no começo de golpes como o ↓+B do Kurama e o ↓+X do Shishiwakamaru, nem a meia tela roxa na aura do Toguro (↑+B).
 - Faster scenes: 33% fewer lost frames across all moves, compared with v4.8. / Cenas mais rápidas: 33% menos quadros perdidos no total dos golpes, em relação à v4.8.
+- MSU-1 patch: the secret tournament credits can have their own music, track 34. Without `-34.pcm` they play track 16, as before. / Patch MSU-1: os créditos do torneio secreto podem ter música própria, a faixa 34. Sem o `-34.pcm`, tocam a 16, como antes.
 - The MSU-1 files are the same as in v4.3. Tested in Snes9x only. / Os arquivos do MSU-1 são os mesmos da v4.3. Testado só no Snes9x.
 - PDF guide: every changed screen, Japanese and translated, side by side; how to tell round and square orbs apart. / Guia em PDF: todas as telas mudadas, japonês e tradução lado a lado; diferença entre os orbs redondos e quadrados.
-- Tools / ferramentas: `tools/patch_voo.py`, `tools/patch_veloz.py`, `tools/patch_mascara.py`.
+- Tools / ferramentas: `tools/patch_voo.py`, `tools/patch_veloz.py`, `tools/patch_mascara.py`, `tools/msu1/creditos93.py`.
 
 ## v4.8 (ptBR / enUS) - test, not released
 - Game Over screen translated (it was still in Japanese). / Tela de Game Over traduzida (ainda estava em japonês).

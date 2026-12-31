@@ -85,6 +85,7 @@ jingles): the CD does not have them, and the SNES plays them.
   YuYuHakusho1993_MSU1-28.pcm   29. Looks Like We Lost the Flag plays once
   YuYuHakusho1993_MSU1-32.pcm   33. We Shall Meet (Ending)      plays once
   YuYuHakusho1993_MSU1-33.pcm   19. The First Arena (opening)   plays once
+  YuYuHakusho1993_MSU1-34.pcm   (optional) secret tournament credits; without it, track 16 plays
 
 
 4. EVERY CD TRACK, AND WHICH VERSION USES IT
