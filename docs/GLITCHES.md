@@ -8,11 +8,12 @@ Atualizado em 31/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 |---|---|---|---|---|
 | | | | Nenhum no momento | |
 
-## Não é da tradução
+## Fica como no original
 
-| # | Jogo | Onde | O que acontece | O que dá para fazer |
+| # | Jogo | Onde | O que acontece | Por quê |
 |---|---|---|---|---|
-| 6 | 1994 | Purgatório das Chamas do Hiei (↓+Y) | O jogo cai para cerca de meia velocidade | Acontece igual no cartucho japonês. No Modo HD, a opção CPUOverclockMode = 2 reduz. A cena exata relatada (pulo com o Dragão Negro absorvido, contra a Genkai) não foi reproduzida |
+| 37 | os dois | Golpes de vários projéteis (ex.: Karasu ↓+X, mãos do Itsuki ↓+Y) | Depois que os projéteis passam, o cenário fica vazio por cerca de 1 segundo antes de acertar | É o tempo que o jogo dá ao adversário para reagir. Nos golpes de bola única isso foi preenchido (itens 29 a 32) |
+| 38 | os dois | Trocas de cena | 1 a 3 quadros de espera enquanto a cena nova é carregada | Tempo mínimo do cartucho; ficou cerca de 37% menor com as rotinas novas |
 
 ## Corrigidos
 
@@ -45,3 +46,12 @@ Atualizado em 31/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 | 21 | 1994 ptBR e enUS | Introdução | Vão depois do ponto em "www. youtube. com" e "etc. )" | v13.3 (teste) |
 | 27 | 1994 ptBR e enUS | Nomes de golpe sem o nome do lutador (Dance of Death e outros) | Em inglês o texto ficava até 48 pixels à esquerda; nos dois idiomas a leitura azul não acompanhava o centro | v13.3 (teste): 33 falas por idioma |
 | 28 | 1993 | Fim da História | O Yusuke dizia "Reigan!" em português e "Spirit Gun!" em inglês; nas lutas é "Rei Gan" | v4.8 (teste) |
+| 29 | 1993 | Rei Gan do Yusuke de amarelo (↓+X), também na luta final da História | A bola sumia no meio da tela, aparecia um bloco de gráfico embaralhado e ela voltava gigante | v4.9 (teste): cruza a tela, faz a curva e cresce sem interrupção; vale para os dois lados |
+| 30 | 1993 | Mesmo golpe, antes da bola | Dois quadros com faixa branca e o chão inclinado | v4.9 (teste) |
+| 31 | 1994 | Rei Gan do Yusuke, da Genkai e do Sensui (↓+X) e golpe do Bui (↓+Y) | A bola saía no meio da cena e a floresta ficava vazia por 50 a 80 quadros | v13.4 (teste): a bola fica visível o voo todo, nas três alturas de tiro |
+| 32 | os dois | Lâmina de vento do Jin (↓+X) | Passava em meio segundo e o resto da cena ficava vazio | v4.9 e v13.4 (teste) |
+| 6 | 1994 | Purgatório das Chamas do Hiei (↓+Y) | O jogo caía para metade da velocidade, como no cartucho japonês | v13.4 (teste): a carga da chama roda na velocidade cheia |
+| 33 | os dois | Golpes em geral | Lentidão do cartucho original em várias cenas; em 1994 as vozes novas aumentavam isso | v4.9 e v13.4 (teste): rotinas refeitas com o mesmo resultado. Quadros perdidos por golpe: 1994 cai 49% (46% menos que o japonês), 1993 cai 33% |
+| 34 | 1994 | Vozes | O jogo parava até o chip de som responder a cada pedaço de voz | v13.4 (teste): avisa e segue |
+| 35 | 1993 | Começo de alguns golpes (Kurama ↓+B, Rinku ↑+Y, Shishiwakamaru ↓+X, ↓+Y e ↑+A) | Um quadro com o topo da cena velha e o resto preto | v4.9 (teste); a mesma correção foi posta no 1994 |
+| 36 | 1993 | Aura do Toguro (↑+B) | Meia tela roxa por um quadro | v4.9 (teste) |
