@@ -1,5 +1,13 @@
 # Release notes
 
+## v4.8 (ptBR / enUS) - test, not released
+- Game Over screen translated (it was still in Japanese). / Tela de Game Over traduzida (ainda estava em japonês).
+- Portuguese: the hidden tournament now ends with "Parabéns!!" and "FIM" (they were "Congratulations!!" and "FIN"). / Em português, o torneio secreto termina com "Parabéns!!" e "FIM" (eram "Congratulations!!" e "FIN").
+- Story and credits: Rinku was called "Suzuku". / História e créditos: o Rinku aparecia como "Suzuku".
+- Fights start with the bar names in place; the cartridge showed test digits for up to 2 seconds. / A luta já começa com os nomes das barras; o cartucho mostrava números de teste por até 2 segundos.
+- The MSU-1 files are the same as in v4.3. Tested in Snes9x only. / Os arquivos do MSU-1 são os mesmos da v4.3. Testado só no Snes9x.
+- Tools / ferramentas: `tools/patch_v48.py`, `tools/patch_gameover.py`, `tools/patch_parabens.py`.
+
 ## v4.7 (ptBR / enUS)
 - Sound test (OPTIONS > SOUND), MSU-1 patch: VOICE plays the improved voices from the `.msu` file, as in fights. It used to play the cartridge ones. / Teste de som (OPÇÕES > SOM), patch MSU-1: VOZ toca as vozes melhoradas do `.msu`, como na luta. Antes tocava as do cartucho.
 - The standard patch is identical to v4.6. / O patch normal é idêntico ao da v4.6.

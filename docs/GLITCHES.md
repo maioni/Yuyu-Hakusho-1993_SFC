@@ -1,16 +1,14 @@
 # Glitches de 1993 e 1994
 
-Atualizado em 30/12/2026. Regra: todo erro visto em qualquer análise entra aqui. Ao corrigir, o item passa para a segunda tabela com a versão.
+Atualizado em 31/12/2026. Regra: todo erro visto em qualquer análise entra aqui. Ao corrigir, o item passa para a segunda tabela com a versão.
 
 ## Abertos
 
 | # | Jogo | Onde | O que acontece | Observação |
 |---|---|---|---|---|
-| 10 | 1994 enUS | Resultado do Torneio | "If you" e "of your" quase colados | |
-| 15 | 1994 | Caixas de diálogo de 4 linhas (tutorial) | A quarta linha aparece com um risco horizontal nas letras | Antigo, da lista do PLAN |
-| 16 | 1994 ptBR e enUS | Mina do Dominador | A leitura japonesa em cima do nome fica sobreposta | Antigo, da lista do PLAN |
-| 17 | 1994 | Tela de título | "PRESSIONE START" / "PRESS START" e o logo ficam em posições diferentes nos dois idiomas | Antigo, da lista do PLAN |
-| 18 | 1994 | Depois da demonstração do Sensui e da tela FIM | Tela preta, a investigar | Antigo, da lista do PLAN; não reproduzido agora |
+| 19 | 1994 ptBR | Karasu ganha poder | A leitura "yōryokutaka" sai sem espaço; em inglês sai "yōryoku taka" | Só visual |
+| 20 | 1994 ptBR e enUS | Karasu, Flash Bomb | O nome "Karasu" encosta na abertura da fala: Karasu「Flash Bomb」 | Só visual |
+| 21 | 1994 ptBR e enUS | Introdução (o personagem que explica a tradução) | O ponto deixa um vão grande dentro do endereço: "www. youtube. com" e "etc. )" | Vem da largura do ponto na fonte |
 
 ## Não é da tradução
 
@@ -34,3 +32,13 @@ Atualizado em 30/12/2026. Regra: todo erro visto em qualquer análise entra aqui
 | 12 | 1993 | História e créditos | O Rinku aparecia como "Suzuku" (鈴駒) | v4.8 (teste) |
 | 13 | 1993 | Começo da luta | Números de teste do cartucho no lugar de GARRA por até 2 segundos | v4.8 (teste) |
 | 14 | 1993 ptBR | Fim do torneio secreto | "FIN" em vez de "FIM" | v4.8 (teste) |
+| 10 | 1994 enUS | Resultado do Torneio | "If you" e "of your" quase colados | v13.3 (teste) |
+| 15 | 1994 | Diálogo de 4 linhas | Risco horizontal na quarta linha | Não acontece mais: 31 páginas por idioma conferidas quadro a quadro na v13.3. A versão que corrigiu não foi registrada |
+| 16 | 1994 | Mina do Dominador | Leitura japonesa sobreposta | v12.6; conferido na v13.3 |
+| 17 | 1994 ptBR | Tela de título | "PRESSIONE START" 1 pixel mais alto que o "PRESS START". Logo, faixa e copyright já estavam iguais | v13.3 (teste) |
+| 18 | 1994 | Demonstração do Sensui e tela FIM | Tela preta | Não reproduzida: 15 min de demonstração, resultado, créditos e FIM iguais ao original (o jogo japonês também fica parado no 終) |
+| 22 | 1994 enUS | Créditos da abertura e do final | Nomes na ordem japonesa, com o sobrenome primeiro | v13.3 (teste) |
+| 23 | 1994 ptBR | Créditos da abertura | "Youko" em vez de "Yōko" | v13.3 (teste) |
+| 24 | 1994 ptBR e enUS | Créditos do final | "Ryutoku" numa tela e "Ryūtoku" na outra (mesma pessoa) | v13.3 (teste) |
+| 25 | 1994 ptBR e enUS | Cabeçalho da ROM | Soma de verificação (checksum) errada desde a v13.2; não afeta o jogo | v13.3 (teste) |
+| 26 | 1993 ptBR | Vitória no torneio secreto | "Congratulations!!" em inglês; agora "Parabéns!!", com a arte do Daniel | v4.8 (teste) |
